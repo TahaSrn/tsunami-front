@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { useAuth } from "@/lib/auth";
+
+export default function LoginPage() {
+  const { user, ready, login } = useAuth();
+  const router = useRouter();
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (ready && user) router.replace(user.role === "admin" ? "/admin" : "/dashboard");
+  }, [ready, user, router]);
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    const res = await login(phone, password);
+    if (!res.ok) {
+      toast.error(res.error || "خطا در ورود.");
+      setLoading(false);
+      return;
+    }
+    toast.success("با موفقیت وارد شدید.");
+    router.push(res.role === "admin" ? "/admin" : "/dashboard");
+  };
+
+  return (
+    <main className="flex-1 bg-[#f7f8fa] py-10 md:py-16">
+      <div className="container-page">
+        <div className="max-w-lg mx-auto">
+          <div className="text-center mb-8">
+            <Link href="/" className="inline-flex items-center gap-2 text-[#1a9e8f] font-bold mb-6 hover:underline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="rotate-180"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              بازگشت به خانه
+            </Link>
+            <h1 className="text-3xl font-extrabold text-[#0c223a] mb-2">ورود به حساب کاربری</h1>
+            <p className="text-[#6a7c8d]">به پنل باشگاهی خودتون خوش آمدید.</p>
+          </div>
+
+          <div className="card p-7 md:p-9">
+            <form onSubmit={onSubmit} className="space-y-5">
+              <div>
+                <label className="input-label" htmlFor="phone">شماره موبایل</label>
+                <input id="phone" className="input-field" type="tel" inputMode="tel" placeholder="مثال: 09123456789" value={phone} onChange={(e) => setPhone(e.target.value)} required dir="ltr" />
+              </div>
+              <div>
+                <label className="input-label" htmlFor="password">رمز عبور</label>
+                <input id="password" className="input-field" type="password" placeholder="رمز عبور خود را وارد کنید" value={password} onChange={(e) => setPassword(e.target.value)} required />
+              </div>
+              <button type="submit" className="btn-primary w-full !py-3.5" disabled={loading}>
+                {loading ? "در حال ورود..." : "ورود"}
+              </button>
+            </form>
+
+            <p className="text-center text-sm text-[#6a7c8d] mt-6">
+              حساب کاربری ندارید؟{" "}
+              <Link href="/register" className="text-[#1a9e8f] font-bold hover:underline">ثبت‌نام کنید</Link>
+            </p>
+          </div>
+
+          <div className="mt-6 bg-[#eef6f5] border border-[#d7ece9] rounded-2xl p-4 text-sm text-[#3f6f6a] leading-7">
+            <span className="font-bold">راهنما:</span> ورود با شماره موبایل و رمز عبوری که هنگام ثبت‌نام انتخاب کرده‌اید انجام می‌شود.
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

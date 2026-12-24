@@ -1,0 +1,228 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { useAuth, resolveMediaUrl } from "@/lib/auth";
+
+const navLinks = [
+  { href: "/", label: "خانه", hint: "صفحه اصلی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>) },
+  { href: "/about", label: "درباره ما", hint: "آشنایی با سونامی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>) },
+  { href: "/classes", label: "کلاس‌ها", hint: "برنامه و شهریه", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>) },
+  { href: "/coaches", label: "درباره استاد", hint: "نسترن احمدی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>) },
+  { href: "/contact", label: "تماس با ما", hint: "راه‌های ارتباطی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>) },
+];
+
+const profileIcon = (
+  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="8" r="4" /><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+  </svg>
+);
+const dashboardIcon = (
+  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+);
+const logoutIcon = (
+  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" />
+  </svg>
+);
+
+export function Header() {
+  const { user, ready, logout } = useAuth();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [canPortal, setCanPortal] = useState(false);
+
+  const profileHref = user?.role === "admin" ? "/admin/profile" : "/dashboard/profile";
+  const isProfile = pathname === profileHref;
+
+  useEffect(() => { setCanPortal(true); }, []);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+      document.body.style.overflow = "hidden";
+      const raf = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setVisible(true));
+      });
+      return () => cancelAnimationFrame(raf);
+    } else {
+      setVisible(false);
+      document.body.style.overflow = "";
+      const t = setTimeout(() => setMounted(false), 320);
+      return () => clearTimeout(t);
+    }
+  }, [open]);
+
+  useEffect(() => () => { document.body.style.overflow = ""; }, []);
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  const close = () => setOpen(false);
+
+  const drawer = mounted ? (
+    <div className="lg:hidden fixed inset-0 z-[100]" id="mobile-menu" role="dialog" aria-modal="true">
+      <button
+        aria-label="بستن منو"
+        className={`absolute inset-0 bg-[#081a2d]/50 backdrop-blur-[3px] transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        onClick={close}
+      />
+      <div
+        className={`absolute top-0 right-0 h-[100dvh] w-[65vw] max-w-[360px] min-w-[280px] bg-[#fbfcfd] shadow-2xl shadow-black/20 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${visible ? "translate-x-0" : "translate-x-full"}`}
+      >
+        <div className="relative overflow-hidden p-5 pb-6 bg-[#0c223a] text-white shrink-0">
+          <div className="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-[#1a9e8f]/20 blur-2xl" aria-hidden="true" />
+          <div className="flex items-center justify-between relative">
+            <div className="flex items-center gap-3">
+              <span className="relative w-12 h-12 rounded-2xl overflow-hidden bg-white/10 ring-1 ring-white/20">
+                <Image src="/sunamiLogo.png" alt="لوگوی سونامی" fill className="object-contain p-1" sizes="48px" />
+              </span>
+              <div>
+                <div className="font-extrabold text-lg leading-none">سونامی</div>
+                <div className="text-[10px] text-[#8eddd3] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</div>
+              </div>
+            </div>
+            <button onClick={close} className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-colors" aria-label="بستن">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <p className="relative mt-4 text-sm text-[#b9d1df]">منوی باشگاه تکواندو سونامی</p>
+        </div>
+
+        <nav className="p-4 flex flex-col gap-2 flex-1 overflow-y-auto" aria-label="منوی موبایل">
+          {navLinks.map((l, i) => {
+            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={close}
+                className={`group flex items-center gap-4 px-4 py-3.5 rounded-2xl border transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"} ${
+                  active
+                    ? "bg-[#eaf8f6] border-[#cfeae6] text-[#0f6f64] shadow-sm"
+                    : "bg-white border-[#ebeff3] text-[#334a5e] hover:border-[#d7e7e4] hover:bg-[#f7fbfa]"
+                }`}
+                style={{ transitionDelay: visible ? `${70 + i * 45}ms` : "0ms" }}
+              >
+                <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? "bg-[#1a9e8f] text-white" : "bg-[#f2f6f8] text-[#6a8192] group-hover:bg-[#e9f6f4] group-hover:text-[#1a9e8f]"}`}>
+                  {l.icon}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-[0.95rem]">{l.label}</span>
+                  <span className={`block text-[11px] mt-0.5 ${active ? "text-[#4f9a91]" : "text-[#8a9aa8]"}`}>{l.hint}</span>
+                </span>
+                <svg viewBox="0 0 24 24" className={`w-4 h-4 shrink-0 ${active ? "text-[#1a9e8f]" : "text-[#b7c5d1]"}`} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 18-6-6 6-6"/></svg>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="p-4 border-t border-[#e8edf1] bg-white shrink-0">
+          {!ready ? null : user ? (
+            <div className="space-y-2">
+              <div className="flex items-center gap-3 px-3 py-2 mb-2">
+                <span className="w-10 h-10 rounded-full bg-[#1a9e8f] text-white flex items-center justify-center text-sm font-extrabold overflow-hidden">
+                  {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
+                </span>
+                <div className="min-w-0">
+                  <div className="font-bold text-[#102033] text-sm truncate">{user.name}</div>
+                  <div className="text-[11px] text-[#7a8a99]" dir="ltr">{user.phone}</div>
+                </div>
+              </div>
+              <Link href={profileHref} onClick={close} title="مشاهده و ویرایش پروفایل من" className="btn-primary !w-full !rounded-xl !shadow-none">
+                {profileIcon}
+                <span>پروفایل من</span>
+              </Link>
+              <Link href="/dashboard" onClick={close} className="btn-secondary !w-full !rounded-xl">
+                {dashboardIcon}
+                <span>پنل کاربری</span>
+              </Link>
+              <button onClick={() => { logout(); close(); }} className="btn-secondary !w-full !rounded-xl !text-[#c94a3a]">
+                {logoutIcon}
+                <span>خروج از حساب</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <Link href="/login" onClick={close} className="btn-secondary !flex-1 !rounded-xl">ورود</Link>
+              <Link href="/register" onClick={close} className="btn-primary !flex-1 !rounded-xl !shadow-none">ثبت‌نام</Link>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  return (
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e6ebf1]">
+      <div className="container-page flex items-center justify-between h-[80px] gap-4">
+        <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="باشگاه تکواندو سونامی">
+          <span className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden bg-white ring-1 ring-[#e6ebf1] shadow-sm">
+            <Image src="/sunamiLogo.png" alt="لوگوی باشگاه سونامی" fill className="object-contain p-1" sizes="(max-width: 1024px) 48px, 56px" priority />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-[1.4rem] lg:text-[1.55rem] font-extrabold text-[#0c223a] tracking-tight">سونامی</span>
+            <span className="text-[0.68rem] font-semibold text-[#1a9e8f] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</span>
+          </span>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-1" aria-label="ناوبری اصلی">
+          {navLinks.map((l) => {
+            const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+            return (
+              <Link key={l.href} href={l.href} className={`px-4 py-2 rounded-lg text-[0.92rem] font-semibold transition-colors ${active ? "text-[#1a9e8f] bg-[#e6f7f5]" : "text-[#415467] hover:text-[#0c223a] hover:bg-[#f3f6f9]"}`}>
+                {l.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden lg:flex items-center gap-3">
+          {!ready ? (
+            <div className="w-28 h-10 rounded-xl bg-[#f0f3f6] animate-pulse" />
+          ) : user ? (
+            <div className="flex items-center gap-2">
+              <Link
+                href={profileHref}
+                title="مشاهده و ویرایش پروفایل من"
+                aria-label="پروفایل من"
+                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-[0.88rem] font-bold transition-colors ${isProfile ? "bg-[#0c223a] text-white" : "bg-[#eef6f5] text-[#0f6f64] hover:bg-[#dff1ee]"}`}
+              >
+                <span className="w-8 h-8 rounded-full bg-[#1a9e8f] text-white flex items-center justify-center text-xs font-extrabold overflow-hidden ring-2 ring-white/70 shrink-0">
+                  {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
+                </span>
+                <span className="flex flex-col leading-tight text-right">
+                  <span>پروفایل من</span>
+                  <span className={`text-[10px] font-medium max-w-[110px] truncate ${isProfile ? "text-white/70" : "text-[#5b8a84]"}`}>{user.name}</span>
+                </span>
+                {profileIcon}
+              </Link>
+              <button onClick={logout} className="btn-ghost text-[0.85rem] px-3" title="خروج از حساب">
+                {logoutIcon}
+                <span>خروج</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link href="/login" className="btn-ghost">ورود</Link>
+              <Link href="/register" className="btn-primary !py-2.5 !px-5 !text-[0.9rem] !rounded-xl !shadow-none">ثبت‌نام</Link>
+            </div>
+          )}
+        </div>
+
+        <button className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#dbe3ec] text-[#0c223a] bg-white hover:bg-[#f7f9fb] transition-colors" onClick={() => setOpen(true)} aria-label="باز کردن منو" aria-expanded={open} aria-controls="mobile-menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+
+      {canPortal ? createPortal(drawer, document.body) : drawer}
+    </header>
+  );
+}
+
