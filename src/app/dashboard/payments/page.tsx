@@ -16,7 +16,13 @@ function persianMonthKey(dateValue: string | undefined) {
   const date = dateValue ? new Date(dateValue) : new Date();
   const current: [number, number] = [date.getMonth() + 1, date.getDate()];
   const starts: [number, number][] = [[3, 21], [4, 21], [5, 22], [6, 22], [7, 23], [8, 23], [9, 23], [10, 23], [11, 22], [12, 22], [1, 21], [2, 20]];
-  const index = [...starts].map((start, i) => ({ start, i })).reverse().find(({ start }) => current[0] > start[0] || (current[0] === start[0] && current[1] >= start[1]))?.i ?? 11;
+  const order = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2];
+  const pos = ([month, day]: [number, number]) => order.indexOf(month) * 100 + day;
+  const currentPos = pos(current);
+  let index = 11;
+  for (let i = 0; i < starts.length; i++) {
+    if (pos(starts[i]) <= currentPos) index = i;
+  }
   const year = date.getFullYear() - (current[0] > 3 || (current[0] === 3 && current[1] >= 21) ? 621 : 622);
   return year * 12 + index + 1;
 }
@@ -30,7 +36,6 @@ function labelForMonthKey(key: number) {
 export default function PaymentsPage() {
   const { user, enrollments, payments, addPayment } = useAuth();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [amount, setAmount] = useState("");
   const [classId, setClassId] = useState("");
   const [month, setMonth] = useState("");
   const [description, setDescription] = useState("");
@@ -38,20 +43,28 @@ export default function PaymentsPage() {
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [classes, setClasses] = useState<ClassItem[]>([]);
+  const [currentKey, setCurrentKey] = useState(0);
 
   useEffect(() => {
     api<ClassItem[]>("/api/classes").then(setClasses).catch(() => {});
+    setCurrentKey(persianMonthKey());
   }, []);
 
   const myPayments = useMemo(() => payments.filter((p) => p.userId === user?.id), [payments, user]);
   const myEnrollments = useMemo(() => enrollments.filter((e) => e.userId === user?.id), [enrollments, user]);
   const selectedEnrollment = myEnrollments.find((e) => e.classId === classId);
+  const selectedClass = classes.find((item) => item.id === classId);
+  const amount = selectedClass ? String(selectedClass.price) : "";
   const availableMonths = useMemo(() => {
-    if (!selectedEnrollment) return [];
-    const from = persianMonthKey(selectedEnrollment.enrolledAt || selectedEnrollment.createdAt);
-    const until = persianMonthKey(new Date().toISOString());
-    return Array.from({ length: Math.max(0, until - from + 1) }, (_, index) => labelForMonthKey(from + index)).reverse();
-  }, [selectedEnrollment]);
+    if (!selectedEnrollment || !currentKey) return [];
+    const enrollKey = persianMonthKey(selectedEnrollment.enrolledAt || selectedEnrollment.createdAt);
+    const from = Math.min(enrollKey, currentKey);
+    const until = currentKey + 5;
+    return Array.from({ length: until - from + 1 }, (_, index) => {
+      const key = from + index;
+      return { key, label: labelForMonthKey(key) };
+    });
+  }, [selectedEnrollment, currentKey]);
   const monthlyTotal = useMemo(() => {
     return myEnrollments.reduce((sum, e) => {
       const cls = classes.find((c) => c.id === e.classId);
@@ -85,17 +98,13 @@ export default function PaymentsPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const amountNum = Number(amount.replace(/[,\s]/g, ""));
-    if (!amountNum || amountNum < 1000) {
-      toast.error("مبلغ معتبر را به تومان وارد کنید (حداقل ۱۰۰۰).");
+    if (!selectedClass) {
+      toast.error("کلاس مربوط به این شهریه را انتخاب کنید.");
       return;
     }
+    const amountNum = selectedClass.price;
     if (!month) {
       toast.error("ماه یا دوره پرداخت را مشخص کنید.");
-      return;
-    }
-    if (!classId) {
-      toast.error("کلاس مربوط به این شهریه را انتخاب کنید.");
       return;
     }
     if (!receiptFile) {
@@ -115,7 +124,6 @@ export default function PaymentsPage() {
       toast.error(res.error || "خطا در ثبت پرداخت.");
       return;
     }
-    setAmount("");
     setClassId("");
     setMonth("");
     setDescription("");
@@ -147,26 +155,28 @@ export default function PaymentsPage() {
                 {myEnrollments.length === 0 && <p className="text-xs text-[#d45444] mt-2">برای ثبت شهریه ابتدا در یک کلاس ثبت‌نام کنید.</p>}
               </div>
               <div>
-                <label className="input-label" htmlFor="amount">مبلغ پرداختی (تومان) *</label>
+                <label className="input-label" htmlFor="amount">مبلغ شهریه (تومان) *</label>
                 <input
                   id="amount"
-                  className="input-field"
-                  inputMode="numeric"
-                  placeholder="مثال: 850000"
+                  className="input-field bg-[#f5f8fa] font-bold text-[#102033] cursor-not-allowed"
                   value={amount}
-                  onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ""))}
+                  readOnly
                   dir="ltr"
                   required
                 />
                 {amount && Number(amount) > 0 && (
-                  <p className="text-xs text-[#6a8b84] mt-2">{formatToman(Number(amount))}</p>
+                  <p className="text-xs text-[#6a8b84] mt-2">{formatToman(Number(amount))} · مبلغ شهریه این کلاس است و قابل تغییر نیست</p>
                 )}
               </div>
               <div>
                 <label className="input-label" htmlFor="month">دوره / ماه پرداخت *</label>
                 <select id="month" className="input-field" value={month} onChange={(e) => setMonth(e.target.value)} required>
                   <option value="">انتخاب کنید</option>
-                  {availableMonths.map((label) => <option key={label} value={label}>{label}</option>)}
+                  {availableMonths.map(({ key, label }) => (
+                    <option key={key} value={label}>
+                      {label}{key === currentKey ? " (ماه جاری)" : key > currentKey ? " (پیش‌پرداخت)" : ""}
+                    </option>
+                  ))}
                 </select>
                 {classId && availableMonths.length === 0 && <p className="text-xs text-[#d45444] mt-2">هنوز ماه قابل پرداختی برای این ثبت‌نام وجود ندارد.</p>}
               </div>
@@ -174,7 +184,7 @@ export default function PaymentsPage() {
 
             <div>
               <label className="input-label" htmlFor="desc">توضیحات (اختیاری)</label>
-              <input id="desc" className="input-field" placeholder="مثال: شهریه کلاس نوجوانان + لباس" value={description} onChange={(e) => setDescription(e.target.value)} />
+              <input id="desc" className="input-field" value={description} onChange={(e) => setDescription(e.target.value)} />
             </div>
 
             <div>
@@ -236,11 +246,9 @@ export default function PaymentsPage() {
                 )}
               </div>
             </div>
-            {monthlyTotal > 0 && (
-              <button type="button" onClick={() => setAmount(String(monthlyTotal))} className="mt-4 w-full btn-secondary !py-2.5 !text-sm">
-                ثبت مبلغ جمع شهریه
-              </button>
-            )}
+            <p className="text-xs text-[#7a8a99] mt-4 leading-6">
+              با انتخاب کلاس، مبلغ دقیق شهریه همان کلاس به‌صورت خودکار در فرم قرار می‌گیرد و امکان تغییر آن وجود ندارد. می‌توانید شهریه ماه جاری تا ۵ ماه آینده را ثبت کنید.
+            </p>
           </div>
 
           <div className="bg-[#f0f8ff] border border-[#d8e8f5] rounded-2xl p-5">

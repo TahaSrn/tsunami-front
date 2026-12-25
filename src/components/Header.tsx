@@ -8,11 +8,12 @@ import { createPortal } from "react-dom";
 import { useAuth, resolveMediaUrl } from "@/lib/auth";
 
 const navLinks = [
-  { href: "/", label: "خانه", hint: "صفحه اصلی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>) },
-  { href: "/about", label: "درباره ما", hint: "آشنایی با سونامی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>) },
-  { href: "/classes", label: "کلاس‌ها", hint: "برنامه و شهریه", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>) },
-  { href: "/coaches", label: "درباره استاد", hint: "نسترن احمدی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>) },
-  { href: "/contact", label: "تماس با ما", hint: "راه‌های ارتباطی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>) },
+  { href: "/", label: "خانه", hint: "صفحه اصلی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>) },
+  { href: "/about", label: "درباره ما", hint: "آشنایی با سونامی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7h.01M11 11h1v5h1"/></svg>) },
+  { href: "/classes", label: "کلاس‌ها", hint: "برنامه و شهریه", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>) },
+  { href: "/achievements", label: "افتخارات", hint: "مدال‌ها و افتخارات", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 8H5a2 2 0 0 1-2-2V5h4"/><path d="M17 8h2a2 2 0 0 0 2-2V5h-4"/></svg>) },
+  { href: "/coaches", label: "درباره استاد", hint: "نسترن احمدی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/><path d="m16 8 1.5 1.5L20 7"/></svg>) },
+  { href: "/contact", label: "تماس با ما", hint: "راه‌های ارتباطی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>) },
 ];
 
 const profileIcon = (
@@ -40,7 +41,7 @@ export function Header() {
   const [visible, setVisible] = useState(false);
   const [canPortal, setCanPortal] = useState(false);
 
-  const profileHref = user?.role === "admin" ? "/admin/profile" : "/dashboard/profile";
+  const profileHref = user?.role === "admin" ? "/admin" : "/dashboard/profile";
   const isProfile = pathname === profileHref;
 
   useEffect(() => { setCanPortal(true); }, []);
@@ -176,8 +177,9 @@ export function Header() {
           {navLinks.map((l) => {
             const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
-              <Link key={l.href} href={l.href} className={`px-4 py-2 rounded-lg text-[0.92rem] font-semibold transition-colors ${active ? "text-[#1a9e8f] bg-[#e6f7f5]" : "text-[#415467] hover:text-[#0c223a] hover:bg-[#f3f6f9]"}`}>
-                {l.label}
+              <Link key={l.href} href={l.href} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-[0.9rem] font-semibold transition-colors ${active ? "text-[#1a9e8f] bg-[#e6f7f5]" : "text-[#415467] hover:text-[#0c223a] hover:bg-[#f3f6f9]"}`}>
+                <span className={active ? "text-[#1a9e8f]" : "text-[#7a8d9d]"}>{l.icon}</span>
+                <span>{l.label}</span>
               </Link>
             );
           })}
@@ -197,10 +199,7 @@ export function Header() {
                 <span className="w-8 h-8 rounded-full bg-[#1a9e8f] text-white flex items-center justify-center text-xs font-extrabold overflow-hidden ring-2 ring-white/70 shrink-0">
                   {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
                 </span>
-                <span className="flex flex-col leading-tight text-right">
-                  <span>پروفایل من</span>
-                  <span className={`text-[10px] font-medium max-w-[110px] truncate ${isProfile ? "text-white/70" : "text-[#5b8a84]"}`}>{user.name}</span>
-                </span>
+                <span>پروفایل من</span>
                 {profileIcon}
               </Link>
               <button onClick={logout} className="btn-ghost text-[0.85rem] px-3" title="خروج از حساب">

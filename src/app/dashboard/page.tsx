@@ -23,15 +23,37 @@ export default function DashboardPage() {
   const myPayments = payments.filter((p) => p.userId === user.id);
   const pending = myPayments.filter((p) => p.status === "pending").length;
 
-  const profileFields = [user.name, user.phone, user.birthDate, user.nationalId, user.belt, user.avatar];
-  const profileScore = Math.round((profileFields.filter(Boolean).length / profileFields.length) * 100);
+  const profileChecks = [user.name, user.phone, user.nationalId, user.birthDate, user.gender, user.belt, user.emergencyContact, user.address, user.insurancePhoto, user.medicalLetterPhoto, user.agreementAccepted];
+  const status = user.registrationStatus || "incomplete";
+  const rawScore = Math.round((profileChecks.filter(Boolean).length / profileChecks.length) * 100);
+  const profileScore = user.role === "admin" || status === "approved" ? rawScore : Math.min(rawScore, 99);
 
   return (
     <DashboardShell title={<span className="inline-flex items-center gap-2.5">سلام {user.name.split(" ")[0]} <svg viewBox="0 0 24 24" className="w-6 h-6 text-[#1a9e8f]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.9 4.8L19 9.7l-4.1 3.4 1.3 5.2L12 15.6 7.8 18.3l1.3-5.2L5 9.7l5.1-1.9L12 3z"/><path d="M5 3v3M3.5 4.5h3M19 17v3M17.5 18.5h3"/></svg></span>} subtitle="خلاصه وضعیت حساب و فعالیت‌های شما را اینجا ببینید.">
+      {user.role !== "admin" && status !== "approved" && (
+        <div className={`card p-5 md:p-6 mb-6 border-r-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+          status === "rejected" ? "border-r-[#e85d4a] bg-[#fff7f6]" : status === "pending" ? "border-r-[#e0a11c] bg-[#fffaf0]" : "border-r-[#3b82f6] bg-[#f5f9ff]"
+        }`}>
+          <div>
+            <h2 className="font-extrabold text-[#102033]">
+              {status === "pending" ? "درخواست ثبت‌نام شما در انتظار تأیید ادمین است" : status === "rejected" ? "ثبت‌نام شما رد شده است" : "برای ثبت‌نام در کلاس، پروفایل خود را تکمیل کنید"}
+            </h2>
+            <p className="text-sm text-[#5f7182] leading-7 mt-1">
+              {status === "pending"
+                ? "تا زمانی که ادمین پرونده شما را تأیید نکند، امکان ثبت‌نام در کلاس وجود ندارد."
+                : `${user.rejectionReason || "فیلدهای الزامی، عکس بیمه ورزشی، عکس نامه پزشکی و تعهدنامه را تکمیل کنید."}`}
+            </p>
+          </div>
+          <Link href="/dashboard/profile" className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none shrink-0">
+            {status === "pending" ? "مشاهده پروفایل" : "تکمیل پروفایل"}
+          </Link>
+        </div>
+      )}
+
       <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <div className="card p-5">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold text-[#6a7c8d]">تکمیل پروفایل</span>
+            <Link href="/dashboard/profile" className="text-sm font-semibold text-[#6a7c8d] hover:text-[#1a9e8f]">تکمیل پروفایل</Link>
             <span className="w-10 h-10 rounded-xl bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center">
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
             </span>
@@ -137,15 +159,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {profileScore < 100 && (
-        <div className="mt-6 bg-[#fffaf0] border border-[#f3e2b8] rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="font-bold text-[#8a5a00] mb-1">پروفایل شما کامل نیست</h3>
-            <p className="text-sm text-[#8a6a2f]">برای تکمیل پرونده باشگاهی و ثبت اطلاعات، پروفایل خود را کامل کنید.</p>
-          </div>
-          <Link href="/dashboard/profile" className="btn-primary !bg-[#f2a93b] !shadow-none hover:!bg-[#e09a2f] !text-[#3d2a00] shrink-0">تکمیل پروفایل</Link>
-        </div>
-      )}
     </DashboardShell>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth, formatToman } from "@/lib/auth";
@@ -27,10 +28,16 @@ export default function DashboardClassesPage() {
 
   if (!user) return <DashboardShell title="کلاس‌های من"><div /></DashboardShell>;
 
+  const status = user.registrationStatus || "incomplete";
+  const approved = user.role === "admin" || status === "approved";
   const myIds = new Set(enrollments.filter((e) => e.userId === user.id).map((e) => e.classId));
   const myClasses = classes.filter((c) => myIds.has(c.id));
 
   const handleEnroll = async (classId: string, title: string) => {
+    if (!approved) {
+      toast.error(status === "rejected" ? "ثبت‌نام شما رد شده است؛ لطفاً پروفایل را اصلاح کنید." : "تا زمان تأیید ادمین نمی‌توانید در کلاس ثبت‌نام کنید.");
+      return;
+    }
     setLoadingId(classId);
     const res = await enrollClass(classId);
     setLoadingId(null);
@@ -52,6 +59,22 @@ export default function DashboardClassesPage() {
 
   return (
     <DashboardShell title="کلاس‌های من" subtitle="از بین کلاس‌های فعال ثبت‌نام کنید و وضعیت کلاس‌های خود را ببینید.">
+      {!approved && (
+        <div className="card p-5 md:p-6 mb-6 border-r-4 border-r-[#e0a11c] bg-[#fffaf0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="font-extrabold text-[#102033]">
+              {status === "pending" ? "ثبت‌نام شما در انتظار تأیید ادمین است" : status === "rejected" ? "ثبت‌نام شما رد شده است" : "ابتدا پروفایل خود را تکمیل کنید"}
+            </h2>
+            <p className="text-sm text-[#5f7182] leading-7 mt-1">
+              {status === "pending"
+                ? "پس از تأیید ادمین می‌توانید در کلاس‌ها ثبت‌نام کنید."
+                : `${user.rejectionReason || "پرونده شامل اطلاعات فردی، بیمه ورزشی، نامه پزشکی و تعهدنامه برای بررسی ادمین ارسال شود."}`}
+            </p>
+          </div>
+          <Link href="/dashboard/profile" className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none shrink-0">پروفایل من</Link>
+        </div>
+      )}
+
       <div className="card p-6 mb-6">
         <div className="flex items-center justify-between gap-4 mb-4">
           <h2 className="font-bold text-[#102033] text-lg">کلاس‌های ثبت‌نام‌شده شما</h2>
@@ -119,10 +142,10 @@ export default function DashboardClassesPage() {
                 ) : (
                   <button
                     onClick={() => handleEnroll(c.id, c.title)}
-                    disabled={full || busy}
+                    disabled={full || busy || !approved}
                     className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none disabled:!bg-[#cfd8e1] disabled:!text-[#7a8a99]"
                   >
-                    {busy ? "..." : full ? "ظرفیت تکمیل" : "ثبت‌نام در کلاس"}
+                    {busy ? "..." : full ? "ظرفیت تکمیل" : !approved ? "در انتظار تأیید ادمین" : "ثبت‌نام در کلاس"}
                   </button>
                 )}
               </div>

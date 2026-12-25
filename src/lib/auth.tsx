@@ -17,6 +17,13 @@ export type User = {
   avatar?: string;
   bio?: string;
   role?: "admin" | "athlete";
+  insurancePhoto?: string;
+  medicalLetterPhoto?: string;
+  agreementAccepted?: boolean;
+  registrationStatus?: "incomplete" | "pending" | "approved" | "rejected";
+  rejectionReason?: string;
+  submittedAt?: string;
+  reviewedAt?: string;
 };
 
 export type ClassItem = {
@@ -60,6 +67,12 @@ export type Payment = {
   createdAt: string;
 };
 
+export type ProfileFiles = {
+  avatar?: File | null;
+  insurancePhoto?: File | null;
+  medicalLetterPhoto?: File | null;
+};
+
 type AuthContextType = {
   user: User | null;
   users: User[];
@@ -70,7 +83,7 @@ type AuthContextType = {
   register: (data: { name: string; phone: string; password: string; email?: string }) => Promise<{ ok: boolean; error?: string }>;
   logout: () => void;
   refresh: () => Promise<void>;
-  updateProfile: (patch: Partial<User>, avatarFile?: File | null, removeAvatar?: boolean) => Promise<{ ok: boolean; error?: string }>;
+  updateProfile: (patch: Partial<User>, files?: ProfileFiles, removeAvatar?: boolean) => Promise<{ ok: boolean; error?: string }>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ ok: boolean; error?: string }>;
   enrollClass: (classId: string) => Promise<{ ok: boolean; error?: string }>;
   unenrollClass: (classId: string) => Promise<void>;
@@ -158,13 +171,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await loadAll();
   };
 
-  const updateProfile = async (patch: Partial<User>, avatarFile?: File | null, removeAvatar?: boolean) => {
+  const updateProfile = async (patch: Partial<User>, files?: ProfileFiles, removeAvatar?: boolean) => {
     try {
       const fd = new FormData();
       Object.entries(patch).forEach(([k, v]) => {
         if (v !== undefined && v !== null && k !== "avatar") fd.append(k, String(v));
       });
-      if (avatarFile) fd.append("avatar", avatarFile);
+      if (files?.avatar) fd.append("avatar", files.avatar);
+      if (files?.insurancePhoto) fd.append("insurancePhoto", files.insurancePhoto);
+      if (files?.medicalLetterPhoto) fd.append("medicalLetterPhoto", files.medicalLetterPhoto);
       if (removeAvatar) fd.append("removeAvatar", "true");
       const res = await api<{ user: User }>("/api/profile", { method: "PUT", auth: true, formData: fd });
       setUser(res.user);

@@ -7,19 +7,88 @@ import persian from "react-date-object/calendars/persian";
 import persian_fa from "react-date-object/locales/persian_fa";
 import toast from "react-hot-toast";
 import { useAuth, resolveMediaUrl } from "@/lib/auth";
+import { AGREEMENT_CLAUSES, AGREEMENT_TITLE } from "@/lib/agreement";
 import { BELTS } from "@/lib/data";
+
+const REQUIRED_FIELDS: { key: keyof FormState; label: string }[] = [
+  { key: "name", label: "نام و نام خانوادگی" },
+  { key: "phone", label: "شماره موبایل" },
+  { key: "nationalId", label: "کد ملی" },
+  { key: "birthDate", label: "تاریخ تولد" },
+  { key: "gender", label: "جنسیت" },
+  { key: "belt", label: "کمربند" },
+  { key: "emergencyContact", label: "شماره تماس اضطراری" },
+  { key: "address", label: "آدرس" },
+];
+
+type FormState = {
+  name: string;
+  phone: string;
+  email: string;
+  birthDate: string;
+  nationalId: string;
+  gender: "" | "male" | "female";
+  belt: string;
+  emergencyContact: string;
+  address: string;
+  bio: string;
+};
+
+const normalizeDigits = (value: string) => value.replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d).toString());
+
+function DocumentUpload({
+  label,
+  description,
+  preview,
+  hasExisting,
+  onSelect,
+}: {
+  label: string;
+  description: string;
+  preview: string;
+  hasExisting: boolean;
+  onSelect: (file: File) => void;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+  return (
+    <div className="rounded-2xl border border-dashed border-[#cddbe5] bg-[#f8fafb] p-5">
+      <div className="flex items-start gap-4">
+        <div className="w-20 h-20 rounded-xl bg-white border border-[#e2eaf0] overflow-hidden flex items-center justify-center shrink-0">
+          {preview ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={preview} alt={label} className="w-full h-full object-cover" />
+          ) : (
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-[#9bb0bf]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="m21 15-5-5L5 21" />
+            </svg>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="font-bold text-[#102033] text-sm">{label} <span className="text-[#e85d4a]">*</span></div>
+          <p className="text-xs text-[#7a8a99] leading-6 mt-1">{description}</p>
+          <input ref={ref} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onSelect(f); }} />
+          <button type="button" onClick={() => ref.current?.click()} className="btn-secondary !py-2 !px-4 !text-xs !rounded-xl mt-3">
+            {hasExisting ? "تعویض عکس" : "انتخاب عکس"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: string }) {
   const { user, updateProfile, changePassword } = useAuth();
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormState>({
     name: "",
     phone: "",
     email: "",
     birthDate: "",
     nationalId: "",
-    gender: "" as "" | "male" | "female",
+    gender: "",
     belt: "",
     emergencyContact: "",
     address: "",
@@ -28,6 +97,11 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
   const [avatarPreview, setAvatarPreview] = useState("");
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
   const [removeAvatar, setRemoveAvatar] = useState(false);
+  const [insuranceFile, setInsuranceFile] = useState<File | null>(null);
+  const [insurancePreview, setInsurancePreview] = useState("");
+  const [medicalFile, setMedicalFile] = useState<File | null>(null);
+  const [medicalPreview, setMedicalPreview] = useState("");
+  const [agreement, setAgreement] = useState(false);
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
   const [savingPassword, setSavingPassword] = useState(false);
@@ -47,27 +121,39 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
         bio: user.bio || "",
       });
       setAvatarPreview(user.avatar ? resolveMediaUrl(user.avatar) : "");
+      setInsurancePreview(user.insurancePhoto ? resolveMediaUrl(user.insurancePhoto) : "");
+      setMedicalPreview(user.medicalLetterPhoto ? resolveMediaUrl(user.medicalLetterPhoto) : "");
+      setAgreement(Boolean(user.agreementAccepted));
       setAvatarFile(null);
+      setInsuranceFile(null);
+      setMedicalFile(null);
       setRemoveAvatar(false);
     }
   }, [user]);
 
   if (!user) return null;
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+  const isAdmin = user.role === "admin";
+  const status = user.registrationStatus || "incomplete";
+
+  const set = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const onPickPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const checkImage = (file: File) => {
     if (!file.type.startsWith("image/")) {
       toast.error("لطفاً یک فایل تصویری انتخاب کنید.");
-      return;
+      return false;
     }
     if (file.size > 2 * 1024 * 1024) {
       toast.error("حجم عکس باید کمتر از ۲ مگابایت باشد.");
-      return;
+      return false;
     }
+    return true;
+  };
+
+  const onPickPhoto = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !checkImage(file)) return;
     setAvatarFile(file);
     setRemoveAvatar(false);
     setAvatarPreview(URL.createObjectURL(file));
@@ -80,31 +166,67 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
     if (fileRef.current) fileRef.current.value = "";
   };
 
+  const onPickDocument = (kind: "insurance" | "medical", file: File) => {
+    if (!checkImage(file)) return;
+    const url = URL.createObjectURL(file);
+    if (kind === "insurance") {
+      setInsuranceFile(file);
+      setInsurancePreview(url);
+    } else {
+      setMedicalFile(file);
+      setMedicalPreview(url);
+    }
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim()) {
-      toast.error("نام و نام خانوادگی الزامی است.");
-      return;
+    const phone = normalizeDigits(form.phone.trim());
+    const nationalId = normalizeDigits(form.nationalId.trim());
+    const emergencyContact = normalizeDigits(form.emergencyContact.trim());
+
+    if (isAdmin) {
+      if (!form.name.trim()) {
+        toast.error("نام و نام خانوادگی الزامی است.");
+        return;
+      }
+      if (!/^09\d{9}$/.test(phone)) {
+        toast.error("شماره موبایل معتبر نیست.");
+        return;
+      }
+    } else {
+      const missing = REQUIRED_FIELDS.filter(({ key }) => {
+        const value = key === "phone" ? phone : key === "nationalId" ? nationalId : key === "emergencyContact" ? emergencyContact : String(form[key] || "").trim();
+        return !value;
+      }).map((f) => f.label);
+      if (!insurancePreview && !insuranceFile) missing.push("عکس بیمه ورزشی");
+      if (!medicalPreview && !medicalFile) missing.push("عکس نامه پزشکی");
+      if (!agreement) missing.push("موافقت با تعهدنامه و قوانین باشگاه");
+      if (missing.length) {
+        toast.error("تکمیل پروفایل ممکن نشد؛ موارد الزامی را وارد کنید: " + missing.join("، "));
+        return;
+      }
+      if (!/^09\d{9}$/.test(phone)) {
+        toast.error("شماره موبایل معتبر نیست.");
+        return;
+      }
     }
-    if (!/^09\d{9}$/.test(form.phone.trim())) {
-      toast.error("شماره موبایل معتبر نیست.");
-      return;
-    }
+
     setSaving(true);
     const res = await updateProfile(
       {
         name: form.name.trim(),
-        phone: form.phone.trim(),
+        phone,
         email: form.email.trim(),
         birthDate: form.birthDate,
-        nationalId: form.nationalId.trim(),
+        nationalId,
         gender: form.gender || undefined,
         belt: form.belt,
-        emergencyContact: form.emergencyContact.trim(),
+        emergencyContact,
         address: form.address.trim(),
         bio: form.bio.trim(),
+        agreementAccepted: isAdmin ? undefined : agreement,
       },
-      avatarFile,
+      { avatar: avatarFile, insurancePhoto: insuranceFile, medicalLetterPhoto: medicalFile },
       removeAvatar
     );
     setSaving(false);
@@ -113,9 +235,11 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
       return;
     }
     setAvatarFile(null);
+    setInsuranceFile(null);
+    setMedicalFile(null);
     setRemoveAvatar(false);
     if (fileRef.current) fileRef.current.value = "";
-    toast.success("اطلاعات پروفایل با موفقیت ذخیره شد.");
+    toast.success(isAdmin ? "اطلاعات پروفایل با موفقیت ذخیره شد." : "اطلاعات شما ارسال شد و در انتظار تأیید ادمین است.");
     router.push(redirectTo);
   };
 
@@ -157,9 +281,40 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
   };
 
   const birthDateValue = parseBirthDate(form.birthDate);
+  const req = (key: keyof FormState) => (isAdmin ? undefined : true);
 
   return (
     <div className="space-y-6">
+      {!isAdmin && (
+        <div className={`card p-5 md:p-6 border-r-4 ${
+          status === "approved" ? "border-r-[#1a9e8f] bg-[#f2fbf9]" : status === "rejected" ? "border-r-[#e85d4a] bg-[#fff7f6]" : status === "pending" ? "border-r-[#e0a11c] bg-[#fffaf0]" : "border-r-[#3b82f6] bg-[#f5f9ff]"
+        }`}>
+          <div className="flex items-start gap-3.5">
+            <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              status === "approved" ? "bg-[#e6f7f5] text-[#1a9e8f]" : status === "rejected" ? "bg-[#fdecea] text-[#d45444]" : status === "pending" ? "bg-[#fff2d6] text-[#c07a00]" : "bg-[#e8f0fe] text-[#3b82f6]"
+            }`}>
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                {status === "approved" ? <path d="m5 12 4.5 4.5L19 7" /> : status === "rejected" ? <path d="M12 8v5M12 17h.01M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /> : <circle cx="12" cy="12" r="9" />}
+              </svg>
+            </span>
+            <div>
+              <h2 className="font-extrabold text-[#102033]">
+                {status === "approved" ? "ثبت‌نام شما توسط ادمین تأیید شده است" : status === "rejected" ? "ثبت‌نام شما رد شده است" : status === "pending" ? "اطلاعات شما در انتظار تأیید ادمین است" : "تکمیل پروفایل و ثبت‌نام"}
+              </h2>
+              <p className="text-sm text-[#5f7182] leading-7 mt-1">
+                {status === "approved"
+                  ? "اکنون می‌توانید در کلاس‌های باشگاه ثبت‌نام کنید."
+                  : status === "rejected"
+                  ? `${user.rejectionReason || "لطفاً اطلاعات یا مدارک خود را اصلاح و دوباره ارسال کنید."} پس از اصلاح، دوباره برای تأیید ارسال کنید.`
+                  : status === "pending"
+                  ? "مدارک و تعهدنامه شما برای ادمین ارسال شده است. تا زمانی که تأیید نشود، امکان ثبت‌نام در کلاس وجود ندارد."
+                  : "برای ارسال پرونده به ادمین، همه فیلدهای الزامی، عکس بیمه ورزشی، عکس نامه پزشکی و تعهدنامه را تکمیل کنید."}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       <form onSubmit={onSubmit} className="space-y-6">
         <div className="card p-6 md:p-7">
           <h2 className="font-bold text-[#102033] text-lg mb-5">عکس پروفایل</h2>
@@ -193,23 +348,25 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
 
         <div className="card p-6 md:p-7">
           <h2 className="font-bold text-[#102033] text-lg mb-1">اطلاعات فردی</h2>
-          <p className="text-sm text-[#7a8a99] mb-6">این اطلاعات برای پرونده و ارتباط باشگاه با شما استفاده می‌شود.</p>
+          <p className="text-sm text-[#7a8a99] mb-6">
+            {isAdmin ? "اطلاعات فردی خود را ویرایش کنید." : "تمام فیلدهای ستاره‌دار الزامی هستند و برای تأیید ثبت‌نام نزد ادمین ارسال می‌شوند."}
+          </p>
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label className="input-label" htmlFor="name">نام و نام خانوادگی *</label>
+              <label className="input-label" htmlFor="name">نام و نام خانوادگی {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
               <input id="name" className="input-field" value={form.name} onChange={set("name")} required />
             </div>
             <div>
-              <label className="input-label" htmlFor="phone">شماره موبایل *</label>
+              <label className="input-label" htmlFor="phone">شماره موبایل {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
               <input id="phone" className="input-field" value={form.phone} onChange={set("phone")} dir="ltr" required />
             </div>
             <div>
-              <label className="input-label" htmlFor="email">ایمیل</label>
+              <label className="input-label" htmlFor="email">ایمیل (اختیاری)</label>
               <input id="email" type="email" className="input-field" value={form.email} onChange={set("email")} dir="ltr" placeholder="name@example.com" />
             </div>
             <div>
-              <label className="input-label">تاریخ تولد</label>
+              <label className="input-label">تاریخ تولد {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
               <DatePicker
                 value={birthDateValue}
                 onChange={(date: DateObject | null) => {
@@ -225,36 +382,37 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
                 style={{ width: "100%" }}
                 placeholder="مثال: 14/06/1385"
                 editable={false}
+                required={req("birthDate")}
                 portal
                 zIndex={200}
               />
             </div>
             <div>
-              <label className="input-label" htmlFor="nationalId">کد ملی</label>
-              <input id="nationalId" className="input-field" value={form.nationalId} onChange={set("nationalId")} dir="ltr" placeholder="کد ملی" />
+              <label className="input-label" htmlFor="nationalId">کد ملی {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <input id="nationalId" className="input-field" value={form.nationalId} onChange={set("nationalId")} dir="ltr" placeholder="کد ملی" required={req("nationalId")} />
             </div>
             <div>
-              <label className="input-label" htmlFor="gender">جنسیت</label>
-              <select id="gender" className="input-field" value={form.gender} onChange={set("gender")}>
+              <label className="input-label" htmlFor="gender">جنسیت {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <select id="gender" className="input-field" value={form.gender} onChange={set("gender")} required={req("gender")}>
                 <option value="">انتخاب کنید</option>
                 <option value="male">آقا</option>
                 <option value="female">خانم</option>
               </select>
             </div>
             <div>
-              <label className="input-label" htmlFor="belt">درجه کمربند</label>
-              <select id="belt" className="input-field" value={form.belt} onChange={set("belt")}>
+              <label className="input-label" htmlFor="belt">درجه کمربند {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <select id="belt" className="input-field" value={form.belt} onChange={set("belt")} required={req("belt")}>
                 <option value="">انتخاب کنید</option>
                 {BELTS.map((b) => <option key={b} value={b}>{b}</option>)}
               </select>
             </div>
             <div>
-              <label className="input-label" htmlFor="emergencyContact">شماره تماس اضطراری</label>
-              <input id="emergencyContact" className="input-field" value={form.emergencyContact} onChange={set("emergencyContact")} dir="ltr" placeholder="شماره یکی از نزدیکان" />
+              <label className="input-label" htmlFor="emergencyContact">شماره تماس اضطراری {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <input id="emergencyContact" className="input-field" value={form.emergencyContact} onChange={set("emergencyContact")} dir="ltr" placeholder="شماره یکی از نزدیکان" required={req("emergencyContact")} />
             </div>
             <div className="sm:col-span-2">
-              <label className="input-label" htmlFor="address">آدرس</label>
-              <input id="address" className="input-field" value={form.address} onChange={set("address")} placeholder="آدرس محل سکونت..." />
+              <label className="input-label" htmlFor="address">آدرس {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <input id="address" className="input-field" value={form.address} onChange={set("address")} placeholder="آدرس محل سکونت..." required={req("address")} />
             </div>
             <div className="sm:col-span-2">
               <label className="input-label" htmlFor="bio">درباره من (اختیاری)</label>
@@ -263,9 +421,58 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <button type="submit" className="btn-primary" disabled={saving}>{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
-          <p className="text-xs text-[#7a8a99]">تغییرات در حساب شما ذخیره می‌شود.</p>
+        {!isAdmin && (
+          <>
+            <div className="card p-6 md:p-7">
+              <h2 className="font-bold text-[#102033] text-lg mb-1">مدارک ورزشی و پزشکی</h2>
+              <p className="text-sm text-[#7a8a99] mb-5">
+                این دو مدرک برای بررسی پرونده توسط ادمین الزامی است. عکس‌ها باید واضح و خوانا باشند (حداکثر ۲ مگابایت).
+              </p>
+              <div className="grid md:grid-cols-2 gap-4">
+                <DocumentUpload
+                  label="عکس بیمه ورزشی"
+                  description="تصویر کارت یا سند بیمه ورزشی معتبر ورزشکار"
+                  preview={insurancePreview}
+                  hasExisting={Boolean(insurancePreview)}
+                  onSelect={(file) => onPickDocument("insurance", file)}
+                />
+                <DocumentUpload
+                  label="عکس نامه پزشکی"
+                  description="تصویر گواهی یا نامه پزشکی مبنی بر آمادگی جسمانی"
+                  preview={medicalPreview}
+                  hasExisting={Boolean(medicalPreview)}
+                  onSelect={(file) => onPickDocument("medical", file)}
+                />
+              </div>
+            </div>
+
+            <div className="card p-6 md:p-7">
+              <h2 className="font-bold text-[#102033] text-lg mb-1">تعهدنامه و قوانین باشگاه</h2>
+              <p className="text-xs text-[#7a8a99]">{AGREEMENT_TITLE}</p>
+              <div className="mt-4 bg-[#f7f9fb] border border-[#e6ecf2] rounded-2xl p-5 text-sm text-[#4c6174] leading-8 space-y-2.5 max-h-[420px] overflow-y-auto">
+                <p className="font-bold text-[#24384a]">اینجانب با مطالعه مفاد زیر، تعهد می‌نمایم:</p>
+                {AGREEMENT_CLAUSES.map((clause, index) => (
+                  <p key={index}>{(index + 1).toLocaleString("fa-IR")}. {clause}</p>
+                ))}
+              </div>
+              <label className="mt-5 flex items-start gap-3 cursor-pointer select-none">
+                <input type="checkbox" checked={agreement} onChange={(e) => setAgreement(e.target.checked)} className="sr-only" />
+                <span className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${agreement ? "bg-[#1a9e8f] border-[#1a9e8f] text-white" : "bg-white border-[#cbd7e2] text-transparent"}`}>
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
+                </span>
+                <span className="text-sm font-bold text-[#24384a] leading-7">با تمام مفاد تعهدنامه و قوانین باشگاه موافقت نموده و آن را می‌پذیرم <span className="text-[#e85d4a]">*</span></span>
+              </label>
+            </div>
+          </>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="submit" className="btn-primary" disabled={saving}>
+            {saving ? "در حال ارسال..." : isAdmin ? "ذخیره تغییرات" : status === "pending" || status === "approved" ? "ذخیره و به‌روزرسانی اطلاعات" : "ارسال اطلاعات برای تأیید ادمین"}
+          </button>
+          <p className="text-xs text-[#7a8a99]">
+            {isAdmin ? "تغییرات در حساب شما ذخیره می‌شود." : "پس از ارسال، ادمین پرونده شما را بررسی و تأیید می‌کند."}
+          </p>
         </div>
       </form>
 

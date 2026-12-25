@@ -54,3 +54,19 @@ export async function api<T>(path: string, options: ApiOptions = {}): Promise<T>
   }
   return data as T;
 }
+
+export async function downloadAuthFile(path: string, filename: string) {
+  const res = await fetch(apiUrl(path), {
+    headers: { Authorization: `Bearer ${getToken() || ""}` },
+  });
+  if (!res.ok) throw new Error("خطا در دانلود فایل.");
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
