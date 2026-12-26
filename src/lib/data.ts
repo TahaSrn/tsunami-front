@@ -10,6 +10,7 @@ export type ClassItem = {
   enrolledCount?: number;
   remaining?: number;
   price: number;
+  feeType?: "monthly" | "session";
   ageRange: string;
   description: string;
   color: string;

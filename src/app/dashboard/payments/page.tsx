@@ -12,7 +12,7 @@ const MONTHS = [
   "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
 ];
 
-function persianMonthKey(dateValue: string | undefined) {
+function persianMonthKey(dateValue?: string) {
   const date = dateValue ? new Date(dateValue) : new Date();
   const current: [number, number] = [date.getMonth() + 1, date.getDate()];
   const starts: [number, number][] = [[3, 21], [4, 21], [5, 22], [6, 22], [7, 23], [8, 23], [9, 23], [10, 23], [11, 22], [12, 22], [1, 21], [2, 20]];
@@ -37,6 +37,7 @@ export default function PaymentsPage() {
   const { user, enrollments, payments, addPayment } = useAuth();
   const fileRef = useRef<HTMLInputElement>(null);
   const [classId, setClassId] = useState("");
+  const [sessions, setSessions] = useState("1");
   const [month, setMonth] = useState("");
   const [description, setDescription] = useState("");
   const [receiptName, setReceiptName] = useState("");
@@ -54,7 +55,12 @@ export default function PaymentsPage() {
   const myEnrollments = useMemo(() => enrollments.filter((e) => e.userId === user?.id), [enrollments, user]);
   const selectedEnrollment = myEnrollments.find((e) => e.classId === classId);
   const selectedClass = classes.find((item) => item.id === classId);
-  const amount = selectedClass ? String(selectedClass.price) : "";
+  const isSessionFee = selectedClass?.feeType === "session";
+  const sessionsNum = Number(sessions);
+  const validSessions = Number.isInteger(sessionsNum) && sessionsNum >= 1 && sessionsNum <= 100;
+  const amount = selectedClass
+    ? String(isSessionFee ? (validSessions ? selectedClass.price * sessionsNum : 0) : selectedClass.price)
+    : "";
   const availableMonths = useMemo(() => {
     if (!selectedEnrollment || !currentKey) return [];
     const enrollKey = persianMonthKey(selectedEnrollment.enrolledAt || selectedEnrollment.createdAt);
@@ -102,7 +108,16 @@ export default function PaymentsPage() {
       toast.error("کلاس مربوط به این شهریه را انتخاب کنید.");
       return;
     }
-    const amountNum = selectedClass.price;
+    let amountNum = selectedClass.price;
+    let sessionsParam: number | undefined;
+    if (isSessionFee) {
+      if (!validSessions) {
+        toast.error("تعداد جلسات را بین ۱ تا ۱۰۰ وارد کنید.");
+        return;
+      }
+      amountNum = selectedClass.price * sessionsNum;
+      sessionsParam = sessionsNum;
+    }
     if (!month) {
       toast.error("ماه یا دوره پرداخت را مشخص کنید.");
       return;
@@ -116,6 +131,7 @@ export default function PaymentsPage() {
       amount: amountNum,
       month,
       classId,
+      sessions: sessionsParam,
       description: description.trim(),
       receiptFile,
     });
@@ -126,6 +142,7 @@ export default function PaymentsPage() {
     }
     setClassId("");
     setMonth("");
+    setSessions("1");
     setDescription("");
     clearReceipt();
     toast.success("رسید پرداخت با موفقیت ثبت شد و در انتظار بررسی قرار گرفت.");
@@ -145,7 +162,7 @@ export default function PaymentsPage() {
             <div className="grid sm:grid-cols-2 gap-5">
               <div>
                 <label className="input-label" htmlFor="classId">کلاس *</label>
-                <select id="classId" className="input-field" value={classId} onChange={(e) => { setClassId(e.target.value); setMonth(""); }} required>
+                <select id="classId" className="input-field" value={classId} onChange={(e) => { setClassId(e.target.value); setMonth(""); setSessions("1"); }} required>
                   <option value="">انتخاب کلاس</option>
                   {myEnrollments.map((enrollment) => {
                     const classItem = classes.find((item) => item.id === enrollment.classId);
@@ -154,8 +171,25 @@ export default function PaymentsPage() {
                 </select>
                 {myEnrollments.length === 0 && <p className="text-xs text-[#d45444] mt-2">برای ثبت شهریه ابتدا در یک کلاس ثبت‌نام کنید.</p>}
               </div>
+              {isSessionFee && selectedClass && (
+                <div>
+                  <label className="input-label" htmlFor="sessions">تعداد جلسات *</label>
+                  <input
+                    id="sessions"
+                    className="input-field"
+                    type="number"
+                    min={1}
+                    max={100}
+                    required
+                    dir="ltr"
+                    value={sessions}
+                    onChange={(e) => setSessions(e.target.value)}
+                  />
+                  <p className="text-xs text-[#6a8b84] mt-2">{formatToman(selectedClass.price)} برای هر جلسه</p>
+                </div>
+              )}
               <div>
-                <label className="input-label" htmlFor="amount">مبلغ شهریه (تومان) *</label>
+                <label className="input-label" htmlFor="amount">{isSessionFee ? "مبلغ کل (تومان) *" : "مبلغ شهریه (تومان) *"}</label>
                 <input
                   id="amount"
                   className="input-field bg-[#f5f8fa] font-bold text-[#102033] cursor-not-allowed"
@@ -164,8 +198,12 @@ export default function PaymentsPage() {
                   dir="ltr"
                   required
                 />
-                {amount && Number(amount) > 0 && (
-                  <p className="text-xs text-[#6a8b84] mt-2">{formatToman(Number(amount))} · مبلغ شهریه این کلاس است و قابل تغییر نیست</p>
+                {amount && Number(amount) > 0 && selectedClass && (
+                  <p className="text-xs text-[#6a8b84] mt-2">
+                    {isSessionFee
+                      ? `${formatToman(selectedClass.price)} × ${sessionsNum.toLocaleString("fa-IR")} جلسه · مبلغ قابل تغییر نیست`
+                      : `${formatToman(Number(amount))} · مبلغ شهریه این کلاس است و قابل تغییر نیست`}
+                  </p>
                 )}
               </div>
               <div>
@@ -247,7 +285,7 @@ export default function PaymentsPage() {
               </div>
             </div>
             <p className="text-xs text-[#7a8a99] mt-4 leading-6">
-              با انتخاب کلاس، مبلغ دقیق شهریه همان کلاس به‌صورت خودکار در فرم قرار می‌گیرد و امکان تغییر آن وجود ندارد. می‌توانید شهریه ماه جاری تا ۵ ماه آینده را ثبت کنید.
+              با انتخاب کلاس، مبلغ به‌صورت خودکار محاسبه می‌شود و امکان تغییر آن وجود ندارد. در کلاس‌های جلسه‌ای تعداد جلسات را وارد کنید تا مبلغ برابر با شهریه هر جلسه ضرب در تعداد جلسات شود. می‌توانید شهریه ماه جاری تا ۵ ماه آینده را ثبت کنید.
             </p>
           </div>
 
@@ -297,6 +335,7 @@ export default function PaymentsPage() {
                   <tr key={p.id}>
                     <td>
                       <div className="font-semibold text-[#102033]">{p.month}</div>
+                      {p.sessions ? <div className="text-xs text-[#7a8a99] mt-1">{p.sessions.toLocaleString("fa-IR")} جلسه</div> : null}
                       {p.description && <div className="text-xs text-[#7a8a99] mt-1 max-w-[240px] truncate">{p.description}</div>}
                     </td>
                     <td className="font-semibold whitespace-nowrap">{formatToman(p.amount)}</td>

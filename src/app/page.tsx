@@ -183,7 +183,7 @@ export default function Home() {
                   <p className="text-[#5f7182] text-sm leading-7 mb-5 flex-1">{c.description}</p>
                   <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#edf1f5] text-sm">
                     <span className="text-[#6a7c8d]">{c.days}</span>
-                    <span className="font-extrabold text-[#0c223a]">{c.price.toLocaleString("fa-IR")} <span className="text-xs font-semibold text-[#6a7c8d]">تومان</span></span>
+                    <span className="font-extrabold text-[#0c223a]">{c.price.toLocaleString("fa-IR")} <span className="text-xs font-semibold text-[#6a7c8d]">تومان {c.feeType === "session" ? "/ جلسه" : "/ ماه"}</span></span>
                   </div>
                 </div>
               </Link>

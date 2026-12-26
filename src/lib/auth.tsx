@@ -38,6 +38,7 @@ export type ClassItem = {
   enrolledCount?: number;
   remaining?: number;
   price: number;
+  feeType?: "monthly" | "session";
   ageRange: string;
   description: string;
   color: string;
@@ -56,6 +57,7 @@ export type Payment = {
   id: string;
   userId: string;
   amount: number;
+  sessions?: number;
   month: string;
   monthKey?: number;
   classId?: string;
@@ -87,7 +89,7 @@ type AuthContextType = {
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ ok: boolean; error?: string }>;
   enrollClass: (classId: string) => Promise<{ ok: boolean; error?: string }>;
   unenrollClass: (classId: string) => Promise<void>;
-  addPayment: (p: { amount: number; month: string; classId: string; description?: string; receiptFile: File }) => Promise<{ ok: boolean; error?: string }>;
+  addPayment: (p: { amount: number; month: string; classId: string; sessions?: number; description?: string; receiptFile: File }) => Promise<{ ok: boolean; error?: string }>;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -217,12 +219,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const addPayment = async (p: { amount: number; month: string; classId: string; description?: string; receiptFile: File }) => {
+  const addPayment = async (p: { amount: number; month: string; classId: string; sessions?: number; description?: string; receiptFile: File }) => {
     try {
       const fd = new FormData();
       fd.append("amount", String(p.amount));
       fd.append("month", p.month);
       fd.append("classId", p.classId);
+      if (p.sessions) fd.append("sessions", String(p.sessions));
       fd.append("description", p.description || "");
       fd.append("receipt", p.receiptFile);
       const item = await api<Payment>("/api/payments", { method: "POST", auth: true, formData: fd });

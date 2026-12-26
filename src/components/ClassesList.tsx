@@ -46,7 +46,7 @@ export function ClassesList() {
               </div>
               <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#edf1f5]">
                 <div>
-                  <div className="text-xs text-[#7a8a99] mb-0.5">شهریه ماهانه</div>
+                  <div className="text-xs text-[#7a8a99] mb-0.5">{c.feeType === "session" ? "شهریه هر جلسه" : "شهریه ماهانه"}</div>
                   <div className="font-extrabold text-[#0c223a]">{c.price.toLocaleString("fa-IR")} <span className="text-xs font-semibold text-[#6a7c8d]">تومان</span></div>
                 </div>
                 <Link href="/dashboard/classes" className="btn-primary !py-2.5 !px-4 !text-sm !shadow-none">ثبت‌نام</Link>

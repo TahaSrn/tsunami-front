@@ -134,7 +134,7 @@ export default function DashboardClassesPage() {
               </div>
 
               <div className="mt-auto pt-4 border-t border-[#edf1f5] flex items-center justify-between gap-4">
-                <div className="text-xs text-[#7a8a99]">شهریه ماهانه: <span className="font-bold text-[#102033] text-sm">{formatToman(c.price)}</span></div>
+                <div className="text-xs text-[#7a8a99]">{c.feeType === "session" ? "شهریه هر جلسه" : "شهریه ماهانه"}: <span className="font-bold text-[#102033] text-sm">{formatToman(c.price)}</span></div>
                 {joined ? (
                   <button onClick={() => handleUnenroll(c.id, c.title)} disabled={busy} className="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#f1cfc9] text-[#d45444] bg-[#fff7f6] hover:bg-[#fdecea] transition-colors disabled:opacity-60">
                     {busy ? "..." : "لغو ثبت‌نام"}

@@ -215,6 +215,11 @@ body {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+@media (min-width: 1024px) {
+  .table-wrap-menu {
+    overflow: visible;
+  }
+}
 .table {
   width: 100%;
   border-collapse: separate;
