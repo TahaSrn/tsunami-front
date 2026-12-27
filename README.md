@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## بک‌اند
+
+آدرس بک‌اند از متغیر `NEXT_PUBLIC_API_URL` خوانده می‌شود و پیش‌فرض آن `https://api.sunamitkd.ir` است (مثال: `https://api.sunamitkd.ir/api/classes`). برای توسعه محلی می‌توانید در `.env.local` آن را `http://localhost:4000` قرار دهید. از آنجا که این متغیر هنگام بیلد جاسازی می‌شود، پس از تغییر آن حتماً `npm run build` / Redeploy را اجرا کنید.
+
 ## Getting Started
 
 First, run the development server:
