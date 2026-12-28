@@ -5,6 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/lib/auth";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 const vazir = localFont({
   src: [
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="fa" dir="rtl" className={`${vazir.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-[#06152f] text-[#ffffff] antialiased">
         <AuthProvider>
+          <ScrollToTop />
           <Toaster
             position="top-center"
             toastOptions={{

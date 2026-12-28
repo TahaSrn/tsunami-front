@@ -81,8 +81,8 @@ export function Header() {
           <div className="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-[#1685e8]/25 blur-2xl" aria-hidden="true" />
           <div className="flex items-center justify-between relative">
             <div className="flex items-center gap-3">
-              <span className="relative w-12 h-12 rounded-2xl overflow-hidden bg-white/10 ring-1 ring-white/20">
-                <Image src="/sunamiLogo.png" alt="لوگوی سونامی" fill className="object-contain p-1" sizes="48px" />
+              <span className="relative w-12 h-12 shrink-0">
+                <Image src="/s-logo.png" alt="لوگوی سونامی" fill className="object-contain" sizes="48px" />
               </span>
               <div>
                 <div className="font-extrabold text-lg leading-none">سونامی</div>
@@ -136,10 +136,6 @@ export function Header() {
                   <div className="text-[11px] text-[#9fb4d4]" dir="ltr">{user.phone}</div>
                 </div>
               </div>
-              <Link href={profileHref} onClick={close} title="مشاهده و ویرایش پروفایل من" className="btn-primary !w-full !rounded-xl !shadow-none">
-                {profileIcon}
-                <span>پروفایل من</span>
-              </Link>
               <Link href="/dashboard" onClick={close} className="btn-secondary !w-full !rounded-xl">
                 {dashboardIcon}
                 <span>پنل کاربری</span>
@@ -164,8 +160,8 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-[#071a36]/95 backdrop-blur-md border-b border-[#1c477d]">
       <div className="container-page flex items-center justify-between h-[80px] gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="باشگاه تکواندو سونامی">
-          <span className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden bg-white ring-1 ring-[#1c477d] shadow-sm">
-            <Image src="/sunamiLogo.png" alt="لوگوی باشگاه سونامی" fill className="object-contain p-1" sizes="(max-width: 1024px) 48px, 56px" priority />
+          <span className="relative w-12 h-12 lg:w-14 lg:h-14 shrink-0">
+            <Image src="/s-logo.png" alt="لوگوی باشگاه سونامی" fill className="object-contain" sizes="(max-width: 1024px) 48px, 56px" priority />
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[1.4rem] lg:text-[1.55rem] font-extrabold text-[#ffffff] tracking-tight">سونامی</span>

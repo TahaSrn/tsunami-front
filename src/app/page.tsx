@@ -247,9 +247,9 @@ export default function Home() {
       {/* CTA */}
       <section className="py-16 md:py-20">
         <div className="container-page">
-          <div className="relative overflow-hidden rounded-[28px] bg-[#06152f] text-white px-8 py-12 md:px-14 md:py-16 min-h-[280px] flex items-end">
-            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill className="object-cover" sizes="(max-width: 1200px) 100vw, 1200px" />
-            <div className="absolute inset-0 bg-gradient-to-l from-[#06152f]/35 via-[#06152f]/60 to-[#06152f]/85" />
+          <div className="relative overflow-hidden rounded-[28px] bg-[#06152f] text-white px-8 py-12 md:px-14 md:py-16 min-h-[230px] md:min-h-[280px] flex items-end">
+            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill className="object-cover object-center sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06152f]/85 via-[#06152f]/45 to-[#06152f]/20 md:bg-gradient-to-l md:from-[#06152f]/35 md:via-[#06152f]/60 md:to-[#06152f]/85" />
             <div className="relative w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div>
                 <h2 className="text-2xl md:text-3xl font-extrabold mb-3">همین امروز مسیر خود را شروع کن</h2>
