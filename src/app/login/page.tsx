@@ -31,16 +31,16 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex-1 bg-[#f7f8fa] py-10 md:py-16">
+    <main className="flex-1 bg-[#06152f] py-10 md:py-16">
       <div className="container-page">
         <div className="max-w-lg mx-auto">
           <div className="text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-2 text-[#1a9e8f] font-bold mb-6 hover:underline">
+            <Link href="/" className="inline-flex items-center gap-2 text-[#ff7900] font-bold mb-6 hover:underline">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="rotate-180"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               بازگشت به خانه
             </Link>
-            <h1 className="text-3xl font-extrabold text-[#0c223a] mb-2">ورود به حساب کاربری</h1>
-            <p className="text-[#6a7c8d]">به پنل باشگاهی خودتون خوش آمدید.</p>
+            <h1 className="text-3xl font-extrabold text-[#ffffff] mb-2">ورود به حساب کاربری</h1>
+            <p className="text-[#c5d2e5]">به پنل باشگاهی خودتون خوش آمدید.</p>
           </div>
 
           <div className="card p-7 md:p-9">
@@ -58,13 +58,13 @@ export default function LoginPage() {
               </button>
             </form>
 
-            <p className="text-center text-sm text-[#6a7c8d] mt-6">
+            <p className="text-center text-sm text-[#c5d2e5] mt-6">
               حساب کاربری ندارید؟{" "}
-              <Link href="/register" className="text-[#1a9e8f] font-bold hover:underline">ثبت‌نام کنید</Link>
+              <Link href="/register" className="text-[#ff7900] font-bold hover:underline">ثبت‌نام کنید</Link>
             </p>
           </div>
 
-          <div className="mt-6 bg-[#eef6f5] border border-[#d7ece9] rounded-2xl p-4 text-sm text-[#3f6f6a] leading-7">
+          <div className="mt-6 bg-[#0e2f66] border border-[#1c477d] rounded-2xl p-4 text-sm text-[#b9cbe3] leading-7">
             <span className="font-bold">راهنما:</span> ورود با شماره موبایل و رمز عبوری که هنگام ثبت‌نام انتخاب کرده‌اید انجام می‌شود.
           </div>
         </div>

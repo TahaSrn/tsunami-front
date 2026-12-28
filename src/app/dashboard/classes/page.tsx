@@ -60,12 +60,12 @@ export default function DashboardClassesPage() {
   return (
     <DashboardShell title="کلاس‌های من" subtitle="از بین کلاس‌های فعال ثبت‌نام کنید و وضعیت کلاس‌های خود را ببینید.">
       {!approved && (
-        <div className="card p-5 md:p-6 mb-6 border-r-4 border-r-[#e0a11c] bg-[#fffaf0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="card p-5 md:p-6 mb-6 border-r-4 border-r-[#f0b429] bg-[#2a2110] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-extrabold text-[#102033]">
+            <h2 className="font-extrabold text-[#ffffff]">
               {status === "pending" ? "ثبت‌نام شما در انتظار تأیید ادمین است" : status === "rejected" ? "ثبت‌نام شما رد شده است" : "ابتدا پروفایل خود را تکمیل کنید"}
             </h2>
-            <p className="text-sm text-[#5f7182] leading-7 mt-1">
+            <p className="text-sm text-[#c5d2e5] leading-7 mt-1">
               {status === "pending"
                 ? "پس از تأیید ادمین می‌توانید در کلاس‌ها ثبت‌نام کنید."
                 : `${user.rejectionReason || "پرونده شامل اطلاعات فردی، بیمه ورزشی، نامه پزشکی و تعهدنامه برای بررسی ادمین ارسال شود."}`}
@@ -77,20 +77,20 @@ export default function DashboardClassesPage() {
 
       <div className="card p-6 mb-6">
         <div className="flex items-center justify-between gap-4 mb-4">
-          <h2 className="font-bold text-[#102033] text-lg">کلاس‌های ثبت‌نام‌شده شما</h2>
-          <span className="bg-[#e6f7f5] text-[#1a7a70] px-3 py-1 rounded-full text-sm font-bold">
+          <h2 className="font-bold text-[#ffffff] text-lg">کلاس‌های ثبت‌نام‌شده شما</h2>
+          <span className="bg-[#0e2f66] text-[#7cc0ff] px-3 py-1 rounded-full text-sm font-bold">
             {myClasses.length.toLocaleString("fa-IR")} کلاس
           </span>
         </div>
         {myClasses.length === 0 ? (
-          <p className="text-[#6a7c8d] text-sm">هنوز در هیچ کلاسی ثبت‌نام نکرده‌اید. از لیست زیر انتخاب کنید.</p>
+          <p className="text-[#c5d2e5] text-sm">هنوز در هیچ کلاسی ثبت‌نام نکرده‌اید. از لیست زیر انتخاب کنید.</p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {myClasses.map((c) => (
-              <span key={c.id} className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f6f9fb] border border-[#e6ecef] text-sm">
+              <span key={c.id} className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#071a36] border border-[#1c477d] text-sm">
                 <span className="w-2 h-2 rounded-full" style={{ background: c.color }} />
-                <span className="font-semibold text-[#24384a]">{c.title}</span>
-                <span className="text-[#7a8a99]">({c.days})</span>
+                <span className="font-semibold text-[#ffffff]">{c.title}</span>
+                <span className="text-[#9fb4d4]">({c.days})</span>
               </span>
             ))}
           </div>
@@ -104,46 +104,46 @@ export default function DashboardClassesPage() {
           const full = remaining <= 0;
           const busy = loadingId === c.id;
           return (
-            <div key={c.id} className={`card p-6 flex flex-col relative overflow-hidden ${joined ? "ring-2 ring-[#1a9e8f]/30" : ""}`}>
+            <div key={c.id} className={`card p-6 flex flex-col relative overflow-hidden ${joined ? "ring-2 ring-[#36a9ff]/40" : ""}`}>
               <div className="absolute top-0 right-0 left-0 h-1.5" style={{ background: c.color }} />
               <div className="flex items-start justify-between gap-4 mb-3 pt-2">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-extrabold text-[#102033] text-[1.1rem]">{c.title}</h3>
-                    {joined && <span className="bg-[#e9f9f1] text-[#1a8a5c] text-[11px] font-bold px-2 py-0.5 rounded-full">ثبت‌نام شده</span>}
+                    <h3 className="font-extrabold text-[#ffffff] text-[1.1rem]">{c.title}</h3>
+                    {joined && <span className="bg-[#0f3326] text-[#42d68f] text-[11px] font-bold px-2 py-0.5 rounded-full">ثبت‌نام شده</span>}
                   </div>
-                  <p className="text-sm text-[#6a7c8d]">{c.ageRange} • {c.level}</p>
+                  <p className="text-sm text-[#c5d2e5]">{c.ageRange} • {c.level}</p>
                 </div>
                 <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold" style={{ background: `${c.color}18`, color: c.color }}>
                   {formatToman(c.price).replace(" تومان", "")} <span className="font-medium">ت</span>
                 </span>
               </div>
 
-              <p className="text-[#5f7182] text-sm leading-7 mb-4">{c.description}</p>
+              <p className="text-[#c5d2e5] text-sm leading-7 mb-4">{c.description}</p>
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm mb-5">
-                <div className="text-[#6a7c8d]"><span className="text-[#9aa8b6]">مربی:</span> <span className="font-semibold text-[#344a5e]">{c.coach}</span></div>
-                <div className="text-[#6a7c8d]"><span className="text-[#9aa8b6]">روزها:</span> <span className="font-semibold text-[#344a5e]">{c.days}</span></div>
-                <div className="text-[#6a7c8d]"><span className="text-[#9aa8b6]">ساعت:</span> <span className="font-semibold text-[#344a5e]">{c.time}</span></div>
-                <div className="text-[#6a7c8d]">
-                  <span className="text-[#9aa8b6]">ظرفیت:</span>{" "}
-                  <span className={`font-semibold ${remaining <= 3 ? "text-[#d97706]" : "text-[#344a5e]"}`}>
+                <div className="text-[#c5d2e5]"><span className="text-[#7c94b8]">مربی:</span> <span className="font-semibold text-[#dce5f1]">{c.coach}</span></div>
+                <div className="text-[#c5d2e5]"><span className="text-[#7c94b8]">روزها:</span> <span className="font-semibold text-[#dce5f1]">{c.days}</span></div>
+                <div className="text-[#c5d2e5]"><span className="text-[#7c94b8]">ساعت:</span> <span className="font-semibold text-[#dce5f1]">{c.time}</span></div>
+                <div className="text-[#c5d2e5]">
+                  <span className="text-[#7c94b8]">ظرفیت:</span>{" "}
+                  <span className={`font-semibold ${remaining <= 3 ? "text-[#f5a623]" : "text-[#dce5f1]"}`}>
                     {remaining.toLocaleString("fa-IR")} نفر باقی‌مانده
                   </span>
                 </div>
               </div>
 
-              <div className="mt-auto pt-4 border-t border-[#edf1f5] flex items-center justify-between gap-4">
-                <div className="text-xs text-[#7a8a99]">{c.feeType === "session" ? "شهریه هر جلسه" : "شهریه ماهانه"}: <span className="font-bold text-[#102033] text-sm">{formatToman(c.price)}</span></div>
+              <div className="mt-auto pt-4 border-t border-[#153c75] flex items-center justify-between gap-4">
+                <div className="text-xs text-[#9fb4d4]">{c.feeType === "session" ? "شهریه هر جلسه" : "شهریه ماهانه"}: <span className="font-bold text-[#ffffff] text-sm">{formatToman(c.price)}</span></div>
                 {joined ? (
-                  <button onClick={() => handleUnenroll(c.id, c.title)} disabled={busy} className="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#f1cfc9] text-[#d45444] bg-[#fff7f6] hover:bg-[#fdecea] transition-colors disabled:opacity-60">
+                  <button onClick={() => handleUnenroll(c.id, c.title)} disabled={busy} className="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#5a2c2b] text-[#ff7468] bg-[#2e1a1c] hover:bg-[#3a1f20] transition-colors disabled:opacity-60">
                     {busy ? "..." : "لغو ثبت‌نام"}
                   </button>
                 ) : (
                   <button
                     onClick={() => handleEnroll(c.id, c.title)}
                     disabled={full || busy || !approved}
-                    className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none disabled:!bg-[#cfd8e1] disabled:!text-[#7a8a99]"
+                    className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none disabled:!bg-[#1a3358] disabled:!text-[#9fb4d4]"
                   >
                     {busy ? "..." : full ? "ظرفیت تکمیل" : !approved ? "در انتظار تأیید ادمین" : "ثبت‌نام در کلاس"}
                   </button>

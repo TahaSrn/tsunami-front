@@ -1,18 +1,18 @@
 ﻿@import "tailwindcss";
 
 :root {
-  --ink: #102033;
-  --ink-muted: #5a6a7a;
-  --paper: #f7f8fa;
+  --ink: #ffffff;
+  --ink-muted: #c5d2e5;
+  --paper: #06152f;
   --white: #ffffff;
-  --navy: #0c223a;
-  --navy-2: #163a5c;
-  --sea: #1a9e8f;
-  --sea-light: #e6f7f5;
-  --coral: #e85d4a;
-  --coral-soft: #fdecea;
-  --gold: #f2a93b;
-  --line: #e3e8ee;
+  --navy: #ffffff;
+  --navy-2: #1255b5;
+  --sea: #ff7900;
+  --sea-light: #3a2410;
+  --coral: #ff7900;
+  --coral-soft: #3a2410;
+  --gold: #f0b429;
+  --line: #1c477d;
 }
 
 @theme inline {
@@ -45,8 +45,8 @@ body {
 }
 
 ::selection {
-  background: #cceeea;
-  color: #0c223a;
+  background: #1255b5;
+  color: #ffffff;
 }
 
 .container-page {
@@ -93,13 +93,13 @@ body {
   border: none;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
-  box-shadow: 0 8px 24px rgba(232, 93, 74, 0.25);
+  box-shadow: 0 8px 24px rgba(255, 121, 0, 0.3);
   text-decoration: none;
 }
 .btn-primary:hover {
-  background: #d94e3c;
+  background: #e96800;
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(232, 93, 74, 0.32);
+  box-shadow: 0 12px 30px rgba(255, 121, 0, 0.38);
 }
 .btn-primary:disabled {
   opacity: 0.6;
@@ -118,7 +118,7 @@ body {
   border-radius: 14px;
   font-weight: 700;
   font-size: 0.95rem;
-  border: 2px solid #d5dde6;
+  border: 2px solid #2a5fa8;
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
@@ -146,7 +146,7 @@ body {
   text-decoration: none;
 }
 .btn-ghost:hover {
-  background: #eef2f6;
+  background: #0b3a78;
   color: var(--navy);
 }
 
@@ -154,8 +154,8 @@ body {
   width: 100%;
   padding: 14px 16px;
   border-radius: 12px;
-  border: 1.5px solid #dbe3ec;
-  background: #fff;
+  border: 1.5px solid #2a5fa8;
+  background: #071a36;
   font-family: inherit;
   font-size: 0.95rem;
   color: var(--ink);
@@ -163,15 +163,15 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .input-field::placeholder {
-  color: #9aa8b6;
+  color: #7c94b8;
 }
 .input-field:focus {
-  border-color: var(--sea);
-  box-shadow: 0 0 0 4px rgba(26, 158, 143, 0.1);
+  border-color: #36a9ff;
+  box-shadow: 0 0 0 4px rgba(54, 169, 255, 0.22);
 }
 .input-field:disabled {
-  background: #f3f6f9;
-  color: #7a8a99;
+  background: #0b3268;
+  color: #7c94b8;
 }
 
 .input-label {
@@ -183,10 +183,10 @@ body {
 }
 
 .card {
-  background: #fff;
+  background: #082d60;
   border: 1px solid var(--line);
   border-radius: 20px;
-  box-shadow: 0 4px 20px rgba(16, 32, 51, 0.04);
+  box-shadow: 0 4px 20px rgba(0, 8, 18, 0.4);
 }
 
 .status-badge {
@@ -199,16 +199,16 @@ body {
   font-weight: 700;
 }
 .status-pending {
-  background: #fff7e6;
-  color: #c07a00;
+  background: #33290f;
+  color: #ffc857;
 }
 .status-approved {
-  background: #e9f9f1;
-  color: #1a8a5c;
+  background: #0f3326;
+  color: #42d68f;
 }
 .status-rejected {
-  background: #fdecea;
-  color: #d94e3c;
+  background: #3a1f20;
+  color: #ff7468;
 }
 
 .table-wrap {
@@ -237,7 +237,7 @@ body {
 }
 .table td {
   padding: 16px;
-  border-bottom: 1px solid #eef2f6;
+  border-bottom: 1px solid #153c75;
   vertical-align: middle;
   color: var(--ink);
 }

@@ -21,12 +21,12 @@ export default function ClassesPage() {
         <div className="container-page">
           <ClassesList />
 
-          <div className="mt-10 bg-[#eef6f5] border border-[#d7ece9] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div className="mt-10 bg-[#0e2f66] border border-[#1c477d] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <h3 className="font-bold text-[#134e48] mb-1">نمی‌دانید کدام کلاس مناسب شماست؟</h3>
-              <p className="text-sm text-[#3f6f6a] leading-7">با ما تماس بگیرید یا ابتدا ثبت‌نام کنید؛ بعد از ورود می‌توانید کلاس مورد نظر را انتخاب و شهریه خود را در پنل کاربری ثبت کنید.</p>
+              <h3 className="font-bold text-[#bfe0ff] mb-1">نمی‌دانید کدام کلاس مناسب شماست؟</h3>
+              <p className="text-sm text-[#b9cbe3] leading-7">با ما تماس بگیرید یا ابتدا ثبت‌نام کنید؛ بعد از ورود می‌توانید کلاس مورد نظر را انتخاب و شهریه خود را در پنل کاربری ثبت کنید.</p>
             </div>
-            <Link href="/register" className="btn-primary !bg-[#1a9e8f] !shadow-none hover:!bg-[#168a7d] shrink-0">ایجاد حساب کاربری</Link>
+            <Link href="/register" className="btn-primary !bg-[#1255b5] !shadow-none hover:!bg-[#0e4a9e] shrink-0">ایجاد حساب کاربری</Link>
           </div>
         </div>
       </section>

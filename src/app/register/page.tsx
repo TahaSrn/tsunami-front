@@ -56,16 +56,16 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex-1 bg-[#f7f8fa] py-10 md:py-16">
+    <main className="flex-1 bg-[#06152f] py-10 md:py-16">
       <div className="container-page">
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-2 text-[#1a9e8f] font-bold mb-6 hover:underline">
+            <Link href="/" className="inline-flex items-center gap-2 text-[#ff7900] font-bold mb-6 hover:underline">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="rotate-180"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               بازگشت به خانه
             </Link>
-            <h1 className="text-3xl font-extrabold text-[#0c223a] mb-2">عضویت در باشگاه سونامی</h1>
-            <p className="text-[#6a7c8d]">حساب کاربری خود را بسازید و مدیریت باشگاهی را شروع کنید.</p>
+            <h1 className="text-3xl font-extrabold text-[#ffffff] mb-2">عضویت در باشگاه سونامی</h1>
+            <p className="text-[#c5d2e5]">حساب کاربری خود را بسازید و مدیریت باشگاهی را شروع کنید.</p>
           </div>
 
           <div className="card p-7 md:p-9">
@@ -73,11 +73,11 @@ export default function RegisterPage() {
 
               <div className="grid sm:grid-cols-2 gap-5">
                 <div className="sm:col-span-2">
-                  <label className="input-label" htmlFor="name">نام و نام خانوادگی <span className="text-[#e85d4a]">*</span></label>
+                  <label className="input-label" htmlFor="name">نام و نام خانوادگی <span className="text-[#ff7468]">*</span></label>
                   <input id="name" className="input-field" placeholder="مثال: علی محمدی" value={form.name} onChange={set("name")} required />
                 </div>
                 <div>
-                  <label className="input-label" htmlFor="phone">شماره موبایل <span className="text-[#e85d4a]">*</span></label>
+                  <label className="input-label" htmlFor="phone">شماره موبایل <span className="text-[#ff7468]">*</span></label>
                   <input id="phone" className="input-field" type="tel" inputMode="tel" placeholder="09123456789" value={form.phone} onChange={set("phone")} required dir="ltr" />
                 </div>
                 <div>
@@ -85,16 +85,16 @@ export default function RegisterPage() {
                   <input id="email" className="input-field" type="email" placeholder="name@example.com" value={form.email} onChange={set("email")} dir="ltr" />
                 </div>
                 <div>
-                  <label className="input-label" htmlFor="password">رمز عبور <span className="text-[#e85d4a]">*</span></label>
+                  <label className="input-label" htmlFor="password">رمز عبور <span className="text-[#ff7468]">*</span></label>
                   <input id="password" className="input-field" type="password" placeholder="حداقل ۴ کاراکتر" value={form.password} onChange={set("password")} required />
                 </div>
                 <div>
-                  <label className="input-label" htmlFor="confirm">تکرار رمز عبور <span className="text-[#e85d4a]">*</span></label>
+                  <label className="input-label" htmlFor="confirm">تکرار رمز عبور <span className="text-[#ff7468]">*</span></label>
                   <input id="confirm" className="input-field" type="password" placeholder="رمز عبور را دوباره وارد کنید" value={form.confirm} onChange={set("confirm")} required />
                 </div>
               </div>
 
-              <p className="text-xs text-[#7a8a99] leading-6">
+              <p className="text-xs text-[#9fb4d4] leading-6">
                 با ثبت‌نام، حساب کاربری شما ساخته می‌شود. پس از ورود باید پروفایل را با اطلاعات فردی، عکس بیمه ورزشی، عکس نامه پزشکی و تعهدنامه تکمیل کنید؛ پس از تأیید ادمین می‌توانید در کلاس‌ها ثبت‌نام نمایید.
               </p>
 
@@ -103,9 +103,9 @@ export default function RegisterPage() {
               </button>
             </form>
 
-            <p className="text-center text-sm text-[#6a7c8d] mt-6">
+            <p className="text-center text-sm text-[#c5d2e5] mt-6">
               قبلاً ثبت‌نام کرده‌اید؟{" "}
-              <Link href="/login" className="text-[#1a9e8f] font-bold hover:underline">وارد شوید</Link>
+              <Link href="/login" className="text-[#ff7900] font-bold hover:underline">وارد شوید</Link>
             </p>
           </div>
         </div>

@@ -20,9 +20,9 @@ type Player = {
 };
 
 const medalColors: Record<MedalKind, { text: string; bg: string; stroke: string }> = {
-  طلا: { text: "#a8740a", bg: "#fff7e6", stroke: "#e0a11c" },
-  نقره: { text: "#5f7182", bg: "#f1f4f7", stroke: "#94a3b3" },
-  برنز: { text: "#9b5a30", bg: "#fdf1e9", stroke: "#c47b4b" },
+  طلا: { text: "#ffd166", bg: "#33290f", stroke: "#f0b429" },
+  نقره: { text: "#c5d2e5", bg: "#0b3a78", stroke: "#8ea6c8" },
+  برنز: { text: "#e8a274", bg: "#3a2519", stroke: "#d98f5f" },
 };
 
 function MedalIcon({ kind }: { kind: MedalKind }) {
@@ -67,7 +67,7 @@ export default function AchievementsPage() {
         description="هر مدال، حاصل تمرین‌های مستمر، نظم و روحیه تیمی بچه‌های باشگاه تکواندو سونامی است. در اینجا با خانواده باشگاه و پرافتخارترین ورزشکارانمان آشنا شوید."
       />
 
-      <section className="py-14 md:py-20 bg-[#f7f8fa]">
+      <section className="py-14 md:py-20 bg-[#06152f]">
         <div className="container-page">
           <div className="card overflow-hidden">
             <GroupPhoto />
@@ -80,14 +80,14 @@ export default function AchievementsPage() {
               { value: "۵", label: "رده و کمربند متفاوت" },
             ].map((stat) => (
               <div key={stat.label} className="card px-6 py-6 flex items-center gap-4">
-                <span className="w-12 h-12 rounded-2xl bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center shrink-0">
+                <span className="w-12 h-12 rounded-2xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
                   <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
                   </svg>
                 </span>
                 <div>
-                  <div className="text-2xl font-extrabold text-[#0c223a] leading-none">{stat.value}</div>
-                  <div className="text-sm text-[#5f7182] font-semibold mt-2">{stat.label}</div>
+                  <div className="text-2xl font-extrabold text-[#ffffff] leading-none">{stat.value}</div>
+                  <div className="text-sm text-[#c5d2e5] font-semibold mt-2">{stat.label}</div>
                 </div>
               </div>
             ))}
@@ -101,7 +101,7 @@ export default function AchievementsPage() {
             <div>
               <span className="section-kicker">چهره‌های درخشان</span>
               <h2 className="section-title">پرافتخارترین ورزشکاران باشگاه</h2>
-              <p className="text-[#5f7182] leading-8 mt-3 max-w-2xl">
+              <p className="text-[#c5d2e5] leading-8 mt-3 max-w-2xl">
                 معرفی تعدادی از ورزشکاران سونامی که با تلاش و پیروی از اصول تمرینی، نام باشگاه را در مسابقات مختلف پرآوازه کرده‌اند.
               </p>
             </div>
@@ -115,62 +115,62 @@ export default function AchievementsPage() {
               {[0, 1, 2, 3, 4].map((i) => (
                 <div key={i} className="card p-7 animate-pulse">
                   <div className="flex items-center gap-4 mb-5">
-                    <div className="w-14 h-14 rounded-2xl bg-[#e9eef3]" />
+                    <div className="w-14 h-14 rounded-2xl bg-[#0b3a78]" />
                     <div className="flex-1 space-y-2">
-                      <div className="h-5 w-32 rounded bg-[#e9eef3]" />
-                      <div className="h-4 w-40 rounded bg-[#f1f4f7]" />
+                      <div className="h-5 w-32 rounded bg-[#0b3a78]" />
+                      <div className="h-4 w-40 rounded bg-[#0b3a78]" />
                     </div>
                   </div>
                   <div className="space-y-2 mb-5">
-                    <div className="h-3 rounded bg-[#f1f4f7]" />
-                    <div className="h-3 w-5/6 rounded bg-[#f1f4f7]" />
+                    <div className="h-3 rounded bg-[#0b3a78]" />
+                    <div className="h-3 w-5/6 rounded bg-[#0b3a78]" />
                   </div>
-                  <div className="space-y-2 pt-4 border-t border-[#eef2f6]">
-                    <div className="h-8 rounded-xl bg-[#f1f4f7]" />
-                    <div className="h-8 rounded-xl bg-[#f1f4f7]" />
+                  <div className="space-y-2 pt-4 border-t border-[#153c75]">
+                    <div className="h-8 rounded-xl bg-[#0b3a78]" />
+                    <div className="h-8 rounded-xl bg-[#0b3a78]" />
                   </div>
                 </div>
               ))}
             </div>
           ) : players.length === 0 ? (
-            <div className="card p-10 text-center text-[#5f7182]">
+            <div className="card p-10 text-center text-[#c5d2e5]">
               هنوز اطلاعاتی از ورزشکاران پرافتخار ثبت نشده است.
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {players.map((player, index) => (
-                <article key={player.id || player.name} className="card p-6 md:p-7 flex flex-col hover:shadow-[0_14px_36px_rgba(16,32,51,0.09)] hover:-translate-y-1 transition-all duration-300">
+                <article key={player.id || player.name} className="card p-6 md:p-7 flex flex-col hover:shadow-[0_14px_36px_rgba(0,8,18,0.55)] hover:-translate-y-1 transition-all duration-300">
                   <div className="flex items-start gap-4 mb-5">
-                    <div className="relative w-14 h-14 rounded-2xl bg-[#0c223a] text-white font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden">
+                    <div className="relative w-14 h-14 rounded-2xl bg-[#1255b5] text-white font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden">
                       <span>{player.name.charAt(0)}</span>
                       <span className="absolute bottom-0 inset-x-0 h-1.5" style={{ backgroundColor: player.beltColor || "#17212b" }} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-extrabold text-[#0c223a]">{player.name}</h3>
-                        <span className="text-[0.7rem] font-bold text-[#9aa8b6]">#{index + 1}</span>
+                        <h3 className="text-lg font-extrabold text-[#ffffff]">{player.name}</h3>
+                        <span className="text-[0.7rem] font-bold text-[#7c94b8]">#{index + 1}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0c223a] bg-[#f3f6f9] border border-[#e6ecf2] px-2.5 py-1 rounded-full">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffffff] bg-[#0b3a78] border border-[#1c477d] px-2.5 py-1 rounded-full">
                           <span className="w-5 h-1.5 rounded-full" style={{ backgroundColor: player.beltColor || "#17212b" }} />
                           {player.belt}
                         </span>
-                        {player.ageGroup && <span className="text-xs font-semibold text-[#1a9e8f]">{player.ageGroup}</span>}
+                        {player.ageGroup && <span className="text-xs font-semibold text-[#ff7900]">{player.ageGroup}</span>}
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#5f7182] leading-7 mb-5">{player.bio}</p>
+                  <p className="text-sm text-[#c5d2e5] leading-7 mb-5">{player.bio}</p>
 
-                  <div className="mt-auto pt-5 border-t border-[#eef2f6]">
-                    <div className="text-xs font-extrabold text-[#0c223a] mb-3">افتخارات و مدال‌ها</div>
+                  <div className="mt-auto pt-5 border-t border-[#153c75]">
+                    <div className="text-xs font-extrabold text-[#ffffff] mb-3">افتخارات و مدال‌ها</div>
                     <ul className="space-y-2.5">
                       {(player.medals || []).map((medal, i) => {
                         const c = medalColors[medal.kind] || medalColors["برنز"];
                         return (
                           <li key={`${medal.title}-${i}`} className="flex items-start gap-2.5 rounded-xl px-3 py-2" style={{ backgroundColor: c.bg }}>
                             <MedalIcon kind={medal.kind} />
-                            <span className="text-[0.83rem] leading-6 text-[#40566a] font-semibold">
+                            <span className="text-[0.83rem] leading-6 text-[#c5d2e5] font-semibold">
                               <span className="font-extrabold ml-1" style={{ color: c.text }}>مدال {medal.kind}:</span>
                               {medal.title}
                             </span>
@@ -184,10 +184,10 @@ export default function AchievementsPage() {
             </div>
           )}
 
-          <div className="mt-10 card bg-gradient-to-l from-[#0c223a] to-[#164962] text-white border-0 p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-10 card bg-gradient-to-l from-[#06152f] to-[#0b2d60] text-white border-0 p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <h3 className="text-xl md:text-2xl font-extrabold mb-2">می‌خواهی تو هم جزو افتخارات سونامی باشی؟</h3>
-              <p className="text-[#c5d6e3] leading-7 text-sm md:text-base">
+              <p className="text-[#c5d2e5] leading-7 text-sm md:text-base">
                 کلاس‌های ما برای رده‌های سنی مختلف باز است؛ کافی است نخستین گام را برداری و به خانواده باشگاه بپیوندی.
               </p>
             </div>

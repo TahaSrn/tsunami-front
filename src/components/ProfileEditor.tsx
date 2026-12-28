@@ -51,14 +51,14 @@ function DocumentUpload({
 }) {
   const ref = useRef<HTMLInputElement>(null);
   return (
-    <div className="rounded-2xl border border-dashed border-[#cddbe5] bg-[#f8fafb] p-5">
+    <div className="rounded-2xl border border-dashed border-[#1c477d] bg-[#071a36] p-5">
       <div className="flex items-start gap-4">
-        <div className="w-20 h-20 rounded-xl bg-white border border-[#e2eaf0] overflow-hidden flex items-center justify-center shrink-0">
+        <div className="w-20 h-20 rounded-xl bg-[#082d60] border border-[#1c477d] overflow-hidden flex items-center justify-center shrink-0">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={preview} alt={label} className="w-full h-full object-cover" />
           ) : (
-            <svg viewBox="0 0 24 24" className="w-7 h-7 text-[#9bb0bf]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="w-7 h-7 text-[#7c94b8]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <circle cx="8.5" cy="8.5" r="1.5" />
               <path d="m21 15-5-5L5 21" />
@@ -66,8 +66,8 @@ function DocumentUpload({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="font-bold text-[#102033] text-sm">{label} <span className="text-[#e85d4a]">*</span></div>
-          <p className="text-xs text-[#7a8a99] leading-6 mt-1">{description}</p>
+          <div className="font-bold text-[#ffffff] text-sm">{label} <span className="text-[#ff7468]">*</span></div>
+          <p className="text-xs text-[#9fb4d4] leading-6 mt-1">{description}</p>
           <input ref={ref} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onSelect(f); }} />
           <button type="button" onClick={() => ref.current?.click()} className="btn-secondary !py-2 !px-4 !text-xs !rounded-xl mt-3">
             {hasExisting ? "تعویض عکس" : "انتخاب عکس"}
@@ -287,21 +287,21 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
     <div className="space-y-6">
       {!isAdmin && (
         <div className={`card p-5 md:p-6 border-r-4 ${
-          status === "approved" ? "border-r-[#1a9e8f] bg-[#f2fbf9]" : status === "rejected" ? "border-r-[#e85d4a] bg-[#fff7f6]" : status === "pending" ? "border-r-[#e0a11c] bg-[#fffaf0]" : "border-r-[#3b82f6] bg-[#f5f9ff]"
+          status === "approved" ? "border-r-[#ff7900] bg-[#0e2f66]" : status === "rejected" ? "border-r-[#ff7468] bg-[#2e1a1c]" : status === "pending" ? "border-r-[#f0b429] bg-[#2a2110]" : "border-r-[#36a9ff] bg-[#0b3268]"
         }`}>
           <div className="flex items-start gap-3.5">
             <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-              status === "approved" ? "bg-[#e6f7f5] text-[#1a9e8f]" : status === "rejected" ? "bg-[#fdecea] text-[#d45444]" : status === "pending" ? "bg-[#fff2d6] text-[#c07a00]" : "bg-[#e8f0fe] text-[#3b82f6]"
+              status === "approved" ? "bg-[#0e2f66] text-[#36a9ff]" : status === "rejected" ? "bg-[#3a1f20] text-[#ff7468]" : status === "pending" ? "bg-[#3a2e12] text-[#ffc857]" : "bg-[#0e2f66] text-[#36a9ff]"
             }`}>
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {status === "approved" ? <path d="m5 12 4.5 4.5L19 7" /> : status === "rejected" ? <path d="M12 8v5M12 17h.01M10.3 3.9 2.5 17.5A2 2 0 0 0 4.2 20.5h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /> : <circle cx="12" cy="12" r="9" />}
               </svg>
             </span>
             <div>
-              <h2 className="font-extrabold text-[#102033]">
+              <h2 className="font-extrabold text-[#ffffff]">
                 {status === "approved" ? "ثبت‌نام شما توسط ادمین تأیید شده است" : status === "rejected" ? "ثبت‌نام شما رد شده است" : status === "pending" ? "اطلاعات شما در انتظار تأیید ادمین است" : "تکمیل پروفایل و ثبت‌نام"}
               </h2>
-              <p className="text-sm text-[#5f7182] leading-7 mt-1">
+              <p className="text-sm text-[#c5d2e5] leading-7 mt-1">
                 {status === "approved"
                   ? "اکنون می‌توانید در کلاس‌های باشگاه ثبت‌نام کنید."
                   : status === "rejected"
@@ -317,9 +317,9 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
 
       <form onSubmit={onSubmit} className="space-y-6">
         <div className="card p-6 md:p-7">
-          <h2 className="font-bold text-[#102033] text-lg mb-5">عکس پروفایل</h2>
+          <h2 className="font-bold text-[#ffffff] text-lg mb-5">عکس پروفایل</h2>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div className="w-28 h-28 rounded-3xl bg-[#eef5f7] border border-[#dbe7ee] overflow-hidden flex items-center justify-center text-4xl font-extrabold text-[#5aa8a0] shrink-0">
+            <div className="w-28 h-28 rounded-3xl bg-[#071a36] border border-[#1c477d] overflow-hidden flex items-center justify-center text-4xl font-extrabold text-[#36a9ff] shrink-0">
               {avatarPreview ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={avatarPreview} alt="تصویر پروفایل" className="w-full h-full object-cover" />
@@ -328,7 +328,7 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
               )}
             </div>
             <div className="flex-1">
-              <p className="text-[#5a6d7f] text-sm leading-7 mb-4">
+              <p className="text-[#c5d2e5] text-sm leading-7 mb-4">
                 یک عکس واضح برای پروفایل خود انتخاب کنید. این عکس در پنل کاربری شما نمایش داده می‌شود. (حداکثر ۲ مگابایت، فرمت JPG/PNG)
               </p>
               <div className="flex flex-wrap gap-3">
@@ -347,18 +347,18 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
         </div>
 
         <div className="card p-6 md:p-7">
-          <h2 className="font-bold text-[#102033] text-lg mb-1">اطلاعات فردی</h2>
-          <p className="text-sm text-[#7a8a99] mb-6">
+          <h2 className="font-bold text-[#ffffff] text-lg mb-1">اطلاعات فردی</h2>
+          <p className="text-sm text-[#9fb4d4] mb-6">
             {isAdmin ? "اطلاعات فردی خود را ویرایش کنید." : "تمام فیلدهای ستاره‌دار الزامی هستند و برای تأیید ثبت‌نام نزد ادمین ارسال می‌شوند."}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label className="input-label" htmlFor="name">نام و نام خانوادگی {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="name">نام و نام خانوادگی {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="name" className="input-field" value={form.name} onChange={set("name")} required />
             </div>
             <div>
-              <label className="input-label" htmlFor="phone">شماره موبایل {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="phone">شماره موبایل {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="phone" className="input-field" value={form.phone} onChange={set("phone")} dir="ltr" required />
             </div>
             <div>
@@ -366,7 +366,7 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
               <input id="email" type="email" className="input-field" value={form.email} onChange={set("email")} dir="ltr" placeholder="name@example.com" />
             </div>
             <div>
-              <label className="input-label">تاریخ تولد {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label">تاریخ تولد {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <DatePicker
                 value={birthDateValue}
                 onChange={(date: DateObject | null) => {
@@ -388,11 +388,11 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
               />
             </div>
             <div>
-              <label className="input-label" htmlFor="nationalId">کد ملی {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="nationalId">کد ملی {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="nationalId" className="input-field" value={form.nationalId} onChange={set("nationalId")} dir="ltr" placeholder="کد ملی" required={req("nationalId")} />
             </div>
             <div>
-              <label className="input-label" htmlFor="gender">جنسیت {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="gender">جنسیت {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <select id="gender" className="input-field" value={form.gender} onChange={set("gender")} required={req("gender")}>
                 <option value="">انتخاب کنید</option>
                 <option value="male">آقا</option>
@@ -400,18 +400,18 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
               </select>
             </div>
             <div>
-              <label className="input-label" htmlFor="belt">درجه کمربند {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="belt">درجه کمربند {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <select id="belt" className="input-field" value={form.belt} onChange={set("belt")} required={req("belt")}>
                 <option value="">انتخاب کنید</option>
                 {BELTS.map((b) => <option key={b} value={b}>{b}</option>)}
               </select>
             </div>
             <div>
-              <label className="input-label" htmlFor="emergencyContact">شماره تماس اضطراری {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="emergencyContact">شماره تماس اضطراری {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="emergencyContact" className="input-field" value={form.emergencyContact} onChange={set("emergencyContact")} dir="ltr" placeholder="شماره یکی از نزدیکان" required={req("emergencyContact")} />
             </div>
             <div className="sm:col-span-2">
-              <label className="input-label" htmlFor="address">آدرس {!isAdmin && <span className="text-[#e85d4a]">*</span>}</label>
+              <label className="input-label" htmlFor="address">آدرس {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="address" className="input-field" value={form.address} onChange={set("address")} placeholder="آدرس محل سکونت..." required={req("address")} />
             </div>
             <div className="sm:col-span-2">
@@ -424,8 +424,8 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
         {!isAdmin && (
           <>
             <div className="card p-6 md:p-7">
-              <h2 className="font-bold text-[#102033] text-lg mb-1">مدارک ورزشی و پزشکی</h2>
-              <p className="text-sm text-[#7a8a99] mb-5">
+              <h2 className="font-bold text-[#ffffff] text-lg mb-1">مدارک ورزشی و پزشکی</h2>
+              <p className="text-sm text-[#9fb4d4] mb-5">
                 این دو مدرک برای بررسی پرونده توسط ادمین الزامی است. عکس‌ها باید واضح و خوانا باشند (حداکثر ۲ مگابایت).
               </p>
               <div className="grid md:grid-cols-2 gap-4">
@@ -447,20 +447,20 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
             </div>
 
             <div className="card p-6 md:p-7">
-              <h2 className="font-bold text-[#102033] text-lg mb-1">تعهدنامه و قوانین باشگاه</h2>
-              <p className="text-xs text-[#7a8a99]">{AGREEMENT_TITLE}</p>
-              <div className="mt-4 bg-[#f7f9fb] border border-[#e6ecf2] rounded-2xl p-5 text-sm text-[#4c6174] leading-8 space-y-2.5 max-h-[420px] overflow-y-auto">
-                <p className="font-bold text-[#24384a]">اینجانب با مطالعه مفاد زیر، تعهد می‌نمایم:</p>
+              <h2 className="font-bold text-[#ffffff] text-lg mb-1">تعهدنامه و قوانین باشگاه</h2>
+              <p className="text-xs text-[#9fb4d4]">{AGREEMENT_TITLE}</p>
+              <div className="mt-4 bg-[#071a36] border border-[#1c477d] rounded-2xl p-5 text-sm text-[#c5d2e5] leading-8 space-y-2.5 max-h-[420px] overflow-y-auto">
+                <p className="font-bold text-[#ffffff]">اینجانب با مطالعه مفاد زیر، تعهد می‌نمایم:</p>
                 {AGREEMENT_CLAUSES.map((clause, index) => (
                   <p key={index}>{(index + 1).toLocaleString("fa-IR")}. {clause}</p>
                 ))}
               </div>
               <label className="mt-5 flex items-start gap-3 cursor-pointer select-none">
                 <input type="checkbox" checked={agreement} onChange={(e) => setAgreement(e.target.checked)} className="sr-only" />
-                <span className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${agreement ? "bg-[#1a9e8f] border-[#1a9e8f] text-white" : "bg-white border-[#cbd7e2] text-transparent"}`}>
+                <span className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 mt-0.5 transition-colors ${agreement ? "bg-[#ff7900] border-[#ff7900] text-[#06152f]" : "bg-[#082d60] border-[#2a5fa8] text-transparent"}`}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" /></svg>
                 </span>
-                <span className="text-sm font-bold text-[#24384a] leading-7">با تمام مفاد تعهدنامه و قوانین باشگاه موافقت نموده و آن را می‌پذیرم <span className="text-[#e85d4a]">*</span></span>
+                <span className="text-sm font-bold text-[#ffffff] leading-7">با تمام مفاد تعهدنامه و قوانین باشگاه موافقت نموده و آن را می‌پذیرم <span className="text-[#ff7468]">*</span></span>
               </label>
             </div>
           </>
@@ -470,22 +470,22 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
           <button type="submit" className="btn-primary" disabled={saving}>
             {saving ? "در حال ارسال..." : isAdmin ? "ذخیره تغییرات" : status === "pending" || status === "approved" ? "ذخیره و به‌روزرسانی اطلاعات" : "ارسال اطلاعات برای تأیید ادمین"}
           </button>
-          <p className="text-xs text-[#7a8a99]">
+          <p className="text-xs text-[#9fb4d4]">
             {isAdmin ? "تغییرات در حساب شما ذخیره می‌شود." : "پس از ارسال، ادمین پرونده شما را بررسی و تأیید می‌کند."}
           </p>
         </div>
       </form>
 
-      <form onSubmit={onPasswordSubmit} className="card p-6 md:p-7 border-t-4 border-t-[#1a9e8f]">
+      <form onSubmit={onPasswordSubmit} className="card p-6 md:p-7 border-t-4 border-t-[#ff7900]">
         <div className="flex items-center gap-3 mb-1">
-          <span className="w-10 h-10 rounded-xl bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
             <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /><path d="M12 15v2" />
             </svg>
           </span>
-          <h2 className="font-bold text-[#102033] text-lg">تغییر رمز عبور</h2>
+          <h2 className="font-bold text-[#ffffff] text-lg">تغییر رمز عبور</h2>
         </div>
-        <p className="text-sm text-[#7a8a99] mb-6">برای امنیت حساب خود، رمز عبور را دوره‌ای به‌روزرسانی کنید (حداقل ۸ کاراکتر).</p>
+        <p className="text-sm text-[#9fb4d4] mb-6">برای امنیت حساب خود، رمز عبور را دوره‌ای به‌روزرسانی کنید (حداقل ۸ کاراکتر).</p>
         <div className="grid sm:grid-cols-3 gap-5">
           <div>
             <label className="input-label" htmlFor="currentPassword">رمز عبور فعلی *</label>

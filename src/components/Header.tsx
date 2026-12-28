@@ -71,14 +71,14 @@ export function Header() {
     <div className="lg:hidden fixed inset-0 z-[100]" id="mobile-menu" role="dialog" aria-modal="true">
       <button
         aria-label="بستن منو"
-        className={`absolute inset-0 bg-[#081a2d]/50 backdrop-blur-[3px] transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+        className={`absolute inset-0 bg-[#030d1f]/50 backdrop-blur-[3px] transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0 pointer-events-none"}`}
         onClick={close}
       />
       <div
-        className={`absolute top-0 right-0 h-[100dvh] w-[65vw] max-w-[360px] min-w-[280px] bg-[#fbfcfd] shadow-2xl shadow-black/20 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${visible ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute top-0 right-0 h-[100dvh] w-[65vw] max-w-[360px] min-w-[280px] bg-[#071a36] shadow-2xl shadow-black/20 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${visible ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="relative overflow-hidden p-5 pb-6 bg-[#0c223a] text-white shrink-0">
-          <div className="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-[#1a9e8f]/20 blur-2xl" aria-hidden="true" />
+        <div className="relative overflow-hidden p-5 pb-6 bg-[#06152f] text-white shrink-0">
+          <div className="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-[#1685e8]/25 blur-2xl" aria-hidden="true" />
           <div className="flex items-center justify-between relative">
             <div className="flex items-center gap-3">
               <span className="relative w-12 h-12 rounded-2xl overflow-hidden bg-white/10 ring-1 ring-white/20">
@@ -86,14 +86,14 @@ export function Header() {
               </span>
               <div>
                 <div className="font-extrabold text-lg leading-none">سونامی</div>
-                <div className="text-[10px] text-[#8eddd3] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</div>
+                <div className="text-[10px] text-[#bfe0ff] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</div>
               </div>
             </div>
             <button onClick={close} className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-colors" aria-label="بستن">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
           </div>
-          <p className="relative mt-4 text-sm text-[#b9d1df]">منوی باشگاه تکواندو سونامی</p>
+          <p className="relative mt-4 text-sm text-[#c5d2e5]">منوی باشگاه تکواندو سونامی</p>
         </div>
 
         <nav className="p-4 flex flex-col gap-2 flex-1 overflow-y-auto" aria-label="منوی موبایل">
@@ -106,34 +106,34 @@ export function Header() {
                 onClick={close}
                 className={`group flex items-center gap-4 px-4 py-3.5 rounded-2xl border transition-all duration-300 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"} ${
                   active
-                    ? "bg-[#eaf8f6] border-[#cfeae6] text-[#0f6f64] shadow-sm"
-                    : "bg-white border-[#ebeff3] text-[#334a5e] hover:border-[#d7e7e4] hover:bg-[#f7fbfa]"
+                    ? "bg-[#0e2f66] border-[#1c477d] text-[#7cc0ff] shadow-sm"
+                    : "bg-[#082d60] border-[#1c477d] text-[#dce5f1] hover:border-[#1c477d] hover:bg-[#071a36]"
                 }`}
                 style={{ transitionDelay: visible ? `${70 + i * 45}ms` : "0ms" }}
               >
-                <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? "bg-[#1a9e8f] text-white" : "bg-[#f2f6f8] text-[#6a8192] group-hover:bg-[#e9f6f4] group-hover:text-[#1a9e8f]"}`}>
+                <span className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${active ? "bg-[#1255b5] text-white" : "bg-[#0b3a78] text-[#8ea6c8] group-hover:bg-[#0b3a78] group-hover:text-[#ff7900]"}`}>
                   {l.icon}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-bold text-[0.95rem]">{l.label}</span>
-                  <span className={`block text-[11px] mt-0.5 ${active ? "text-[#4f9a91]" : "text-[#8a9aa8]"}`}>{l.hint}</span>
+                  <span className={`block text-[11px] mt-0.5 ${active ? "text-[#7cc0ff]" : "text-[#8ea6c8]"}`}>{l.hint}</span>
                 </span>
-                <svg viewBox="0 0 24 24" className={`w-4 h-4 shrink-0 ${active ? "text-[#1a9e8f]" : "text-[#b7c5d1]"}`} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 18-6-6 6-6"/></svg>
+                <svg viewBox="0 0 24 24" className={`w-4 h-4 shrink-0 ${active ? "text-[#8fc7ff]" : "text-[#7c94b8]"}`} fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m15 18-6-6 6-6"/></svg>
               </Link>
             );
           })}
         </nav>
 
-        <div className="p-4 border-t border-[#e8edf1] bg-white shrink-0">
+        <div className="p-4 border-t border-[#1c477d] bg-[#071a36] shrink-0">
           {!ready ? null : user ? (
             <div className="space-y-2">
               <div className="flex items-center gap-3 px-3 py-2 mb-2">
-                <span className="w-10 h-10 rounded-full bg-[#1a9e8f] text-white flex items-center justify-center text-sm font-extrabold overflow-hidden">
+                <span className="w-10 h-10 rounded-full bg-[#1255b5] text-white flex items-center justify-center text-sm font-extrabold overflow-hidden">
                   {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
                 </span>
                 <div className="min-w-0">
-                  <div className="font-bold text-[#102033] text-sm truncate">{user.name}</div>
-                  <div className="text-[11px] text-[#7a8a99]" dir="ltr">{user.phone}</div>
+                  <div className="font-bold text-[#ffffff] text-sm truncate">{user.name}</div>
+                  <div className="text-[11px] text-[#9fb4d4]" dir="ltr">{user.phone}</div>
                 </div>
               </div>
               <Link href={profileHref} onClick={close} title="مشاهده و ویرایش پروفایل من" className="btn-primary !w-full !rounded-xl !shadow-none">
@@ -144,7 +144,7 @@ export function Header() {
                 {dashboardIcon}
                 <span>پنل کاربری</span>
               </Link>
-              <button onClick={() => { logout(); close(); }} className="btn-secondary !w-full !rounded-xl !text-[#c94a3a]">
+              <button onClick={() => { logout(); close(); }} className="btn-secondary !w-full !rounded-xl !text-[#ff7468]">
                 {logoutIcon}
                 <span>خروج از حساب</span>
               </button>
@@ -161,15 +161,15 @@ export function Header() {
   ) : null;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#e6ebf1]">
+    <header className="sticky top-0 z-50 bg-[#071a36]/95 backdrop-blur-md border-b border-[#1c477d]">
       <div className="container-page flex items-center justify-between h-[80px] gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="باشگاه تکواندو سونامی">
-          <span className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden bg-white ring-1 ring-[#e6ebf1] shadow-sm">
+          <span className="relative w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden bg-white ring-1 ring-[#1c477d] shadow-sm">
             <Image src="/sunamiLogo.png" alt="لوگوی باشگاه سونامی" fill className="object-contain p-1" sizes="(max-width: 1024px) 48px, 56px" priority />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-[1.4rem] lg:text-[1.55rem] font-extrabold text-[#0c223a] tracking-tight">سونامی</span>
-            <span className="text-[0.68rem] font-semibold text-[#1a9e8f] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</span>
+            <span className="text-[1.4rem] lg:text-[1.55rem] font-extrabold text-[#ffffff] tracking-tight">سونامی</span>
+            <span className="text-[0.68rem] font-semibold text-[#36a9ff] tracking-[0.18em] mt-1.5">TAEKWONDO CLUB</span>
           </span>
         </Link>
 
@@ -177,8 +177,8 @@ export function Header() {
           {navLinks.map((l) => {
             const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
             return (
-              <Link key={l.href} href={l.href} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-[0.9rem] font-semibold transition-colors ${active ? "text-[#1a9e8f] bg-[#e6f7f5]" : "text-[#415467] hover:text-[#0c223a] hover:bg-[#f3f6f9]"}`}>
-                <span className={active ? "text-[#1a9e8f]" : "text-[#7a8d9d]"}>{l.icon}</span>
+              <Link key={l.href} href={l.href} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-[0.9rem] font-semibold transition-colors ${active ? "text-white bg-[#1255b5]" : "text-[#c5d2e5] hover:text-[#ffffff] hover:bg-[#0b3a78]"}`}>
+                <span className={active ? "text-white" : "text-[#8ea6c8]"}>{l.icon}</span>
                 <span>{l.label}</span>
               </Link>
             );
@@ -187,16 +187,16 @@ export function Header() {
 
         <div className="hidden lg:flex items-center gap-3">
           {!ready ? (
-            <div className="w-28 h-10 rounded-xl bg-[#f0f3f6] animate-pulse" />
+            <div className="w-28 h-10 rounded-xl bg-[#0b3a78] animate-pulse" />
           ) : user ? (
             <div className="flex items-center gap-2">
               <Link
                 href={profileHref}
                 title="مشاهده و ویرایش پروفایل من"
                 aria-label="پروفایل من"
-                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-[0.88rem] font-bold transition-colors ${isProfile ? "bg-[#0c223a] text-white" : "bg-[#eef6f5] text-[#0f6f64] hover:bg-[#dff1ee]"}`}
+                className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-[0.88rem] font-bold transition-colors ${isProfile ? "bg-[#1255b5] text-white" : "bg-[#0e2f66] text-[#7cc0ff] hover:bg-[#163e7a]"}`}
               >
-                <span className="w-8 h-8 rounded-full bg-[#1a9e8f] text-white flex items-center justify-center text-xs font-extrabold overflow-hidden ring-2 ring-white/70 shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#1255b5] text-white flex items-center justify-center text-xs font-extrabold overflow-hidden ring-2 ring-white/70 shrink-0">
                   {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
                 </span>
                 <span>پروفایل من</span>
@@ -215,7 +215,7 @@ export function Header() {
           )}
         </div>
 
-        <button className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#dbe3ec] text-[#0c223a] bg-white hover:bg-[#f7f9fb] transition-colors" onClick={() => setOpen(true)} aria-label="باز کردن منو" aria-expanded={open} aria-controls="mobile-menu">
+        <button className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#2a5fa8] text-[#ffffff] bg-[#082d60] hover:bg-[#071a36] transition-colors" onClick={() => setOpen(true)} aria-label="باز کردن منو" aria-expanded={open} aria-controls="mobile-menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>

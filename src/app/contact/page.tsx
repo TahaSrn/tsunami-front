@@ -20,8 +20,8 @@ export default function ContactPage() {
       <section className="py-16 md:py-20">
         <div className="container-page grid lg:grid-cols-[1fr_420px] gap-8 items-start">
           <div className="card p-7 md:p-8">
-            <h2 className="font-bold text-[#102033] text-xl mb-2">ارسال پیام</h2>
-            <p className="text-[#6a7c8d] text-sm mb-6 leading-7">پیام شما در سیستم باشگاه ثبت می‌شود و در اسرع وقت بررسی خواهد شد.</p>
+            <h2 className="font-bold text-[#ffffff] text-xl mb-2">ارسال پیام</h2>
+            <p className="text-[#c5d2e5] text-sm mb-6 leading-7">پیام شما در سیستم باشگاه ثبت می‌شود و در اسرع وقت بررسی خواهد شد.</p>
             <ContactForm />
           </div>
 

@@ -155,8 +155,8 @@ export default function PaymentsPage() {
     <DashboardShell title="پرداخت و شهریه" subtitle="رسید پرداخت خود را ثبت کنید تا بعد از بررسی وضعیت آن مشخص شود.">
       <div className="grid lg:grid-cols-[1fr_340px] gap-6 mb-6 items-start">
         <div className="card p-6 md:p-7">
-          <h2 className="font-bold text-[#102033] text-lg mb-1">ثبت پرداخت جدید</h2>
-          <p className="text-sm text-[#7a8a99] mb-6">پس از واریز شهریه، اطلاعات و عکس آن را در این فرم ثبت کنید.</p>
+          <h2 className="font-bold text-[#ffffff] text-lg mb-1">ثبت پرداخت جدید</h2>
+          <p className="text-sm text-[#9fb4d4] mb-6">پس از واریز شهریه، اطلاعات و عکس آن را در این فرم ثبت کنید.</p>
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div className="grid sm:grid-cols-2 gap-5">
@@ -169,7 +169,7 @@ export default function PaymentsPage() {
                     return <option key={enrollment.id} value={enrollment.classId}>{classItem?.title || "کلاس"}</option>;
                   })}
                 </select>
-                {myEnrollments.length === 0 && <p className="text-xs text-[#d45444] mt-2">برای ثبت شهریه ابتدا در یک کلاس ثبت‌نام کنید.</p>}
+                {myEnrollments.length === 0 && <p className="text-xs text-[#ff7468] mt-2">برای ثبت شهریه ابتدا در یک کلاس ثبت‌نام کنید.</p>}
               </div>
               {isSessionFee && selectedClass && (
                 <div>
@@ -185,21 +185,21 @@ export default function PaymentsPage() {
                     value={sessions}
                     onChange={(e) => setSessions(e.target.value)}
                   />
-                  <p className="text-xs text-[#6a8b84] mt-2">{formatToman(selectedClass.price)} برای هر جلسه</p>
+                  <p className="text-xs text-[#9fb4d4] mt-2">{formatToman(selectedClass.price)} برای هر جلسه</p>
                 </div>
               )}
               <div>
                 <label className="input-label" htmlFor="amount">{isSessionFee ? "مبلغ کل (تومان) *" : "مبلغ شهریه (تومان) *"}</label>
                 <input
                   id="amount"
-                  className="input-field bg-[#f5f8fa] font-bold text-[#102033] cursor-not-allowed"
+                  className="input-field bg-[#0b3268] font-bold text-[#ffffff] cursor-not-allowed"
                   value={amount}
                   readOnly
                   dir="ltr"
                   required
                 />
                 {amount && Number(amount) > 0 && selectedClass && (
-                  <p className="text-xs text-[#6a8b84] mt-2">
+                  <p className="text-xs text-[#9fb4d4] mt-2">
                     {isSessionFee
                       ? `${formatToman(selectedClass.price)} × ${sessionsNum.toLocaleString("fa-IR")} جلسه · مبلغ قابل تغییر نیست`
                       : `${formatToman(Number(amount))} · مبلغ شهریه این کلاس است و قابل تغییر نیست`}
@@ -216,7 +216,7 @@ export default function PaymentsPage() {
                     </option>
                   ))}
                 </select>
-                {classId && availableMonths.length === 0 && <p className="text-xs text-[#d45444] mt-2">هنوز ماه قابل پرداختی برای این ثبت‌نام وجود ندارد.</p>}
+                {classId && availableMonths.length === 0 && <p className="text-xs text-[#ff7468] mt-2">هنوز ماه قابل پرداختی برای این ثبت‌نام وجود ندارد.</p>}
               </div>
             </div>
 
@@ -227,14 +227,14 @@ export default function PaymentsPage() {
 
             <div>
               <label className="input-label">فایل رسید پرداخت *</label>
-              <div className="border-2 border-dashed border-[#d7e2ea] rounded-2xl p-5 bg-[#fbfcfd]">
+              <div className="border-2 border-dashed border-[#1c477d] rounded-2xl p-5 bg-[#071a36]">
                 <input ref={fileRef} type="file" accept="image/*,application/pdf" className="hidden" onChange={onPickReceipt} />
                 {!receiptFile ? (
                   <div className="text-center py-3">
-                    <div className="w-12 h-12 mx-auto rounded-xl bg-[#eef5f7] text-[#5a8a96] flex items-center justify-center mb-3">
+                    <div className="w-12 h-12 mx-auto rounded-xl bg-[#071a36] text-[#8ea6c8] flex items-center justify-center mb-3">
                       <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 20h16"/></svg>
                     </div>
-                    <p className="text-sm text-[#5a6d7f] mb-3">فایل رسید را انتخاب کنید (عکس یا PDF، حداکثر ۵ مگابایت)</p>
+                    <p className="text-sm text-[#c5d2e5] mb-3">فایل رسید را انتخاب کنید (عکس یا PDF، حداکثر ۵ مگابایت)</p>
                     <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary !py-2.5 !px-5 !text-sm">
                       انتخاب فایل رسید
                     </button>
@@ -242,17 +242,17 @@ export default function PaymentsPage() {
                 ) : (
                   <div className="flex items-center justify-between gap-4 flex-wrap">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-xl bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
                         <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
                       </div>
                       <div className="min-w-0">
-                        <div className="font-semibold text-[#102033] text-sm truncate">{receiptName}</div>
-                        <div className="text-xs text-[#1a8a5c] mt-1">فایل آماده ارسال است</div>
+                        <div className="font-semibold text-[#ffffff] text-sm truncate">{receiptName}</div>
+                        <div className="text-xs text-[#42d68f] mt-1">فایل آماده ارسال است</div>
                       </div>
                     </div>
                     <div className="flex gap-2">
                       <button type="button" onClick={() => fileRef.current?.click()} className="btn-ghost !text-sm">تغییر فایل</button>
-                      <button type="button" onClick={clearReceipt} className="btn-ghost !text-sm !text-[#d45444] hover:!bg-[#fdecea]">حذف</button>
+                      <button type="button" onClick={clearReceipt} className="btn-ghost !text-sm !text-[#ff7468] hover:!bg-[#3a1f20]">حذف</button>
                     </div>
                   </div>
                 )}
@@ -265,36 +265,36 @@ export default function PaymentsPage() {
 
         <div className="space-y-5">
           <div className="card p-6">
-            <h3 className="font-bold text-[#102033] mb-4">خلاصه وضعیت</h3>
+            <h3 className="font-bold text-[#ffffff] mb-4">خلاصه وضعیت</h3>
             <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between py-2 border-b border-[#eef2f6]">
-                <span className="text-[#6a7c8d]">تعداد کلاس‌های شما</span>
-                <span className="font-bold text-[#102033]">{myEnrollments.length.toLocaleString("fa-IR")} کلاس</span>
+              <div className="flex items-center justify-between py-2 border-b border-[#153c75]">
+                <span className="text-[#c5d2e5]">تعداد کلاس‌های شما</span>
+                <span className="font-bold text-[#ffffff]">{myEnrollments.length.toLocaleString("fa-IR")} کلاس</span>
               </div>
-              <div className="flex items-center justify-between py-2 border-b border-[#eef2f6]">
-                <span className="text-[#6a7c8d]">جمع شهریه ماهانه</span>
-                <span className="font-extrabold text-[#0c223a]">{formatToman(monthlyTotal)}</span>
+              <div className="flex items-center justify-between py-2 border-b border-[#153c75]">
+                <span className="text-[#c5d2e5]">جمع شهریه ماهانه</span>
+                <span className="font-extrabold text-[#ffffff]">{formatToman(monthlyTotal)}</span>
               </div>
               <div className="flex items-center justify-between py-2">
-                <span className="text-[#6a7c8d]">آخرین پرداخت شما</span>
+                <span className="text-[#c5d2e5]">آخرین پرداخت شما</span>
                 {myPayments[0] ? (
                   <span className={`status-badge ${statusClass(myPayments[0].status)}`}>{statusLabel(myPayments[0].status)}</span>
                 ) : (
-                  <span className="text-[#9aa8b6]">-</span>
+                  <span className="text-[#7c94b8]">-</span>
                 )}
               </div>
             </div>
-            <p className="text-xs text-[#7a8a99] mt-4 leading-6">
+            <p className="text-xs text-[#9fb4d4] mt-4 leading-6">
               با انتخاب کلاس، مبلغ به‌صورت خودکار محاسبه می‌شود و امکان تغییر آن وجود ندارد. در کلاس‌های جلسه‌ای تعداد جلسات را وارد کنید تا مبلغ برابر با شهریه هر جلسه ضرب در تعداد جلسات شود. می‌توانید شهریه ماه جاری تا ۵ ماه آینده را ثبت کنید.
             </p>
           </div>
 
-          <div className="bg-[#f0f8ff] border border-[#d8e8f5] rounded-2xl p-5">
-            <h3 className="font-bold text-[#1f4f7a] mb-2 flex items-center gap-2">
+          <div className="bg-[#0b3268] border border-[#123a78] rounded-2xl p-5">
+            <h3 className="font-bold text-[#bfe0ff] mb-2 flex items-center gap-2">
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
               روند بررسی پرداخت
             </h3>
-            <ul className="text-sm text-[#4a6a85] space-y-2 leading-7">
+            <ul className="text-sm text-[#9fb4d4] space-y-2 leading-7">
               <li>۱. رسید پرداخت را ارسال و ثبت می‌کنید.</li>
               <li>۲. پرداخت با وضعیت «در انتظار بررسی» ذخیره می‌شود.</li>
               <li>۳. مدیر بعداً آن را بررسی و تایید یا رد می‌کند.</li>
@@ -306,17 +306,17 @@ export default function PaymentsPage() {
 
       <div className="card p-6 md:p-7">
         <div className="flex items-center justify-between gap-4 mb-5">
-          <h2 className="font-bold text-[#102033] text-lg">تاریخچه پرداخت‌ها</h2>
-          <span className="text-sm text-[#7a8a99]">{myPayments.length.toLocaleString("fa-IR")} مورد</span>
+          <h2 className="font-bold text-[#ffffff] text-lg">تاریخچه پرداخت‌ها</h2>
+          <span className="text-sm text-[#9fb4d4]">{myPayments.length.toLocaleString("fa-IR")} مورد</span>
         </div>
 
         {myPayments.length === 0 ? (
-          <div className="bg-[#f8fafb] border border-dashed border-[#d7e2ea] rounded-2xl p-10 text-center">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#eef3f6] text-[#7a93a5] flex items-center justify-center mb-4">
+          <div className="bg-[#071a36] border border-dashed border-[#1c477d] rounded-2xl p-10 text-center">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#0b3a78] text-[#8ea6c8] flex items-center justify-center mb-4">
               <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
             </div>
-            <p className="text-[#6a7c8d] font-medium mb-1">هنوز پرداختی ثبت نشده است</p>
-            <p className="text-sm text-[#8a99a7]">پس از ارسال شهریه، رسید خود را در این قسمت ثبت کنید.</p>
+            <p className="text-[#c5d2e5] font-medium mb-1">هنوز پرداختی ثبت نشده است</p>
+            <p className="text-sm text-[#8ea6c8]">پس از ارسال شهریه، رسید خود را در این قسمت ثبت کنید.</p>
           </div>
         ) : (
           <div className="table-wrap">
@@ -334,25 +334,25 @@ export default function PaymentsPage() {
                 {myPayments.map((p) => (
                   <tr key={p.id}>
                     <td>
-                      <div className="font-semibold text-[#102033]">{p.month}</div>
-                      {p.sessions ? <div className="text-xs text-[#7a8a99] mt-1">{p.sessions.toLocaleString("fa-IR")} جلسه</div> : null}
-                      {p.description && <div className="text-xs text-[#7a8a99] mt-1 max-w-[240px] truncate">{p.description}</div>}
+                      <div className="font-semibold text-[#ffffff]">{p.month}</div>
+                      {p.sessions ? <div className="text-xs text-[#9fb4d4] mt-1">{p.sessions.toLocaleString("fa-IR")} جلسه</div> : null}
+                      {p.description && <div className="text-xs text-[#9fb4d4] mt-1 max-w-[240px] truncate">{p.description}</div>}
                     </td>
                     <td className="font-semibold whitespace-nowrap">{formatToman(p.amount)}</td>
-                    <td className="text-[#5f7182] whitespace-nowrap">{formatDate(p.createdAt)}</td>
+                    <td className="text-[#c5d2e5] whitespace-nowrap">{formatDate(p.createdAt)}</td>
                     <td>
                       {(p.receiptUrl || p.receiptData) ? (
                         <a
                           href={resolveMediaUrl(p.receiptUrl || p.receiptData)}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[#1a9e8f] font-semibold text-sm hover:underline"
+                          className="inline-flex items-center gap-1.5 text-[#ff7900] font-semibold text-sm hover:underline"
                         >
                           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2h16v-2"/></svg>
                           مشاهده
                         </a>
                       ) : (
-                        <span className="text-[#9aa8b6]">-</span>
+                        <span className="text-[#7c94b8]">-</span>
                       )}
                     </td>
                     <td>

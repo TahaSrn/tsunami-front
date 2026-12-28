@@ -30,7 +30,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" dir="rtl" className={`${vazir.variable} h-full`}>
-      <body className="min-h-full flex flex-col bg-[#f7f8fa] text-[#102033] antialiased">
+      <body className="min-h-full flex flex-col bg-[#06152f] text-[#ffffff] antialiased">
         <AuthProvider>
           <Toaster
             position="top-center"

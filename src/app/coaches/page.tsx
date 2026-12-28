@@ -21,8 +21,8 @@ export default function CoachesPage() {
         <div className="container-page max-w-5xl">
           <div className="card overflow-hidden">
             <div className="grid lg:grid-cols-[340px_1fr]">
-              <div className="bg-[#f4f9f8] border-b lg:border-b-0 lg:border-l border-[#e6eeec] p-8 md:p-10 flex flex-col items-center text-center justify-center">
-                <div className="relative w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden mb-6 shadow-xl ring-4 ring-white ring-offset-4 ring-offset-[#e6f3f1]">
+              <div className="bg-[#082044] border-b lg:border-b-0 lg:border-l border-[#1c477d] p-8 md:p-10 flex flex-col items-center text-center justify-center">
+                <div className="relative w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden mb-6 shadow-xl ring-4 ring-white ring-offset-4 ring-offset-[#0e2f66]">
                   <Image
                     src="/coach.png"
                     alt="استاد نسترن احمدی"
@@ -32,20 +32,20 @@ export default function CoachesPage() {
                     priority
                   />
                 </div>
-                <h2 className="font-extrabold text-[#102033] text-2xl mb-2">نسترن احمدی</h2>
-                <p className="text-[#1a9e8f] font-bold mb-5">استاد باشگاه تکواندو سونامی</p>
+                <h2 className="font-extrabold text-[#ffffff] text-2xl mb-2">نسترن احمدی</h2>
+                <p className="text-[#ff7900] font-bold mb-5">استاد باشگاه تکواندو سونامی</p>
                 <div className="flex flex-wrap justify-center gap-2">
-                  <span className="bg-white text-[#5a6d7f] text-xs font-bold px-3 py-2 rounded-full border border-[#e3ebea]">تکواندو</span>
-                  <span className="bg-white text-[#5a6d7f] text-xs font-bold px-3 py-2 rounded-full border border-[#e3ebea]">آموزش حرفه‌ای</span>
-                  <span className="bg-white text-[#5a6d7f] text-xs font-bold px-3 py-2 rounded-full border border-[#e3ebea]">همه رده‌های سنی</span>
+                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">تکواندو</span>
+                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">آموزش حرفه‌ای</span>
+                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">همه رده‌های سنی</span>
                 </div>
               </div>
 
               <div className="p-8 md:p-10">
                 <span className="section-kicker">معرفی</span>
-                <h3 className="text-2xl md:text-3xl font-extrabold text-[#0c223a] mb-5">درباره استاد نسترن احمدی</h3>
+                <h3 className="text-2xl md:text-3xl font-extrabold text-[#ffffff] mb-5">درباره استاد نسترن احمدی</h3>
 
-                <div className="space-y-4 text-[#5f7182] leading-9 text-[1rem]">
+                <div className="space-y-4 text-[#c5d2e5] leading-9 text-[1rem]">
                   <p>
                     استاد نسترن احمدی، استاد و مسئول آموزش در باشگاه تکواندو سونامی است. او با تمرکز بر آموزش اصولی، نظم ورزشی و تقویت اعتمادبه‌نفس، فضای تمرین را به گونه‌ای مدیریت می‌کند که هر ورزشکار بتواند متناسب با سن و سطح توانایی خود پیشرفت کند.
                   </p>
@@ -72,11 +72,11 @@ export default function CoachesPage() {
               "برنامه تمرینی متناسب با سطح هر ورزشکار",
               "محیطی امن، محترمانه و انگیزه‌بخش",
             ].map((item) => (
-              <div key={item} className="flex items-start gap-3 bg-white border border-[#e8edf2] rounded-2xl px-5 py-4 shadow-sm">
-                <span className="w-7 h-7 rounded-full bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center shrink-0 mt-0.5">
+              <div key={item} className="flex items-start gap-3 bg-[#082d60] border border-[#1c477d] rounded-2xl px-5 py-4 shadow-sm">
+                <span className="w-7 h-7 rounded-full bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0 mt-0.5">
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="m5 12 4 4 10-10"/></svg>
                 </span>
-                <span className="text-sm text-[#40566a] leading-7 font-medium">{item}</span>
+                <span className="text-sm text-[#c5d2e5] leading-7 font-medium">{item}</span>
               </div>
             ))}
           </div>
