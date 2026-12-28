@@ -18,6 +18,11 @@ type Player = {
   photo?: string;
   medals: Medal[];
 };
+type ClubAchievement = {
+  id: string;
+  title: string;
+  photo?: string;
+};
 
 const medalColors: Record<MedalKind, { text: string; bg: string; stroke: string }> = {
   طلا: { text: "#ffd166", bg: "#33290f", stroke: "#f0b429" },
@@ -39,6 +44,23 @@ function MedalIcon({ kind }: { kind: MedalKind }) {
 export default function AchievementsPage() {
   const [players, setPlayers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
+  const [clubAchievements, setClubAchievements] = useState<ClubAchievement[]>([]);
+  const [clubLoading, setClubLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    api<ClubAchievement[]>("/api/club-achievements")
+      .then((data) => {
+        if (active) setClubAchievements(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setClubLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -85,6 +107,84 @@ export default function AchievementsPage() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden py-16 md:py-20 border-b border-[#1c477d]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-16 left-[12%] w-[320px] h-[320px] rounded-full bg-[#ff7900]/10 blur-3xl" />
+          <div className="absolute bottom-0 right-[10%] w-[320px] h-[320px] rounded-full bg-[#1685e8]/10 blur-3xl" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(115deg, transparent 0px, transparent 90px, rgba(54,169,255,0.03) 90px, rgba(54,169,255,0.03) 180px)",
+            }}
+          />
+        </div>
+        <div className="container-page relative">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="section-kicker justify-center before:hidden after:content-[''] after:w-7 after:h-[3px] after:rounded-full after:bg-[#ff7900]">افتخارات گروهی</span>
+            <h2 className="section-title">افتخاراتی که با هم کسب کردیم</h2>
+            <p className="text-[#c5d2e5] leading-8 mt-3">قهرمانی‌ها و دستاوردهای تیمی بچه‌های باشگاه سونامی در مسابقات مختلف.</p>
+          </div>
+
+          {clubLoading ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="rounded-[24px] border border-[#1c477d] bg-[#082d60] overflow-hidden animate-pulse">
+                  <div className="aspect-[16/10] bg-[#0b3a78]" />
+                  <div className="p-5">
+                    <div className="h-5 w-2/3 rounded bg-[#0b3a78]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : clubAchievements.length === 0 ? (
+            <div className="card p-10 text-center text-[#c5d2e5]">
+              هنوز افتخار گروهی ثبت نشده است.
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {clubAchievements.map((item) => (
+                <article
+                  key={item.id || item.title}
+                  className="group relative overflow-hidden rounded-[24px] border border-[#1c477d] bg-gradient-to-br from-[#0a2a5c] via-[#082044] to-[#061a3d] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2a5fa8] hover:shadow-[0_18px_50px_-14px_rgba(22,133,232,0.45)]"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    {item.photo ? (
+                      <img
+                        src={apiUrl(item.photo)}
+                        alt={item.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1255b5] via-[#0b2d60] to-[#061a2f]">
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            backgroundImage:
+                              "repeating-linear-gradient(115deg, transparent 0px, transparent 26px, rgba(54,169,255,0.08) 26px, rgba(54,169,255,0.08) 52px)",
+                          }}
+                        />
+                        <svg viewBox="0 0 24 24" className="relative w-16 h-16 text-[#36a9ff]/40" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
+                        </svg>
+                      </div>
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061a3d] via-[#061a3d]/15 to-transparent" />
+                    <span className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm text-[#ff9633]">
+                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
+                      </svg>
+                    </span>
+                    <h3 className="absolute bottom-0 right-0 left-0 p-5 text-base md:text-lg font-extrabold text-[#ffffff] leading-7">{item.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
