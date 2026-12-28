@@ -8,7 +8,7 @@ import { PageHero } from "@/components/PageHero";
 import { api, apiUrl } from "@/lib/api";
 
 type MedalKind = "طلا" | "نقره" | "برنز";
-type Medal = { kind: MedalKind; title: string };
+type Medal = { kind: MedalKind; title: string; count?: number };
 type Player = {
   id: string;
   name: string;
@@ -176,7 +176,7 @@ export default function AchievementsPage() {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#061a3d] via-[#061a3d]/15 to-transparent" />
                     {item.year ? (
-                      <span className="absolute top-4 right-4 inline-flex items-center justify-center rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm px-3 py-1.5 text-xs font-extrabold text-[#ff9633]">
+                      <span className="absolute top-2 left-3 inline-flex items-center justify-center rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm px-3 py-1.5 text-xs font-extrabold text-[#ff9633]">
                         {item.year}
                       </span>
                     ) : (
@@ -292,7 +292,7 @@ export default function AchievementsPage() {
                     )}
                   </div>
 
-                  <div className="relative mt-auto pt-5 border-t border-[#153c75]">
+                  <div className="relative pt-5 border-t border-[#153c75]">
                     <div className="text-xs font-extrabold text-[#ffffff] mb-3">افتخارات و مدال‌ها</div>
                     <ul className="space-y-2.5">
                       {(player.medals || []).map((medal, i) => {
@@ -303,6 +303,14 @@ export default function AchievementsPage() {
                             <span className="text-[0.83rem] leading-6 text-[#c5d2e5] font-semibold">
                               <span className="font-extrabold ml-1" style={{ color: c.text }}>مدال {medal.kind}:</span>
                               {medal.title}
+                              {(medal.count || 1) > 1 && (
+                                <span
+                                  className="inline-flex items-center justify-center align-middle mr-1.5 rounded-full border px-2 py-0.5 text-[0.68rem] font-extrabold leading-none"
+                                  style={{ color: c.text, borderColor: c.stroke, backgroundColor: "rgba(255,255,255,0.07)" }}
+                                >
+                                  ×{(medal.count || 1).toLocaleString("fa-IR")}
+                                </span>
+                              )}
                             </span>
                           </li>
                         );
