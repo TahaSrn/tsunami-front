@@ -57,8 +57,6 @@ export default function AchievementsPage() {
     };
   }, []);
 
-  const totalMedals = players.reduce((sum, p) => sum + (p.medals?.length || 0), 0);
-
   return (
     <main className="flex-1">
       <PageHero
@@ -67,36 +65,44 @@ export default function AchievementsPage() {
         description="هر مدال، حاصل تمرین‌های مستمر، نظم و روحیه تیمی بچه‌های باشگاه تکواندو سونامی است. در اینجا با خانواده باشگاه و پرافتخارترین ورزشکارانمان آشنا شوید."
       />
 
-      <section className="py-14 md:py-20 bg-[#06152f]">
-        <div className="container-page">
-          <div className="card overflow-hidden">
-            <GroupPhoto />
+      <section className="relative overflow-hidden -mt-6 pt-2 pb-14 md:-mt-10 md:pt-3 md:pb-20 border-b border-[#1c477d]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[#1685e8]/10 blur-3xl" />
+          <div className="absolute bottom-0 -left-20 w-[300px] h-[300px] rounded-full bg-[#ff7900]/10 blur-3xl" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(115deg, transparent 0px, transparent 90px, rgba(54,169,255,0.03) 90px, rgba(54,169,255,0.03) 180px)",
+            }}
+          />
+        </div>
+        <div className="container-page relative">
+          <div className="relative">
+            <div className="absolute -inset-3 rounded-[30px] border border-[#1c477d]/60 rotate-[1.2deg]" aria-hidden="true" />
+            <div className="card overflow-hidden relative">
+              <GroupPhoto />
+            </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {[
-              { value: `${totalMedals}`, label: "مدال و مقام برتر" },
-              { value: `${players.length}`, label: "ورزشکار پرافتخار" },
-              { value: "۵", label: "رده و کمربند متفاوت" },
-            ].map((stat) => (
-              <div key={stat.label} className="card px-6 py-6 flex items-center gap-4">
-                <span className="w-12 h-12 rounded-2xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
-                  </svg>
-                </span>
-                <div>
-                  <div className="text-2xl font-extrabold text-[#ffffff] leading-none">{stat.value}</div>
-                  <div className="text-sm text-[#c5d2e5] font-semibold mt-2">{stat.label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-20">
-        <div className="container-page">
+      <section className="relative overflow-hidden py-16 md:py-20 bg-[#082044] border-b border-[#1c477d]">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute top-16 left-[8%] w-[320px] h-[320px] rounded-full bg-[#1685e8]/10 blur-3xl" />
+          <div className="absolute bottom-10 right-[6%] w-[300px] h-[300px] rounded-full bg-[#ff7900]/10 blur-3xl" />
+          <div
+            className="absolute right-[5%] top-[10%] h-[110px] w-[150px] opacity-60"
+            style={{
+              backgroundImage: "radial-gradient(rgba(54,169,255,0.5) 1.5px, transparent 1.5px)",
+              backgroundSize: "12px 12px",
+              maskImage: "radial-gradient(circle at center, black, transparent 72%)",
+              WebkitMaskImage: "radial-gradient(circle at center, black, transparent 72%)",
+            }}
+          />
+        </div>
+        <div className="container-page relative">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span className="section-kicker">چهره‌های درخشان</span>
@@ -113,7 +119,7 @@ export default function AchievementsPage() {
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="card p-7 animate-pulse">
+                <div key={i} className="rounded-[24px] border border-[#1c477d] bg-[#082d60] p-7 animate-pulse">
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-14 h-14 rounded-2xl bg-[#0b3a78]" />
                     <div className="flex-1 space-y-2">
@@ -139,16 +145,21 @@ export default function AchievementsPage() {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {players.map((player, index) => (
-                <article key={player.id || player.name} className="card p-6 md:p-7 flex flex-col hover:shadow-[0_14px_36px_rgba(0,8,18,0.55)] hover:-translate-y-1 transition-all duration-300">
-                  <div className="flex items-start gap-4 mb-5">
-                    <div className="relative w-14 h-14 rounded-2xl bg-[#1255b5] text-white font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden">
+                <article
+                  key={player.id || player.name}
+                  className="group relative overflow-hidden rounded-[24px] border border-[#1c477d] bg-gradient-to-br from-[#0a2a5c] via-[#082044] to-[#061a3d] p-6 md:p-7 flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2a5fa8] hover:shadow-[0_18px_50px_-14px_rgba(22,133,232,0.45)]"
+                >
+                  <div className="absolute -top-16 -left-16 h-40 w-40 rounded-full bg-[#1685e8]/25 blur-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+                  <span className="absolute top-0 right-0 left-0 h-[3px] bg-gradient-to-l from-transparent via-[#36a9ff]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+                  <div className="relative flex items-start gap-4 mb-5">
+                    <div className="relative w-14 h-14 rounded-2xl bg-[#1255b5] text-white font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden ring-2 ring-[#2a5fa8]/60">
                       <span>{player.name.charAt(0)}</span>
                       <span className="absolute bottom-0 inset-x-0 h-1.5" style={{ backgroundColor: player.beltColor || "#17212b" }} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <h3 className="text-lg font-extrabold text-[#ffffff]">{player.name}</h3>
-                        <span className="text-[0.7rem] font-bold text-[#7c94b8]">#{index + 1}</span>
+                        <span className="text-[0.7rem] font-bold text-[#36a9ff]">#{index + 1}</span>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 mt-1.5">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffffff] bg-[#0b3a78] border border-[#1c477d] px-2.5 py-1 rounded-full">
@@ -160,15 +171,15 @@ export default function AchievementsPage() {
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#c5d2e5] leading-7 mb-5">{player.bio}</p>
+                  <p className="relative text-sm text-[#c5d2e5] leading-7 mb-5">{player.bio}</p>
 
-                  <div className="mt-auto pt-5 border-t border-[#153c75]">
+                  <div className="relative mt-auto pt-5 border-t border-[#153c75]">
                     <div className="text-xs font-extrabold text-[#ffffff] mb-3">افتخارات و مدال‌ها</div>
                     <ul className="space-y-2.5">
                       {(player.medals || []).map((medal, i) => {
                         const c = medalColors[medal.kind] || medalColors["برنز"];
                         return (
-                          <li key={`${medal.title}-${i}`} className="flex items-start gap-2.5 rounded-xl px-3 py-2" style={{ backgroundColor: c.bg }}>
+                          <li key={`${medal.title}-${i}`} className="flex items-start gap-2.5 rounded-xl px-3 py-2 border-r-2" style={{ backgroundColor: c.bg, borderRightColor: c.stroke }}>
                             <MedalIcon kind={medal.kind} />
                             <span className="text-[0.83rem] leading-6 text-[#c5d2e5] font-semibold">
                               <span className="font-extrabold ml-1" style={{ color: c.text }}>مدال {medal.kind}:</span>
@@ -183,15 +194,32 @@ export default function AchievementsPage() {
               ))}
             </div>
           )}
+        </div>
+      </section>
 
-          <div className="mt-10 card bg-gradient-to-l from-[#06152f] to-[#0b2d60] text-white border-0 p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <h3 className="text-xl md:text-2xl font-extrabold mb-2">می‌خواهی تو هم جزو افتخارات سونامی باشی؟</h3>
-              <p className="text-[#c5d2e5] leading-7 text-sm md:text-base">
-                کلاس‌های ما برای رده‌های سنی مختلف باز است؛ کافی است نخستین گام را برداری و به خانواده باشگاه بپیوندی.
-              </p>
+      <section className="relative py-16 md:py-20">
+        <div className="container-page">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#1c477d] bg-gradient-to-l from-[#06152f] via-[#0a2451] to-[#0b2d60] text-white p-8 md:p-12">
+            <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+              <div className="absolute -top-20 -right-16 h-56 w-56 rounded-full bg-[#1685e8]/25 blur-3xl" />
+              <div className="absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-[#ff7900]/20 blur-3xl" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(115deg, transparent 0px, transparent 70px, rgba(54,169,255,0.05) 70px, rgba(54,169,255,0.05) 150px)",
+                }}
+              />
             </div>
-            <Link href="/register" className="btn-primary shrink-0">ثبت‌نام در باشگاه</Link>
+            <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <h3 className="text-xl md:text-2xl font-extrabold mb-2">می‌خواهی تو هم جزو افتخارات سونامی باشی؟</h3>
+                <p className="text-[#c5d2e5] leading-7 text-sm md:text-base">
+                  کلاس‌های ما برای رده‌های سنی مختلف باز است؛ کافی است نخستین گام را برداری و به خانواده باشگاه بپیوندی.
+                </p>
+              </div>
+              <Link href="/register" className="btn-primary shrink-0">ثبت‌نام در باشگاه</Link>
+            </div>
           </div>
         </div>
       </section>
