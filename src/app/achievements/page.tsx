@@ -305,10 +305,10 @@ export default function AchievementsPage() {
                               {medal.title}
                               {(medal.count || 1) > 1 && (
                                 <span
-                                  className="inline-flex items-center justify-center align-middle mr-1.5 rounded-full border px-2 py-0.5 text-[0.68rem] font-extrabold leading-none"
+                                  className="inline-flex items-center justify-center align-middle mr-1.5 rounded-lg border px-2.5 py-0.5 text-base font-extrabold leading-none"
                                   style={{ color: c.text, borderColor: c.stroke, backgroundColor: "rgba(255,255,255,0.07)" }}
                                 >
-                                  ×{(medal.count || 1).toLocaleString("fa-IR")}
+                                  ⨯{(medal.count || 1).toLocaleString("fa-IR")}
                                 </span>
                               )}
                             </span>
