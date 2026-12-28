@@ -21,6 +21,7 @@ type Player = {
 type ClubAchievement = {
   id: string;
   title: string;
+  year?: string;
   photo?: string;
 };
 
@@ -174,11 +175,17 @@ export default function AchievementsPage() {
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#061a3d] via-[#061a3d]/15 to-transparent" />
-                    <span className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm text-[#ff9633]">
-                      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
-                      </svg>
-                    </span>
+                    {item.year ? (
+                      <span className="absolute top-4 right-4 inline-flex items-center justify-center rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm px-3 py-1.5 text-xs font-extrabold text-[#ff9633]">
+                        {item.year}
+                      </span>
+                    ) : (
+                      <span className="absolute top-4 right-4 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#06152f]/70 border border-white/10 backdrop-blur-sm text-[#ff9633]">
+                        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 8H5a2 2 0 0 1-2-2V5h4M17 8h2a2 2 0 0 0 2-2V5h-4" />
+                        </svg>
+                      </span>
+                    )}
                     <h3 className="absolute bottom-0 right-0 left-0 p-5 text-base md:text-lg font-extrabold text-[#ffffff] leading-7">{item.title}</h3>
                   </div>
                 </article>
