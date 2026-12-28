@@ -158,19 +158,69 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { t: "مربی‌گری حرفه‌ای", d: "تیم مربیان باتجربه و باانگیزه", c: "#36a9ff" },
-              { t: "تمرینات ساختارمند", d: "برنامه و مسیر رشد برای هر ورزشکار", c: "#ff7900" },
-              { t: "محیطی پویا", d: "انرژی مثبت، نظم و انگیزه گروهی", c: "#1685e8" },
-              { t: "مسابقات آماده‌سازی", d: "آمادگی فنی و ذهنی برای رقابت‌ها", c: "#ff9633" },
+              {
+                t: "مربی‌گری حرفه‌ای",
+                d: "تیم مربیان باتجربه و باانگیزه",
+                c: "#36a9ff",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="9" r="5" /><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7" />
+                  </svg>
+                ),
+              },
+              {
+                t: "تمرینات ساختارمند",
+                d: "برنامه و مسیر رشد برای هر ورزشکار",
+                c: "#ff7900",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="5" y="4" width="14" height="17" rx="2.5" /><path d="M9 3.5h6v2H9z" /><path d="M9 11h6M9 15h4" />
+                  </svg>
+                ),
+              },
+              {
+                t: "محیطی پویا",
+                d: "انرژی مثبت، نظم و انگیزه گروهی",
+                c: "#1685e8",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                ),
+              },
+              {
+                t: "مسابقات آماده‌سازی",
+                d: "آمادگی فنی و ذهنی برای رقابت‌ها",
+                c: "#ff9633",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M7 8H5a2 2 0 0 1-2-2V5h4" /><path d="M17 8h2a2 2 0 0 0 2-2V5h-4" />
+                  </svg>
+                ),
+              },
             ].map((x) => (
-              <div key={x.t} className="card p-5">
-                <div className="w-10 h-10 rounded-xl mb-4" style={{ background: `${x.c}18` }}>
-                  <span className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ color: x.c }}>
-                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/></svg>
-                  </span>
+              <div
+                key={x.t}
+                className="group relative overflow-hidden rounded-2xl border border-[#1c477d] bg-[#082d60] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#2a5fa8] hover:shadow-[0_14px_36px_-14px_rgba(22,133,232,0.45)]"
+              >
+                <div
+                  className="absolute -top-10 -right-10 h-24 w-24 rounded-full blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-30"
+                  style={{ background: x.c }}
+                />
+                <span
+                  className="absolute bottom-0 right-0 left-0 h-[2px] origin-right scale-x-0 transition-transform duration-300 group-hover:scale-x-100"
+                  style={{ background: `linear-gradient(to left, transparent, ${x.c}, transparent)` }}
+                />
+                <div className="relative">
+                  <div
+                    className="w-11 h-11 rounded-xl border flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-105"
+                    style={{ background: `${x.c}14`, borderColor: `${x.c}35`, color: x.c }}
+                  >
+                    {x.icon}
+                  </div>
+                  <h3 className="font-bold text-[#ffffff] mb-1.5">{x.t}</h3>
+                  <p className="text-sm text-[#c5d2e5] leading-7">{x.d}</p>
                 </div>
-                <h3 className="font-bold text-[#ffffff] mb-1.5">{x.t}</h3>
-                <p className="text-sm text-[#c5d2e5] leading-7">{x.d}</p>
               </div>
             ))}
           </div>
@@ -220,24 +270,118 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="py-20">
-        <div className="container-page">
-          <div className="max-w-2xl mb-12">
+      <section className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] rounded-full bg-[#1685e8]/10 blur-3xl" />
+          <div className="absolute bottom-0 left-[8%] w-[300px] h-[300px] rounded-full bg-[#ff7900]/10 blur-3xl" />
+          <div
+            className="absolute right-[6%] top-[12%] h-[110px] w-[140px] opacity-60"
+            style={{
+              backgroundImage: "radial-gradient(rgba(54,169,255,0.5) 1.5px, transparent 1.5px)",
+              backgroundSize: "12px 12px",
+              maskImage: "radial-gradient(circle at center, black, transparent 72%)",
+              WebkitMaskImage: "radial-gradient(circle at center, black, transparent 72%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(115deg, transparent 0px, transparent 90px, rgba(54,169,255,0.035) 90px, rgba(54,169,255,0.035) 180px)",
+            }}
+          />
+        </div>
+        <div className="container-page relative">
+          <div className="max-w-2xl mb-14">
             <span className="section-kicker">مسیر عضویت</span>
             <h2 className="section-title">فقط در ۳ قدم عضو باشگاه شوید</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { step: "۱", title: "حساب کاربری بسازید", text: "ثبت‌نام کنید و اطلاعات و عکس پروفایل خود را تکمیل کنید." },
-              { step: "۲", title: "کلاس را انتخاب کنید", text: "کلاس مناسب خود را مشاهده کنید و ثبت‌نام‌تان را انجام دهید." },
-              { step: "۳", title: "آماده شروع تمرین", text: "در کلاس‌های باشگاه شرکت کنید و مسیر پیشرفت خود را ادامه دهید." },
-            ].map((item) => (
-              <div key={item.step} className="card p-8">
-                <div className="w-14 h-14 rounded-2xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center text-xl font-extrabold mb-5">
-                  {item.step}
+              {
+                step: "۱",
+                label: "گام اول",
+                title: "حساب کاربری بسازید",
+                text: "ثبت‌نام کنید و اطلاعات و عکس پروفایل خود را تکمیل کنید.",
+                accent: "#ff7900",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M19 8v6M22 11h-6" />
+                  </svg>
+                ),
+              },
+              {
+                step: "۲",
+                label: "گام دوم",
+                title: "کلاس را انتخاب کنید",
+                text: "کلاس مناسب خود را مشاهده کنید و ثبت‌نام‌تان را انجام دهید.",
+                accent: "#36a9ff",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3" /><path d="m8.5 12 2.5 2.5 4.5-5" />
+                  </svg>
+                ),
+              },
+              {
+                step: "۳",
+                label: "گام سوم",
+                title: "آماده شروع تمرین",
+                text: "در کلاس‌های باشگاه شرکت کنید و مسیر پیشرفت خود را ادامه دهید.",
+                accent: "#ff7900",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z" />
+                  </svg>
+                ),
+              },
+            ].map((item, i) => (
+              <div key={item.step} className="group relative">
+                {i < 2 && (
+                  <span className="hidden md:flex absolute z-10 top-[60px] -translate-y-1/2 -left-[24px] w-[24px] items-center justify-center text-[#2a5fa8]" aria-hidden="true">
+                    <svg width="24" height="10" viewBox="0 0 24 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M23 5H3M6.5 1.5 3 5l3.5 3.5" strokeDasharray="0" />
+                    </svg>
+                  </span>
+                )}
+                <div className="relative h-full overflow-hidden rounded-[26px] border border-[#1c477d] bg-gradient-to-br from-[#0a2a5c] via-[#082044] to-[#061a3d] p-7 pt-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2a5fa8] hover:shadow-[0_18px_50px_-12px_rgba(22,133,232,0.35)]">
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(115deg, transparent 0px, transparent 34px, rgba(54,169,255,0.045) 34px, rgba(54,169,255,0.045) 64px)",
+                    }}
+                  />
+                  <div
+                    className="absolute -top-14 -right-14 h-36 w-36 rounded-full blur-3xl opacity-40 transition-opacity duration-300 group-hover:opacity-75"
+                    style={{ background: item.accent }}
+                  />
+                  <div className="absolute top-0 right-0 left-0 h-[3px]" style={{ background: `linear-gradient(to left, transparent, ${item.accent}, transparent)` }} />
+                  <span className="absolute -bottom-7 -left-1 text-[130px] font-black leading-none select-none text-white/[0.05] transition-colors duration-300 group-hover:text-white/[0.09]">
+                    {item.step}
+                  </span>
+                  <div className="relative">
+                    <div className="flex items-center justify-between mb-7">
+                      <span
+                        className="inline-flex h-14 w-14 rotate-45 items-center justify-center rounded-[18px] border"
+                        style={{ borderColor: `${item.accent}55`, background: `linear-gradient(135deg, ${item.accent}33, ${item.accent}0d)` }}
+                      >
+                        <span className="-rotate-45" style={{ color: item.accent }}>{item.icon}</span>
+                      </span>
+                      <span className="text-[0.72rem] font-bold tracking-wider" style={{ color: item.accent }}>{item.label}</span>
+                    </div>
+                    <h3 className="font-extrabold text-[#ffffff] text-lg mb-3">{item.title}</h3>
+                    <p className="text-[#c5d2e5] leading-7 text-[0.93rem]">{item.text}</p>
+                    <div className="mt-6 flex items-center gap-1.5" aria-hidden="true">
+                      {[0, 1, 2].map((n) => (
+                        <span
+                          key={n}
+                          className="h-1.5 rounded-full transition-all duration-300"
+                          style={{ width: n === i ? 22 : 8, background: n <= i ? item.accent : "#1c477d" }}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <h3 className="font-bold text-[#ffffff] text-lg mb-3">{item.title}</h3>
-                <p className="text-[#c5d2e5] leading-7 text-[0.93rem]">{item.text}</p>
               </div>
             ))}
           </div>
@@ -248,7 +392,7 @@ export default function Home() {
       <section className="py-16 md:py-20">
         <div className="container-page">
           <div className="relative overflow-hidden rounded-[28px] bg-[#06152f] text-white px-8 py-12 md:px-14 md:py-16 min-h-[230px] md:min-h-[280px] flex items-end">
-            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill className="object-cover object-center sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />
+            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill className="object-cover object-[30%_center] sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#06152f]/85 via-[#06152f]/45 to-[#06152f]/20 md:bg-gradient-to-l md:from-[#06152f]/35 md:via-[#06152f]/60 md:to-[#06152f]/85" />
             <div className="relative w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div>
