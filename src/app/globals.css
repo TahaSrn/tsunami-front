@@ -264,6 +264,25 @@ body {
   animation: fadeUp 0.6s ease both;
 }
 
+html.reveal-ready [data-reveal]:not(.revealed) {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: none;
+}
+html.reveal-ready [data-reveal].is-visible:not(.revealed) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal]:not(.revealed),
+  html.reveal-ready [data-reveal].is-visible:not(.revealed) {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .wave-divider {
   display: block;
   width: 100%;

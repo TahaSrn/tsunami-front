@@ -30,7 +30,7 @@ export function GroupPhoto() {
         fill
         className="object-cover"
         sizes="(max-width: 1024px) 100vw, 1120px"
-        priority
+        loading="lazy"
         onError={() => {
           if (!isPlaceholder) {
             setSrc("/achievements-placeholder.svg");

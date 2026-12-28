@@ -6,6 +6,7 @@ import { AuthProvider } from "@/lib/auth";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const vazir = localFont({
   src: [
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#06152f] text-[#ffffff] antialiased">
         <AuthProvider>
           <ScrollToTop />
+          <ScrollReveal />
           <Toaster
             position="top-center"
             toastOptions={{

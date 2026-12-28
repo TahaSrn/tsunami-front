@@ -29,7 +29,7 @@ export default function CoachesPage() {
                     fill
                     className="object-cover"
                     sizes="(max-width: 768px) 176px, 208px"
-                    priority
+                    loading="lazy"
                   />
                 </div>
                 <h2 className="font-extrabold text-[#ffffff] text-2xl mb-2">نسترن احمدی</h2>
