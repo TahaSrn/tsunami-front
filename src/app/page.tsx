@@ -67,9 +67,9 @@ export default function Home() {
               <div className="absolute -bottom-5 -right-3 w-32 h-32 rounded-full bg-[#e85d4a]/20 blur-sm" aria-hidden="true" />
 
               <div className="relative rounded-[28px] overflow-hidden border border-white/15 shadow-2xl shadow-black/30 bg-[#163a5c]">
-                <div className="relative aspect-[4/5] sm:aspect-[5/5] md:aspect-[4/4.6]">
+                <div className="relative aspect-[16/9]">
                   <Image
-                    src="/hero.jpg"
+                    src="/tsunami-hero.png"
                     alt="تمرین تکواندو در باشگاه سونامی"
                     fill
                     priority
@@ -78,11 +78,6 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c223a]/85 via-[#0c223a]/10 to-transparent" />
                   <div className="absolute inset-0 bg-gradient-to-r from-[#0c223a]/25 to-transparent" />
-
-                  <div className="absolute top-5 right-5 bg-white/12 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-2xl">
-                    <div className="text-xs text-[#bfe9e3] mb-0.5">باشگاه تخصصی</div>
-                    <div className="font-extrabold text-sm">تکواندو سونامی</div>
-                  </div>
 
                   <div className="absolute bottom-0 right-0 left-0 p-6 md:p-7">
                     <p className="text-white/85 text-sm mb-4 leading-7 max-w-[320px]">
@@ -96,16 +91,6 @@ export default function Home() {
                       ))}
                     </div>
                   </div>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -left-2 md:-left-6 bg-white text-[#102033] rounded-2xl shadow-xl shadow-black/10 p-4 border border-[#e8edf2] flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-[#e6f7f5] text-[#1a9e8f] flex items-center justify-center shrink-0">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg>
-                </div>
-                <div>
-                  <div className="font-extrabold text-sm">۱۰ سال سابقه</div>
-                  <div className="text-xs text-[#6a7c8d] mt-0.5">آموزش حرفه‌ای</div>
                 </div>
               </div>
             </div>
