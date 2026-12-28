@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { GroupPhoto } from "@/components/GroupPhoto";
 import { PageHero } from "@/components/PageHero";
-import { api } from "@/lib/api";
+import { api, apiUrl } from "@/lib/api";
 
 type MedalKind = "طلا" | "نقره" | "برنز";
 type Medal = { kind: MedalKind; title: string };
@@ -13,9 +13,9 @@ type Player = {
   id: string;
   name: string;
   belt: string;
-  beltColor: string;
+  beltColor?: string;
   ageGroup: string;
-  bio: string;
+  photo?: string;
   medals: Medal[];
 };
 
@@ -119,19 +119,14 @@ export default function AchievementsPage() {
           {loading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[0, 1, 2, 3, 4].map((i) => (
-                <div key={i} className="rounded-[24px] border border-[#1c477d] bg-[#082d60] p-7 animate-pulse">
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="w-14 h-14 rounded-2xl bg-[#0b3a78]" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-5 w-32 rounded bg-[#0b3a78]" />
-                      <div className="h-4 w-40 rounded bg-[#0b3a78]" />
-                    </div>
+                <div key={i} className="rounded-[24px] border border-[#1c477d] bg-[#082d60] p-7 animate-pulse flex flex-col items-center">
+                  <div className="w-28 h-28 rounded-2xl bg-[#0b3a78] mb-4" />
+                  <div className="h-5 w-32 rounded bg-[#0b3a78] mb-5" />
+                  <div className="w-full space-y-2 mb-5">
+                    <div className="h-10 rounded-xl bg-[#0b3a78]" />
+                    <div className="h-10 rounded-xl bg-[#0b3a78]" />
                   </div>
-                  <div className="space-y-2 mb-5">
-                    <div className="h-3 rounded bg-[#0b3a78]" />
-                    <div className="h-3 w-5/6 rounded bg-[#0b3a78]" />
-                  </div>
-                  <div className="space-y-2 pt-4 border-t border-[#153c75]">
+                  <div className="w-full space-y-2 pt-4 border-t border-[#153c75]">
                     <div className="h-8 rounded-xl bg-[#0b3a78]" />
                     <div className="h-8 rounded-xl bg-[#0b3a78]" />
                   </div>
@@ -144,34 +139,51 @@ export default function AchievementsPage() {
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {players.map((player, index) => (
+              {players.map((player) => (
                 <article
                   key={player.id || player.name}
                   className="group relative overflow-hidden rounded-[24px] border border-[#1c477d] bg-gradient-to-br from-[#0a2a5c] via-[#082044] to-[#061a3d] p-6 md:p-7 flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2a5fa8] hover:shadow-[0_18px_50px_-14px_rgba(22,133,232,0.45)]"
                 >
                   <div className="absolute -top-16 -left-16 h-40 w-40 rounded-full bg-[#1685e8]/25 blur-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
                   <span className="absolute top-0 right-0 left-0 h-[3px] bg-gradient-to-l from-transparent via-[#36a9ff]/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
-                  <div className="relative flex items-start gap-4 mb-5">
-                    <div className="relative w-14 h-14 rounded-2xl bg-[#1255b5] text-white font-extrabold text-xl flex items-center justify-center shrink-0 overflow-hidden ring-2 ring-[#2a5fa8]/60">
-                      <span>{player.name.charAt(0)}</span>
-                      <span className="absolute bottom-0 inset-x-0 h-1.5" style={{ backgroundColor: player.beltColor || "#17212b" }} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-extrabold text-[#ffffff]">{player.name}</h3>
-                        <span className="text-[0.7rem] font-bold text-[#36a9ff]">#{index + 1}</span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffffff] bg-[#0b3a78] border border-[#1c477d] px-2.5 py-1 rounded-full">
-                          <span className="w-5 h-1.5 rounded-full" style={{ backgroundColor: player.beltColor || "#17212b" }} />
-                          {player.belt}
-                        </span>
-                        {player.ageGroup && <span className="text-xs font-semibold text-[#ff7900]">{player.ageGroup}</span>}
+
+                  <div className="relative flex flex-col items-center text-center mb-5">
+                    <div className="relative mb-4">
+                      <span className="absolute -inset-3 rounded-[32px] bg-[#1685e8]/25 blur-2xl" aria-hidden="true" />
+                      <div className="relative p-[2.5px] rounded-[26px] bg-gradient-to-br from-[#36a9ff] via-[#1685e8] to-[#ff7900] shadow-[0_14px_30px_-12px_rgba(22,133,232,0.7)]">
+                        <div className="w-28 h-28 md:w-32 md:h-32 rounded-[24px] overflow-hidden bg-[#1255b5] text-white font-extrabold text-4xl flex items-center justify-center">
+                          {player.photo ? (
+                            <img src={apiUrl(player.photo)} alt={player.name} loading="lazy" className="w-full h-full object-cover" />
+                          ) : (
+                            <span>{player.name.charAt(0)}</span>
+                          )}
+                        </div>
                       </div>
                     </div>
+                    <h3 className="text-xl font-extrabold text-[#ffffff]">{player.name}</h3>
                   </div>
 
-                  <p className="relative text-sm text-[#c5d2e5] leading-7 mb-5">{player.bio}</p>
+                  <div className="relative flex flex-wrap items-center justify-center gap-2 mb-5">
+                    {player.ageGroup && (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffb066] bg-[#ff7900]/10 border border-[#ff7900]/30 rounded-full px-3 py-1.5">
+                        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span>{player.ageGroup}</span>
+                      </span>
+                    )}
+                    {player.belt && (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#ffffff] bg-[#0b3a78] border border-[#2a5fa8]/60 rounded-full px-3 py-1.5">
+                        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect x="3" y="8" width="18" height="8" rx="1.5" /><path d="M9 8v8M15 8v8" />
+                        </svg>
+                        <span>{player.belt}</span>
+                        {player.beltColor && (
+                          <span className="w-4 h-1.5 rounded-full ring-1 ring-white/20" style={{ backgroundColor: player.beltColor }} />
+                        )}
+                      </span>
+                    )}
+                  </div>
 
                   <div className="relative mt-auto pt-5 border-t border-[#153c75]">
                     <div className="text-xs font-extrabold text-[#ffffff] mb-3">افتخارات و مدال‌ها</div>
