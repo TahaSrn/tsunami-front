@@ -42,7 +42,7 @@ export function Header() {
   const [visible, setVisible] = useState(false);
   const [canPortal, setCanPortal] = useState(false);
 
-  const profileHref = user?.role === "admin" ? "/admin" : "/dashboard/profile";
+  const profileHref = user?.role === "admin" ? "/admin" : "/dashboard";
   const isProfile = pathname === profileHref;
   const panelActive = pathname.startsWith("/dashboard") || (user?.role === "admin" && (pathname === "/admin" || pathname.startsWith("/admin/")));
 
@@ -195,7 +195,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href={profileHref}
-                title="مشاهده و ویرایش پروفایل من"
+                title="مشاهده پنل کاربری"
                 aria-label="پروفایل من"
                 className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-[0.88rem] font-bold transition-colors ${isProfile ? "bg-[#1255b5] text-white" : "bg-[#0e2f66] text-[#7cc0ff] hover:bg-[#163e7a]"}`}
               >

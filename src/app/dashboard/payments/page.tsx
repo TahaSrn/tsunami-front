@@ -6,31 +6,10 @@ import { useAuth, formatToman, formatDate, resolveMediaUrl } from "@/lib/auth";
 import { DashboardShell } from "@/components/DashboardShell";
 import { api } from "@/lib/api";
 import type { ClassItem } from "@/lib/data";
-
-const MONTHS = [
-  "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
-  "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
-];
-
-function persianMonthKey(dateValue?: string) {
-  const date = dateValue ? new Date(dateValue) : new Date();
-  const current: [number, number] = [date.getMonth() + 1, date.getDate()];
-  const starts: [number, number][] = [[3, 21], [4, 21], [5, 22], [6, 22], [7, 23], [8, 23], [9, 23], [10, 23], [11, 22], [12, 22], [1, 21], [2, 20]];
-  const order = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2];
-  const pos = ([month, day]: [number, number]) => order.indexOf(month) * 100 + day;
-  const currentPos = pos(current);
-  let index = 11;
-  for (let i = 0; i < starts.length; i++) {
-    if (pos(starts[i]) <= currentPos) index = i;
-  }
-  const year = date.getFullYear() - (current[0] > 3 || (current[0] === 3 && current[1] >= 21) ? 621 : 622);
-  return year * 12 + index + 1;
-}
+import { monthName, monthYear, persianMonthKey } from "@/lib/persian-months";
 
 function labelForMonthKey(key: number) {
-  const index = (key - 1) % 12;
-  const year = Math.floor((key - 1) / 12);
-  return `${MONTHS[index]} ${year}`;
+  return `${monthName(key)} ${monthYear(key)}`;
 }
 
 export default function PaymentsPage() {

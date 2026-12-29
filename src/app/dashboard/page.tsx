@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth, formatToman, formatDate } from "@/lib/auth";
 import { DashboardShell } from "@/components/DashboardShell";
+import { FeeCalendar } from "@/components/FeeCalendar";
 import { api } from "@/lib/api";
 import type { ClassItem } from "@/lib/data";
 
@@ -97,6 +98,8 @@ export default function DashboardPage() {
           <p className="text-[11px] sm:text-xs text-[#9fb4d4] mt-2">رسید ثبت‌شده</p>
         </div>
       </div>
+
+      <FeeCalendar classes={classes} enrollments={myEnrollments} payments={myPayments} />
 
       <div className="grid xl:grid-cols-2 gap-6">
         <div className="card p-6">
