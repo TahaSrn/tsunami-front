@@ -14,7 +14,7 @@ const STATUS_META: Record<MonthStatus, { label: string; tileLabel: string; text:
   pending: { label: "در انتظار تایید", tileLabel: "در انتظار", text: "text-[#ffc857]", bg: "bg-[#33290f]" },
   unpaid: { label: "پرداخت نشده", tileLabel: "پرداخت‌نشده", text: "text-[#ff7468]", bg: "bg-[#3a1f20]" },
   rejected: { label: "رد شده", tileLabel: "رد شده", text: "text-[#ff7468]", bg: "bg-[#3a1f20]" },
-  upcoming: { label: "موعد نرسیده", tileLabel: "پیش‌رو", text: "text-[#9fb4d4]", bg: "bg-[#0b3a78]" },
+  upcoming: { label: "موعد نرسیده", tileLabel: "موعد نرسیده", text: "text-[#9fb4d4]", bg: "bg-[#0b3a78]" },
   none: { label: "بدون شهریه", tileLabel: "—", text: "text-[#7c94b8]", bg: "bg-[#0b3a78]" },
 };
 
@@ -104,8 +104,10 @@ export function FeeCalendar({ classes, enrollments, payments }: FeeCalendarProps
     return [{ cls, status, isSession: cls.feeType === "session", amount: payment?.amount ?? cls.price }];
   });
 
-  const year = Math.floor((currentKey - 1) / 12);
-  const yearMonths = Array.from({ length: 12 }, (_, index) => year * 12 + index + 1);
+  const currentYear = Math.floor((currentKey - 1) / 12);
+  const rangeStart = currentKey - 5;
+  const rangeEnd = currentKey + 6;
+  const visibleMonths = Array.from({ length: 12 }, (_, index) => rangeStart + index);
   const selectedAggregate = aggregateStatus(details.map((item) => item.status));
   const emptyText =
     myEnrollments.length === 0
@@ -119,7 +121,7 @@ export function FeeCalendar({ classes, enrollments, payments }: FeeCalendarProps
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h2 className="font-bold text-[#ffffff] text-lg">تقویم شهریه</h2>
-          <p className="text-xs text-[#9fb4d4] mt-1">وضعیت پرداخت شهریه ماه‌های سال {year.toLocaleString("fa-IR", { useGrouping: false })}</p>
+          <p className="text-xs text-[#9fb4d4] mt-1">وضعیت پرداخت شهریه از {monthKeyLabel(rangeStart)} تا {monthKeyLabel(rangeEnd)}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0e2f66] border border-[#1c477d] text-xs font-bold text-[#7cc0ff]">
@@ -135,11 +137,12 @@ export function FeeCalendar({ classes, enrollments, payments }: FeeCalendarProps
       </div>
 
       <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
-        {yearMonths.map((key) => {
+        {visibleMonths.map((key) => {
           const status = statusForMonth(key);
           const meta = STATUS_META[status];
           const isCurrent = key === currentKey;
           const isSelected = key === selectedKey;
+          const monthYear = Math.floor((key - 1) / 12);
           return (
             <button
               key={key}
@@ -155,7 +158,12 @@ export function FeeCalendar({ classes, enrollments, payments }: FeeCalendarProps
               }`}
             >
               <span className="flex w-full items-center justify-between gap-1">
-                <span className={`text-sm font-bold ${isCurrent ? "text-[#ffffff]" : "text-[#dce5f1]"}`}>{monthName(key)}</span>
+                <span className={`text-sm font-bold ${isCurrent ? "text-[#ffffff]" : "text-[#dce5f1]"}`}>
+                  {monthName(key)}
+                  {monthYear !== currentYear && (
+                    <span className="ms-1 text-[10px] font-semibold text-[#9fb4d4]">{monthYear.toLocaleString("fa-IR", { useGrouping: false })}</span>
+                  )}
+                </span>
                 {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-[#ff7900] shadow-[0_0_0_3px_rgba(255,121,0,0.2)]" aria-hidden="true" />}
               </span>
               <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${meta.text}`}>
@@ -200,11 +208,13 @@ export function FeeCalendar({ classes, enrollments, payments }: FeeCalendarProps
                     </div>
                   </div>
                   <div className="flex items-center gap-2.5">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${meta.bg} ${meta.text}`}>
-                      <StatusIcon status={item.status} />
-                      {meta.label}
-                    </span>
-                    {(item.status === "unpaid" || item.status === "rejected") && (
+                    {item.status !== "upcoming" && (
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${meta.bg} ${meta.text}`}>
+                        <StatusIcon status={item.status} />
+                        {meta.label}
+                      </span>
+                    )}
+                    {(item.status === "unpaid" || item.status === "rejected" || item.status === "upcoming") && (
                       <Link href="/dashboard/payments" className="btn-primary !py-2 !px-3.5 !text-xs !shadow-none">ثبت پرداخت</Link>
                     )}
                   </div>
