@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useAuth, resolveMediaUrl, isLoggingOutSession } from "@/lib/auth";
+import { AdminMessage } from "./AdminMessage";
 
 const items = [
   { href: "/dashboard", label: "نمای کلی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>) },
@@ -89,6 +90,7 @@ export function DashboardShell({ title, subtitle, children }: { title: React.Rea
               <h1 className="text-2xl md:text-[1.7rem] font-extrabold text-[#ffffff]">{title}</h1>
               {subtitle && <p className="text-[#c5d2e5] mt-2">{subtitle}</p>}
             </div>
+            <AdminMessage />
             {children}
           </section>
         </div>

@@ -81,7 +81,7 @@ export default function DashboardClassesPage() {
             <p className="text-sm text-[#c5d2e5] leading-7 mt-1">
               {status === "pending"
                 ? "پس از تأیید ادمین می‌توانید در کلاس‌ها ثبت‌نام کنید."
-                : `${user.rejectionReason || "پرونده شامل اطلاعات فردی، بیمه ورزشی، نامه پزشکی و تعهدنامه برای بررسی ادمین ارسال شود."}`}
+                : "دلیل رد درخواست در بخش «پیام ادمین» بالای پنل نمایش داده شده است. پس از اصلاح، دوباره درخواست تأیید دهید."}
             </p>
           </div>
           <Link href="/dashboard/profile" className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none shrink-0">پروفایل من</Link>

@@ -34,6 +34,7 @@ type Athlete = {
 };
 type Message = { id: string; name: string; phone: string; message: string; status: "new" | "read" | "archived" };
 type Settings = { clubName: string; coachName: string; mobile: string; email: string; address: string };
+type AdminUser = { id: string; name: string; phone: string; avatar?: string; createdAt?: string };
 
 const blankClass = { title: "", level: "مبتدی", coach: "", days: "", time: "", capacity: 15, feeType: "monthly" as "monthly" | "session", price: 0, ageRange: "", description: "", color: "#ff7900" };
 const classFormKeys = Object.keys(blankClass) as (keyof typeof blankClass)[];
@@ -69,6 +70,10 @@ export default function AdminPage() {
   const [selectedAthleteClasses, setSelectedAthleteClasses] = useState<Athlete | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [adminModal, setAdminModal] = useState(false);
+  const [adminsModal, setAdminsModal] = useState(false);
+  const [admins, setAdmins] = useState<AdminUser[]>([]);
+  const [adminsLoading, setAdminsLoading] = useState(false);
+  const [deletingAdminId, setDeletingAdminId] = useState<string | null>(null);
   const [newAdmin, setNewAdmin] = useState({ name: "", phone: "", password: "", confirm: "" });
   const [creatingAdmin, setCreatingAdmin] = useState(false);
   const [rejectReasons, setRejectReasons] = useState<Record<string, string>>({});
@@ -257,6 +262,30 @@ export default function AdminPage() {
       toast.error(error instanceof Error ? error.message : "خطا در اضافه کردن ادمین.");
     } finally { setCreatingAdmin(false); actionLockRef.current = false; }
   };
+  const isMainAdmin = user?.phone === "09304130229";
+  const openAdminsModal = async () => {
+    setAdminsModal(true);
+    setAdminsLoading(true);
+    try {
+      const data = await api<AdminUser[]>("/api/admin/admins", { auth: true });
+      setAdmins(Array.isArray(data) ? data : []);
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "خطا در دریافت لیست ادمین‌ها.");
+    } finally { setAdminsLoading(false); }
+  };
+  const deleteAdmin = async (id: string) => {
+    if (!isMainAdmin) { toast.error("شما این دسترسی را ندارید"); return; }
+    if (!window.confirm("آیا مطمئن هستید که می‌خواهید این ادمین را حذف کنید؟")) return;
+    setDeletingAdminId(id);
+    try {
+      await api(`/api/admin/admins/${id}`, { method: "DELETE", auth: true });
+      toast.success("ادمین حذف شد.");
+      setAdmins((prev) => prev.filter((item) => item.id !== id));
+      await load();
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : "خطا در حذف ادمین.");
+    } finally { setDeletingAdminId(null); }
+  };
   const pending = useMemo(() => payments.filter((item) => item.status === "pending"), [payments]);
 
   if (!ready) return <main className="container-page py-12">در حال بارگذاری...</main>;
@@ -293,10 +322,10 @@ export default function AdminPage() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <Link href="/" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors">
-            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-            مشاهده سایت
-          </Link>
+          <button type="button" onClick={openAdminsModal} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors">
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            مشاهده ادمین‌ها
+          </button>
           <Link href="/admin/profile" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors">
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
             ویرایش پروفایل
@@ -475,6 +504,50 @@ export default function AdminPage() {
     {tab === "classes" && <section><div className="flex justify-between mb-5 items-center"><h2 className="font-bold text-lg">مدیریت کلاس‌ها</h2><button onClick={() => setEditing({ ...blankClass })} className="btn-primary !py-2.5 !px-5 !text-sm">+ کلاس جدید</button></div>{editing && <form onSubmit={saveClass} className="card p-5 md:p-7 mb-6"><h3 className="font-bold mb-5">{editing.id ? "ویرایش کلاس" : "کلاس جدید"}</h3><div className="grid md:grid-cols-2 gap-4">{classFormKeys.map((key) => { const value = editing[key]; const label = key === "price" ? (editing.feeType === "session" ? "مبلغ هر جلسه (تومان)" : "شهریه ماهانه (تومان)") : fields[key]; return <label key={key} className={key === "description" ? "md:col-span-2" : ""}><span className="input-label">{label}</span>{key === "feeType" ? <select required className="input-field" value={editing.feeType} onChange={(event) => setEditing({ ...editing, feeType: event.target.value as "monthly" | "session" })}><option value="monthly">ماهانه</option><option value="session">جلسه‌ای</option></select> : key === "description" ? <textarea required className="input-field min-h-24" value={String(value)} onChange={(event) => setEditing({ ...editing, [key]: event.target.value })} /> : <input required min={key === "capacity" || key === "price" ? 1 : undefined} type={key === "capacity" || key === "price" ? "number" : key === "color" ? "color" : "text"} className="input-field" value={String(value)} onChange={(event) => setEditing({ ...editing, [key]: key === "capacity" || key === "price" ? Number(event.target.value) : event.target.value })} />}</label>; })}</div><div className="flex gap-3 mt-5"><button disabled={saving} className="btn-primary !py-2.5">ذخیره</button><button type="button" onClick={() => setEditing(null)} className="btn-secondary !py-2.5">انصراف</button></div></form>}<div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">{classes.map((item) => <article key={item.id} className="card p-5 border-t-4" style={{ borderTopColor: item.color }}><h3 className="font-bold text-lg">{item.title}</h3><p className="text-sm text-[#c5d2e5] mt-1">{item.level} · {item.coach}</p><p className="text-sm mt-4">{item.days} | {item.time}</p><p className="text-sm text-[#ff7900] font-bold mt-2">{formatToman(item.price)} {item.feeType === "session" ? "/ جلسه" : "/ ماه"} · {item.enrolledCount ?? item.enrolled ?? 0}/{item.capacity} نفر</p><div className="flex gap-2 mt-5"><button onClick={() => setEditing(toEditableClass(item))} className="btn-secondary !py-2 !px-4 !text-sm">ویرایش</button><button onClick={() => removeClass(item)} disabled={saving} className="btn-ghost !text-[#ff7468] !py-2 !px-3 disabled:opacity-50">حذف</button></div></article>)}</div></section>}
     {tab === "messages" && <section className="space-y-3">{messages.map((item) => <article key={item.id} className="card p-5 flex items-center justify-between gap-4"><div><h2 className="font-bold text-[#ffffff]">{item.name}{item.status === "new" && <span className="mr-2 text-xs bg-[#0e2f66] text-[#42d68f] px-2 py-1 rounded-full">جدید</span>}</h2><p className="text-sm text-[#9fb4d4] mt-1" dir="ltr">{item.phone}</p></div><button onClick={() => openMessage(item)} disabled={saving} className="btn-secondary !py-2 !px-4 !text-sm disabled:opacity-60">مشاهده</button></article>)}{messages.length === 0 && <div className="card p-8 text-center text-[#9fb4d4]">پیامی ثبت نشده است.</div>}</section>}
     {tab === "settings" && settings && <form onSubmit={saveSettings} className="card p-5 md:p-7 max-w-3xl"><h2 className="font-bold text-lg mb-5">اطلاعات باشگاه</h2><div className="grid md:grid-cols-2 gap-4">{(["clubName", "coachName", "mobile", "email", "address"] as const).map((key) => <label key={key} className={key === "address" ? "md:col-span-2" : ""}><span className="input-label">{({ clubName: "نام باشگاه", coachName: "نام مربی", mobile: "موبایل", email: "ایمیل", address: "آدرس" } as Record<string, string>)[key]}</span><input className="input-field" value={settings[key]} onChange={(event) => setSettings({ ...settings, [key]: event.target.value })} /></label>)}</div><button disabled={saving} className="btn-primary mt-5 !py-2.5">ذخیره تنظیمات</button></form>}
+    {adminsModal && <div className="fixed inset-0 z-[120] bg-[#06152f]/60 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="مشاهده ادمین‌ها">
+      <div className="card w-full max-w-xl p-6 md:p-7 relative max-h-[85vh] overflow-y-auto">
+        <button type="button" onClick={() => setAdminsModal(false)} className="absolute left-4 top-4 w-9 h-9 rounded-xl bg-[#0b3a78] text-[#9fb4d4] flex items-center justify-center hover:bg-[#1c477d] hover:text-[#ffffff] transition-colors" aria-label="بستن">
+          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div className="flex items-center gap-3 mb-5 pl-10">
+          <span className="w-11 h-11 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div><h2 className="font-extrabold text-lg text-[#ffffff]">مشاهده ادمین‌ها</h2><p className="text-xs text-[#9fb4d4] mt-1">فهرست تمام ادمین‌های باشگاه سونامی</p></div>
+        </div>
+        {adminsLoading ? (
+          <div className="space-y-3 animate-pulse">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-xl bg-[#0b3a78]" />)}</div>
+        ) : admins.length === 0 ? (
+          <p className="text-center text-[#9fb4d4] py-6">ادمینی ثبت نشده است.</p>
+        ) : (
+          <div className="space-y-2.5">
+            {admins.map((item) => {
+              const isOwner = item.phone === "09304130229";
+              return (
+                <div key={item.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#071a36] border border-[#1c477d] p-3.5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-full bg-[#0e2f66] text-[#36a9ff] overflow-hidden flex items-center justify-center font-bold shrink-0">
+                      {item.avatar ? <img src={resolveMediaUrl(item.avatar)} alt={item.name} className="w-full h-full object-cover" /> : (item.name || "ا").slice(0, 1)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-bold text-[#ffffff] flex items-center gap-2 flex-wrap">
+                        <span>{item.name}</span>
+                        {isOwner && <span className="text-[11px] font-bold bg-[#33290f] text-[#ffc857] px-2 py-0.5 rounded-full">ادمین اصلی</span>}
+                      </div>
+                      <div className="text-xs text-[#9fb4d4] mt-0.5" dir="ltr">{item.phone}</div>
+                    </div>
+                  </div>
+                  {!isOwner && (
+                    <button type="button" onClick={() => deleteAdmin(item.id)} disabled={deletingAdminId === item.id} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-[#5a2c2b] text-[#ff7468] bg-[#2e1a1c] hover:bg-[#3a1f20] transition-colors disabled:opacity-60 shrink-0" aria-label={`حذف ${item.name}`}>
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                      <span>{deletingAdminId === item.id ? "در حال حذف..." : "حذف"}</span>
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>}
     {adminModal && <div className="fixed inset-0 z-[120] bg-[#06152f]/60 backdrop-blur-sm p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="اضافه کردن ادمین جدید"><div className="card w-full max-w-lg p-6 md:p-7 relative"><button type="button" onClick={() => setAdminModal(false)} className="absolute left-4 top-4 w-9 h-9 rounded-xl bg-[#0b3a78] text-[#9fb4d4] flex items-center justify-center hover:bg-[#1c477d] hover:text-[#ffffff] transition-colors" aria-label="بستن"><svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div className="flex items-center gap-3 mb-5 pl-10"><span className="w-11 h-11 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><h2 className="font-extrabold text-lg text-[#ffffff]">اضافه کردن ادمین جدید</h2><p className="text-xs text-[#9fb4d4] mt-1">ادمین جدید می‌تواند با شماره موبایل و رمز عبور خود وارد پنل مدیریت شود.</p></div></div><form onSubmit={createAdmin} className="space-y-4"><div><label className="input-label" htmlFor="admin-name">نام و نام خانوادگی *</label><input id="admin-name" className="input-field" value={newAdmin.name} onChange={(event) => setNewAdmin({ ...newAdmin, name: event.target.value })} placeholder="مثال: طاها احمدی" required /></div><div><label className="input-label" htmlFor="admin-phone">شماره موبایل *</label><input id="admin-phone" className="input-field" dir="ltr" inputMode="numeric" value={newAdmin.phone} onChange={(event) => setNewAdmin({ ...newAdmin, phone: event.target.value.replace(/[^0-9]/g, "") })} placeholder="09123456789" required /></div><div className="grid sm:grid-cols-2 gap-4"><div><label className="input-label" htmlFor="admin-pass">رمز عبور *</label><input id="admin-pass" type="password" className="input-field" value={newAdmin.password} onChange={(event) => setNewAdmin({ ...newAdmin, password: event.target.value })} placeholder="حداقل ۸ کاراکتر" required /></div><div><label className="input-label" htmlFor="admin-confirm">تکرار رمز عبور *</label><input id="admin-confirm" type="password" className="input-field" value={newAdmin.confirm} onChange={(event) => setNewAdmin({ ...newAdmin, confirm: event.target.value })} placeholder="رمز عبور را تکرار کنید" required /></div></div><div className="flex gap-3 pt-2"><button type="submit" disabled={creatingAdmin} className="btn-primary !py-3 !text-sm">{creatingAdmin ? "در حال ثبت..." : "افزودن ادمین"}</button><button type="button" onClick={() => setAdminModal(false)} className="btn-secondary !py-3 !text-sm">انصراف</button></div></form></div></div>}
     {selectedMessage && <div className="fixed inset-0 z-[120] bg-[#06152f]/55 p-4 flex items-center justify-center" role="dialog" aria-modal="true"><div className="card w-full max-w-xl p-6 relative"><button onClick={() => setSelectedMessage(null)} className="absolute left-4 top-4 text-[#9fb4d4] text-xl" aria-label="بستن">×</button><h2 className="font-extrabold text-lg text-[#ffffff]">{selectedMessage.name}</h2><p className="text-sm text-[#9fb4d4] mt-1" dir="ltr">{selectedMessage.phone}</p><div className="mt-5 bg-[#06152f] rounded-xl p-4 leading-8 text-[#dce5f1] whitespace-pre-wrap">{selectedMessage.message}</div><button onClick={() => setSelectedMessage(null)} className="btn-primary !py-2.5 !px-5 !text-sm mt-5">بستن</button></div></div>}
     {selectedAthlete && <div className="fixed inset-0 z-[120] bg-[#06152f]/55 p-4 flex items-center justify-center" role="dialog" aria-modal="true"><div className="card w-full max-w-2xl p-6 relative max-h-[85vh] overflow-y-auto"><button onClick={() => setSelectedAthlete(null)} className="absolute left-4 top-4 text-[#9fb4d4] text-xl" aria-label="بستن">×</button><div className="flex items-center gap-3 mb-5"><div className="w-12 h-12 rounded-full bg-[#0e2f66] overflow-hidden flex items-center justify-center font-bold text-[#ff7900]">{selectedAthlete.avatar ? <img src={resolveMediaUrl(selectedAthlete.avatar)} alt={selectedAthlete.name} className="w-full h-full object-cover" /> : selectedAthlete.name.slice(0, 1)}</div><div><h2 className="font-extrabold text-lg">{selectedAthlete.name}</h2><p className="text-sm text-[#9fb4d4]" dir="ltr">{selectedAthlete.phone}</p></div></div>{payments.filter((payment) => payment.userId === selectedAthlete.id).length ? <div className="table-wrap"><table className="table"><thead><tr><th>کلاس</th><th>ماه</th><th>مبلغ</th><th>وضعیت</th><th>رسید</th></tr></thead><tbody>{payments.filter((payment) => payment.userId === selectedAthlete.id).map((payment) => <tr key={payment.id}><td>{payment.classTitle}</td><td>{payment.month}{payment.sessions ? <div className="text-xs text-[#9fb4d4]">{payment.sessions.toLocaleString("fa-IR")} جلسه</div> : ""}</td><td>{formatToman(payment.amount)}</td><td><span className={"status-badge status-" + payment.status}>{payment.status === "approved" ? <span className="inline-flex items-center gap-1">تایید شده <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m4 12 5 5L20 6"/></svg></span> : payment.status === "pending" ? "در انتظار" : "رد شده"}</span></td><td>{payment.receiptUrl ? <a href={resolveMediaUrl(payment.receiptUrl)} target="_blank" rel="noreferrer" className="text-[#ff7900] font-bold">مشاهده</a> : "-"}</td></tr>)}</tbody></table></div> : <p className="text-[#9fb4d4] bg-[#06152f] rounded-xl p-5">این ورزشکار هنوز پرداختی ثبت نکرده است.</p>}<button onClick={() => setSelectedAthlete(null)} className="btn-primary !py-2.5 !px-5 !text-sm mt-5">بستن</button></div></div>}

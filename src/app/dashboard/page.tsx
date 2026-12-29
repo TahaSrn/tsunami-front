@@ -42,7 +42,7 @@ export default function DashboardPage() {
             <p className="text-sm text-[#c5d2e5] leading-7 mt-1">
               {status === "pending"
                 ? "تا زمانی که ادمین پرونده شما را تأیید نکند، امکان ثبت‌نام در کلاس وجود ندارد."
-                : `${user.rejectionReason || "فیلدهای الزامی، عکس بیمه ورزشی، عکس نامه پزشکی و تعهدنامه را تکمیل کنید."}`}
+                : "دلیل رد درخواست در بخش «پیام ادمین» بالای پنل نمایش داده شده است. لطفاً اطلاعات یا مدارک خود را اصلاح و دوباره ارسال کنید."}
             </p>
           </div>
           <Link href="/dashboard/profile" className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none shrink-0">
