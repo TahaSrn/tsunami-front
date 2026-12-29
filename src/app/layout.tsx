@@ -8,6 +8,8 @@ import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { RouteLoadingScreen } from "@/components/RouteLoadingScreen";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const vazir = localFont({
   src: [
@@ -76,14 +78,41 @@ export const metadata: Metadata = {
   },
 };
 
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      inLanguage: "fa-IR",
+      publisher: { "@id": `${SITE_URL}/#club` },
+    },
+    {
+      "@type": "SportsClub",
+      "@id": `${SITE_URL}/#club`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description:
+        "باشگاه تکواندو سونامی زیر نظر استاد نسترن احمدی؛ آموزش حرفه‌ای تکواندو برای کودکان، نوجوانان، بانوان و بزرگسالان.",
+      logo: `${SITE_URL}/s-logo.webp`,
+      image: `${SITE_URL}/tsunami-hero.webp`,
+      telephone: "+989309519502",
+      sport: "تکواندو",
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fa" dir="rtl" className={`${vazir.variable} h-full`}>
+    <html lang="fa-IR" dir="rtl" className={`${vazir.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-[#06152f] text-[#ffffff] antialiased">
+        <JsonLd data={siteJsonLd} />
         <AuthProvider>
           <RouteLoadingScreen />
           <ScrollToTop />

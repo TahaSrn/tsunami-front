@@ -20,7 +20,7 @@ export function ContactInfoCards() {
     return () => window.removeEventListener("club-settings-changed", loadSettings);
   }, []);
 
-  const mobile = s.mobile || "0912 345 6789";
+  const mobile = s.mobile || "09309519502";
   const location = s.address?.trim() || "مازندران، نور";
 
   return (

@@ -141,7 +141,8 @@ export default function Home() {
               ثبت‌نام فصل جدید شروع شد
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.25] tracking-tight mb-5">
-              قوی‌تر از
+              <span className="sr-only">باشگاه تکواندو سونامی: </span>
+              قوی‌تر از{" "}
               <span className="block text-[#ff7900] mt-1">
                 هر موجی برمی‌خیزی
               </span>

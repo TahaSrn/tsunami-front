@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { ClassesList } from "@/components/ClassesList";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "کلاس‌ها",
-  description: "مشاهده کلاس‌های تکواندو کودکان، نوجوانان، بانوان و بزرگسالان.",
-};
+  description:
+    "مشاهده کلاس‌های تکواندو باشگاه سونامی برای کودکان، نوجوانان، بانوان و بزرگسالان به همراه برنامه تمرین و شهریه.",
+  path: "/classes",
+});
 
 export default function ClassesPage() {
   return (
@@ -23,8 +26,8 @@ export default function ClassesPage() {
 
           <div className="mt-10 bg-[#0e2f66] border border-[#1c477d] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <h3 className="font-bold text-[#bfe0ff] mb-1">نمی‌دانید کدام کلاس مناسب شماست؟</h3>
-              <p className="text-sm text-[#b9cbe3] leading-7">با ما تماس بگیرید یا ابتدا ثبت‌نام کنید؛ بعد از ورود می‌توانید کلاس مورد نظر را انتخاب و شهریه خود را در پنل کاربری ثبت کنید.</p>
+              <h2 className="font-bold text-[#bfe0ff] mb-1">نمی‌دانید کدام کلاس مناسب شماست؟</h2>
+              <p className="text-sm text-[#b9cbe3] leading-7"><Link href="/contact" className="font-bold text-[#7cc0ff] hover:underline">با ما تماس بگیرید</Link> یا ابتدا ثبت‌نام کنید؛ بعد از ورود می‌توانید کلاس مورد نظر را انتخاب و شهریه خود را در پنل کاربری ثبت کنید.</p>
             </div>
             <Link href="/register" className="btn-primary !bg-[#1255b5] !shadow-none hover:!bg-[#0e4a9e] shrink-0">ایجاد حساب کاربری</Link>
           </div>

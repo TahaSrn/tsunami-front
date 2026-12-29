@@ -319,7 +319,7 @@ export default function AchievementsPage() {
             </div>
             <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <h3 className="text-xl md:text-2xl font-extrabold mb-2">می‌خواهی تو هم جزو افتخارات سونامی باشی؟</h3>
+                <h2 className="text-xl md:text-2xl font-extrabold mb-2">می‌خواهی تو هم جزو افتخارات سونامی باشی؟</h2>
                 <p className="text-[#c5d2e5] leading-7 text-sm md:text-base">
                   کلاس‌های ما برای رده‌های سنی مختلف باز است؛ کافی است نخستین گام را برداری و به خانواده باشگاه بپیوندی.
                 </p>

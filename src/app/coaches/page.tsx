@@ -2,15 +2,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "درباره استاد",
-  description: "آشنایی با استاد نسترن احمدی، استاد باشگاه تکواندو سونامی.",
+  description:
+    "آشنایی با استاد نسترن احمدی، استاد و مسئول آموزش باشگاه تکواندو سونامی و سبک تمرین ایشان.",
+  path: "/coaches",
+});
+
+const coachJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE_URL}/#coach-nastaran-ahmadi`,
+  name: "نسترن احمدی",
+  jobTitle: "استاد و مسئول آموزش تکواندو",
+  worksFor: { "@id": `${SITE_URL}/#club` },
+  image: `${SITE_URL}/coach.webp`,
+  url: `${SITE_URL}/coaches`,
+  description: `استاد و مسئول آموزش در ${SITE_NAME}.`,
+  inLanguage: "fa-IR",
 };
 
 export default function CoachesPage() {
   return (
     <main className="flex-1">
+      <JsonLd data={coachJsonLd} />
       <PageHero
         kicker="درباره استاد"
         title="استاد نسترن احمدی"

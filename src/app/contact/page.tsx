@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
 import { ContactInfoCards } from "@/components/ContactInfoCards";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "تماس با ما",
-  description: "اطلاعات تماس و راه‌های ارتباطی با باشگاه تکواندو سونامی.",
-};
+  description:
+    "راه‌های ارتباطی و ارسال پیام به باشگاه تکواندو سونامی برای ثبت‌نام، هماهنگی جلسه تمرینی و پرسش‌ها.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

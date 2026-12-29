@@ -2,11 +2,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "درباره ما",
-  description: "آشنایی با باشگاه تکواندو سونامی، اهداف، ارزش‌ها و امکانات.",
-};
+  description:
+    "آشنایی با باشگاه تکواندو سونامی، اهداف، ارزش‌ها و امکانات تمرین تکواندو برای کودکان، نوجوانان، بانوان و بزرگسالان.",
+  path: "/about",
+});
 
 const benefits = [
   {
@@ -94,6 +97,9 @@ export default function AboutPage() {
             </p>
             <p className="text-[#c5d2e5] leading-9">
               فضای باشگاه برای رشد همه طراحی شده: کودکان برای یادگیری نظم و هماهنگی، نوجوانان برای ساختن قدرت و اعتمادبه‌نفس، و بزرگسالان برای تناسب اندام و مهارت دفاع شخصی.
+            </p>
+            <p className="text-[#c5d2e5] leading-9 mt-4">
+              برای آشنایی با <Link href="/coaches" className="font-bold text-[#7cc0ff] hover:underline">استاد نسترن احمدی و نحوه آموزش در سونامی</Link> می‌توانید به صفحه اختصاصی استاد مراجعه کنید.
             </p>
           </div>
 
