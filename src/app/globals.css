@@ -349,3 +349,307 @@ html.reveal-ready [data-reveal].is-visible:not(.revealed) {
     animation: none;
   }
 }
+
+/* ---------- OTP wave input ---------- */
+.otp-root {
+  --otp-wave-top: #1f9fe8;
+  --otp-wave-bottom: #0c4a9e;
+  --otp-crest: #ff9633;
+}
+.otp-root.is-success {
+  --otp-wave-top: #24d6a3;
+  --otp-wave-bottom: #0b7a68;
+  --otp-crest: #a7ffdf;
+}
+.otp-root.is-error {
+  --otp-wave-top: #ff6b62;
+  --otp-wave-bottom: #9f1d2b;
+  --otp-crest: #ffb057;
+}
+
+.otp-shell {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  background-image: radial-gradient(120% 120% at 50% 0%, rgba(18, 85, 181, 0.22), transparent 60%);
+}
+.otp-root.is-focused:not(.is-success):not(.is-error) .otp-shell {
+  border-color: #36a9ff;
+  box-shadow: 0 0 0 4px rgba(54, 169, 255, 0.16), 0 16px 36px rgba(2, 18, 44, 0.6);
+}
+.otp-root.is-loading .otp-shell {
+  border-color: #36a9ff;
+  box-shadow: 0 0 0 4px rgba(54, 169, 255, 0.12), 0 16px 36px rgba(2, 18, 44, 0.55);
+}
+.otp-root.is-success .otp-shell {
+  border-color: #2ee6a6;
+  background-color: #062b26;
+  animation: otpSuccessPulse 1.1s ease-out both;
+}
+.otp-root.is-error .otp-shell {
+  border-color: #ff7468;
+  background-color: #2a1418;
+  animation: otpErrorPulse 0.55s ease-out both;
+}
+.otp-root.is-error {
+  animation: otpShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.otp-cells {
+  display: grid;
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .otp-cells {
+    gap: 0.65rem;
+  }
+}
+.otp-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid #2a5fa8;
+  background: rgba(7, 26, 54, 0.88);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+@media (min-width: 640px) {
+  .otp-cell {
+    height: 3.6rem;
+    font-size: 1.65rem;
+    border-radius: 1rem;
+  }
+}
+.otp-cell.is-filled {
+  border-color: rgba(54, 169, 255, 0.65);
+  background: #0b3364;
+  box-shadow: 0 6px 16px rgba(8, 50, 110, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.otp-cell.is-active {
+  border-color: #36a9ff;
+  background: #0b3364;
+  box-shadow: 0 0 0 4px rgba(54, 169, 255, 0.16), 0 0 22px rgba(54, 169, 255, 0.35);
+}
+.otp-root.is-loading .otp-cell {
+  border-color: rgba(54, 169, 255, 0.6);
+}
+.otp-root.is-success .otp-cell {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(0, 60, 45, 0.25);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 55, 42, 0.5);
+  animation: otpCellConfirm 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.otp-root.is-success .otp-cell:nth-child(2) { animation-delay: 0.05s; }
+.otp-root.is-success .otp-cell:nth-child(3) { animation-delay: 0.1s; }
+.otp-root.is-success .otp-cell:nth-child(4) { animation-delay: 0.15s; }
+.otp-root.is-success .otp-cell:nth-child(5) { animation-delay: 0.2s; }
+.otp-root.is-success .otp-cell:nth-child(6) { animation-delay: 0.25s; }
+.otp-root.is-success .otp-cell:nth-child(7) { animation-delay: 0.3s; }
+.otp-root.is-success .otp-cell:nth-child(8) { animation-delay: 0.35s; }
+.otp-root.is-error .otp-cell {
+  border-color: rgba(255, 116, 104, 0.72);
+  background: rgba(58, 31, 32, 0.86);
+  box-shadow: 0 6px 16px rgba(110, 18, 18, 0.35);
+  color: #ffd9d5;
+}
+
+.otp-digit {
+  display: inline-block;
+  animation: otpDigitPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.otp-caret {
+  width: 2px;
+  height: 1.55rem;
+  border-radius: 999px;
+  background: #36a9ff;
+  box-shadow: 0 0 10px rgba(54, 169, 255, 0.8);
+  animation: otpCaretBlink 1s steps(2) infinite;
+}
+
+.otp-tide {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+.otp-tide path {
+  fill: #1685e8;
+  transition: fill 0.3s ease;
+}
+.otp-root.is-loading .otp-tide {
+  height: 26px;
+  animation: otpTidePulse 1.1s ease-in-out infinite;
+}
+.otp-root.is-error .otp-tide path {
+  fill: #e5484d;
+}
+.otp-root.is-success .otp-tide {
+  opacity: 0;
+}
+
+.otp-surge {
+  position: absolute;
+  left: 0;
+  bottom: -100%;
+  width: 200%;
+  height: 100%;
+  pointer-events: none;
+  transform: translateY(0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.otp-root.is-success .otp-surge {
+  transform: translateY(-100%);
+}
+.otp-root.is-error .otp-surge {
+  animation: otpCrash 0.95s cubic-bezier(0.24, 0.7, 0.3, 1) both;
+}
+
+.otp-wave-drift {
+  animation: otpWaveDrift 6.5s linear infinite;
+}
+.otp-wave-drift-slow {
+  animation-duration: 10s;
+  animation-direction: reverse;
+}
+
+.otp-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+}
+.otp-root.is-success .otp-bubbles {
+  opacity: 1;
+}
+.otp-bubble {
+  position: absolute;
+  bottom: 10px;
+  display: block;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 10px rgba(190, 255, 240, 0.5);
+  opacity: 0;
+}
+.otp-root.is-success .otp-bubble {
+  animation: otpBubbleRise 1.15s ease-out both;
+}
+
+.otp-badge {
+  position: absolute;
+  top: -0.7rem;
+  right: -0.55rem;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+.otp-badge.is-success {
+  background: linear-gradient(135deg, #2ee6a6, #0fae7f);
+  border: 2px solid #062b26;
+  box-shadow: 0 6px 18px rgba(26, 220, 160, 0.5);
+  animation: otpBadgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+.otp-badge.is-error {
+  background: linear-gradient(135deg, #ff7b70, #d93a36);
+  border: 2px solid #2a1418;
+  box-shadow: 0 6px 18px rgba(230, 70, 60, 0.5);
+  animation: otpBadgePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes otpDigitPop {
+  0% { transform: scale(0.5) translateY(5px); opacity: 0; }
+  70% { transform: scale(1.1) translateY(0); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+@keyframes otpCaretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes otpWaveDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-200px); }
+}
+@keyframes otpTidePulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+@keyframes otpShake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+@keyframes otpCrash {
+  0% { transform: translateY(0); }
+  32% { transform: translateY(-64%); }
+  50% { transform: translateY(-54%); }
+  100% { transform: translateY(0); }
+}
+@keyframes otpSuccessPulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 230, 166, 0.6), 0 18px 46px rgba(16, 190, 140, 0.2); }
+  60% { box-shadow: 0 0 0 14px rgba(46, 230, 166, 0), 0 18px 46px rgba(16, 190, 140, 0.35); }
+  100% { box-shadow: 0 0 0 4px rgba(46, 230, 166, 0.18), 0 18px 46px rgba(16, 190, 140, 0.35); }
+}
+@keyframes otpErrorPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 116, 104, 0.5); }
+  100% { box-shadow: 0 0 0 4px rgba(255, 116, 104, 0.16), 0 18px 42px rgba(230, 60, 50, 0.3); }
+}
+@keyframes otpCellConfirm {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-4px) scale(1.06); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes otpBubbleRise {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-130px) scale(1.2); opacity: 0; }
+}
+@keyframes otpBadgePop {
+  0% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  70% { opacity: 1; transform: scale(1.15) rotate(4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otp-root,
+  .otp-shell,
+  .otp-cell,
+  .otp-digit,
+  .otp-caret,
+  .otp-tide,
+  .otp-wave-drift,
+  .otp-surge,
+  .otp-badge,
+  .otp-bubble {
+    animation: none !important;
+  }
+  .otp-bubble {
+    display: none;
+  }
+  .otp-badge.is-success,
+  .otp-badge.is-error {
+    opacity: 1;
+    transform: none;
+  }
+  .otp-root.is-error .otp-surge {
+    transform: translateY(0);
+  }
+}

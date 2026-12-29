@@ -20,6 +20,7 @@ export type User = {
   insurancePhoto?: string;
   medicalLetterPhoto?: string;
   agreementAccepted?: boolean;
+  hasPassword?: boolean;
   registrationStatus?: "incomplete" | "pending" | "approved" | "rejected";
   rejectionReason?: string;
   submittedAt?: string;
@@ -81,8 +82,9 @@ type AuthContextType = {
   enrollments: Enrollment[];
   payments: Payment[];
   ready: boolean;
-  login: (phone: string, password: string) => Promise<{ ok: boolean; error?: string; role?: User["role"] }>;
-  register: (data: { name: string; phone: string; password: string; email?: string }) => Promise<{ ok: boolean; error?: string }>;
+  login: (phone: string, code: string) => Promise<{ ok: boolean; error?: string; role?: User["role"] }>;
+  register: (data: { name: string; phone: string; code: string; email?: string }) => Promise<{ ok: boolean; error?: string }>;
+  requestOtp: (phone: string, purpose: "register" | "login") => Promise<{ ok: boolean; error?: string; resendAfter?: number; expiresIn?: number; codeLength?: number }>;
   logout: () => void;
   refresh: () => Promise<void>;
   updateProfile: (patch: Partial<User>, files?: ProfileFiles, removeAvatar?: boolean) => Promise<{ ok: boolean; error?: string }>;
@@ -138,9 +140,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loadAll();
   }, []);
 
-  const login = async (phone: string, password: string) => {
+  const requestOtp = async (phone: string, purpose: "register" | "login") => {
     try {
-      const res = await api<{ token: string; user: User }>("/api/auth/login", { method: "POST", json: { phone, password } });
+      const res = await api<{ ok: boolean; resendAfter: number; expiresIn: number; codeLength: number }>("/api/auth/otp/request", {
+        method: "POST",
+        json: { phone, purpose },
+      });
+      return { ok: true, resendAfter: res.resendAfter, expiresIn: res.expiresIn, codeLength: res.codeLength };
+    } catch (e: any) {
+      return { ok: false, error: e.message || "خطا در ارسال کد تایید" };
+    }
+  };
+
+  const login = async (phone: string, code: string) => {
+    try {
+      const res = await api<{ token: string; user: User }>("/api/auth/login", { method: "POST", json: { phone, code } });
       setToken(res.token);
       setUser(res.user);
       const [enr, pays] = await Promise.all([
@@ -155,7 +169,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const register = async (data: { name: string; phone: string; password: string; email?: string }) => {
+  const register = async (data: { name: string; phone: string; code: string; email?: string }) => {
     try {
       const res = await api<{ token: string; user: User }>("/api/auth/register", { method: "POST", json: data });
       setToken(res.token);
@@ -245,7 +259,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const value = useMemo(
-    () => ({ user, users: [], enrollments, payments, ready, login, register, logout, refresh, updateProfile, changePassword, enrollClass, unenrollClass, addPayment }),
+    () => ({ user, users: [], enrollments, payments, ready, login, register, requestOtp, logout, refresh, updateProfile, changePassword, enrollClass, unenrollClass, addPayment }),
     [user, enrollments, payments, ready]
   );
 

@@ -476,6 +476,7 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
         </div>
       </form>
 
+      {user.hasPassword && (
       <form onSubmit={onPasswordSubmit} className="card p-6 md:p-7 border-t-4 border-t-[#ff7900]">
         <div className="flex items-center gap-3 mb-1">
           <span className="w-10 h-10 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
@@ -506,6 +507,7 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
           </button>
         </div>
       </form>
+      )}
     </div>
   );
 }
