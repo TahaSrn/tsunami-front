@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAuth, resolveMediaUrl } from "@/lib/auth";
+import { useAuth, resolveMediaUrl, isLoggingOutSession } from "@/lib/auth";
 
 const items = [
   { href: "/dashboard", label: "نمای کلی", icon: (<svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>) },
@@ -18,6 +18,7 @@ export function DashboardShell({ title, subtitle, children }: { title: React.Rea
   const pathname = usePathname();
 
   useEffect(() => {
+    if (isLoggingOutSession()) return;
     if (ready && !user) router.replace("/login");
     if (ready && user?.role === "admin") router.replace("/admin");
   }, [ready, user, router]);
@@ -74,7 +75,7 @@ export function DashboardShell({ title, subtitle, children }: { title: React.Rea
 
             <div className="mt-5 pt-4 border-t border-[#153c75]">
               <button
-                onClick={() => { logout(); router.push("/"); }}
+                onClick={() => { logout(); router.replace("/"); router.refresh(); }}
                 className="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[0.92rem] font-semibold text-[#ff7468] hover:bg-[#3a1f20] transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>

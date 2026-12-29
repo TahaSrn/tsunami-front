@@ -17,6 +17,26 @@ export default function LoginPage() {
     if (ready && user) router.replace(user.role === "admin" ? "/admin" : "/dashboard");
   }, [ready, user, router]);
 
+  useEffect(() => {
+    if (ready && !user) {
+      setPhone("");
+      setPassword("");
+      setLoading(false);
+    }
+  }, [ready, user]);
+
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        setPhone("");
+        setPassword("");
+        setLoading(false);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -26,6 +46,9 @@ export default function LoginPage() {
       setLoading(false);
       return;
     }
+    setPhone("");
+    setPassword("");
+    setLoading(false);
     toast.success("با موفقیت وارد شدید.");
     router.push(res.role === "admin" ? "/admin" : "/dashboard");
   };
@@ -44,14 +67,14 @@ export default function LoginPage() {
           </div>
 
           <div className="card p-7 md:p-9">
-            <form onSubmit={onSubmit} className="space-y-5">
+            <form onSubmit={onSubmit} className="space-y-5" autoComplete="off">
               <div>
                 <label className="input-label" htmlFor="phone">شماره موبایل</label>
-                <input id="phone" className="input-field" type="tel" inputMode="tel" placeholder="مثال: 09123456789" value={phone} onChange={(e) => setPhone(e.target.value)} required dir="ltr" />
+                <input id="phone" name="login-phone" autoComplete="off" className="input-field" type="tel" inputMode="tel" placeholder="مثال: 09123456789" value={phone} onChange={(e) => setPhone(e.target.value)} required dir="ltr" />
               </div>
               <div>
                 <label className="input-label" htmlFor="password">رمز عبور</label>
-                <input id="password" className="input-field" type="password" placeholder="رمز عبور خود را وارد کنید" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <input id="password" name="login-password" autoComplete="new-password" className="input-field" type="password" placeholder="رمز عبور خود را وارد کنید" value={password} onChange={(e) => setPassword(e.target.value)} required />
               </div>
               <button type="submit" className="btn-primary w-full !py-3.5" disabled={loading}>
                 {loading ? "در حال ورود..." : "ورود"}

@@ -24,8 +24,8 @@ export function ClassesList() {
       {classes.map((c) => {
         const remaining = c.remaining ?? Math.max(0, c.capacity - (c.enrolledCount ?? c.enrolled ?? 0));
         return (
-          <div key={c.id} className="group card p-6 flex flex-col relative overflow-hidden transition-shadow duration-300 hover:shadow-lg">
-            <div className="absolute inset-0 origin-bottom-right scale-x-0 scale-y-0 group-hover:scale-x-100 group-hover:scale-y-100 transition-transform duration-500 ease-out" style={{ backgroundColor: `${c.color}18` }} />
+          <div key={c.id} className="group card p-6 flex flex-col relative overflow-hidden">
+            <div className="absolute bottom-0 right-0 left-0 h-1.5 origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out z-20" style={{ background: c.color }} aria-hidden="true" />
             <div className="absolute top-0 right-0 left-0 h-1.5 z-10" style={{ background: c.color }} />
 
             <div className="relative z-10 flex flex-col flex-1">
@@ -34,7 +34,7 @@ export function ClassesList() {
                   <h2 className="font-extrabold text-[#ffffff] text-[1.15rem] mb-1">{c.title}</h2>
                   <p className="text-sm text-[#c5d2e5]">{c.ageRange}</p>
                 </div>
-                <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold" style={{ background: `${c.color}18`, color: c.color }}>
+                <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold" style={{ background: c.color, color: "#ffffff" }}>
                   {c.level}
                 </span>
               </div>

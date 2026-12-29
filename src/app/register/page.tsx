@@ -27,8 +27,8 @@ export default function RegisterPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (form.password.length < 4) {
-      toast.error("رمز عبور باید حداقل ۴ کاراکتر باشد.");
+    if (form.password.length < 8) {
+      toast.error("رمز عبور باید حداقل ۸ کاراکتر باشد.");
       return;
     }
     if (form.password !== form.confirm) {
@@ -86,7 +86,7 @@ export default function RegisterPage() {
                 </div>
                 <div>
                   <label className="input-label" htmlFor="password">رمز عبور <span className="text-[#ff7468]">*</span></label>
-                  <input id="password" className="input-field" type="password" placeholder="حداقل ۴ کاراکتر" value={form.password} onChange={set("password")} required />
+                  <input id="password" className="input-field" type="password" placeholder="حداقل ۸ کاراکتر" value={form.password} onChange={set("password")} required />
                 </div>
                 <div>
                   <label className="input-label" htmlFor="confirm">تکرار رمز عبور <span className="text-[#ff7468]">*</span></label>

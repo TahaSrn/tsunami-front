@@ -50,51 +50,51 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-        <div className="card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <Link href="/dashboard/profile" className="text-sm font-semibold text-[#c5d2e5] hover:text-[#ff7900]">تکمیل پروفایل</Link>
-            <span className="w-10 h-10 rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6">
+        <div className="card p-3.5 sm:p-5 min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+            <Link href="/dashboard/profile" className="text-xs sm:text-sm font-semibold text-[#c5d2e5] hover:text-[#ff7900]">تکمیل پروفایل</Link>
+            <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
             </span>
           </div>
-          <div className="text-2xl font-extrabold text-[#ffffff]">{profileScore.toLocaleString("fa-IR")}%</div>
-          <div className="mt-3 h-2 bg-[#153c75] rounded-full overflow-hidden">
+          <div className="text-xl sm:text-2xl font-extrabold text-[#ffffff]">{profileScore.toLocaleString("fa-IR")}%</div>
+          <div className="mt-2.5 sm:mt-3 h-2 bg-[#153c75] rounded-full overflow-hidden">
             <div className="h-full bg-[#ff7900] rounded-full" style={{ width: `${profileScore}%` }} />
           </div>
         </div>
 
-        <div className="card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold text-[#c5d2e5]">کلاس‌های ثبت‌نام‌شده</span>
-            <span className="w-10 h-10 rounded-xl bg-[#0e2f66] text-[#1685e8] flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <div className="card p-3.5 sm:p-5 min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+            <span className="text-xs sm:text-sm font-semibold text-[#c5d2e5]">کلاس‌های ثبت‌نام‌شده</span>
+            <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#0e2f66] text-[#1685e8] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
             </span>
           </div>
-          <div className="text-2xl font-extrabold text-[#ffffff]">{myEnrollments.length.toLocaleString("fa-IR")}</div>
-          <p className="text-xs text-[#9fb4d4] mt-2">کلاس فعال</p>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#ffffff]">{myEnrollments.length.toLocaleString("fa-IR")}</div>
+          <p className="text-[11px] sm:text-xs text-[#9fb4d4] mt-2">کلاس فعال</p>
         </div>
 
-        <div className="card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold text-[#c5d2e5]">پرداخت‌های در انتظار</span>
-            <span className="w-10 h-10 rounded-xl bg-[#33290f] text-[#f0b429] flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div className="card p-3.5 sm:p-5 min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+            <span className="text-xs sm:text-sm font-semibold text-[#c5d2e5]">پرداخت‌های در انتظار</span>
+            <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#33290f] text-[#f0b429] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
             </span>
           </div>
-          <div className="text-2xl font-extrabold text-[#ffffff]">{pending.toLocaleString("fa-IR")}</div>
-          <p className="text-xs text-[#9fb4d4] mt-2">رسید در انتظار بررسی</p>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#ffffff]">{pending.toLocaleString("fa-IR")}</div>
+          <p className="text-[11px] sm:text-xs text-[#9fb4d4] mt-2">رسید در انتظار بررسی</p>
         </div>
 
-        <div className="card p-5">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold text-[#c5d2e5]">کل پرداخت‌ها</span>
-            <span className="w-10 h-10 rounded-xl bg-[#3a1f20] text-[#ff7468] flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+        <div className="card p-3.5 sm:p-5 min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+            <span className="text-xs sm:text-sm font-semibold text-[#c5d2e5]">کل پرداخت‌ها</span>
+            <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#3a1f20] text-[#ff7468] flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
             </span>
           </div>
-          <div className="text-2xl font-extrabold text-[#ffffff]">{myPayments.length.toLocaleString("fa-IR")}</div>
-          <p className="text-xs text-[#9fb4d4] mt-2">رسید ثبت‌شده</p>
+          <div className="text-xl sm:text-2xl font-extrabold text-[#ffffff]">{myPayments.length.toLocaleString("fa-IR")}</div>
+          <p className="text-[11px] sm:text-xs text-[#9fb4d4] mt-2">رسید ثبت‌شده</p>
         </div>
       </div>
 

@@ -92,6 +92,12 @@ type AuthContextType = {
   addPayment: (p: { amount: number; month: string; classId: string; sessions?: number; description?: string; receiptFile: File }) => Promise<{ ok: boolean; error?: string }>;
 };
 
+let loggingOutInProgress = false;
+
+export function isLoggingOutSession() {
+  return loggingOutInProgress;
+}
+
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -163,10 +169,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    loggingOutInProgress = true;
     setToken(null);
     setUser(null);
     setEnrollments([]);
     setPayments([]);
+    window.setTimeout(() => { loggingOutInProgress = false; }, 2000);
   };
 
   const refresh = async () => {

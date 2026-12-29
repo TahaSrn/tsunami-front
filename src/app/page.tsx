@@ -137,7 +137,7 @@ export default function Home() {
       </section>
 
       {/* ABOUT TEASER */}
-      <section className="py-20">
+      <section className="py-12 md:py-20">
         <div className="container-page grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="section-kicker">درباره باشگاه سونامی</span>
@@ -229,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* CLASSES PREVIEW */}
-      <section className="py-20 bg-[#082044] border-y border-[#1c477d]">
+      <section className="py-12 md:py-20 bg-[#082044] border-y border-[#1c477d]">
         <div className="container-page">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div>
@@ -242,8 +242,8 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {classes.map((c) => (
-              <Link key={c.id} href="/classes" className="group card p-6 flex flex-col relative overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:shadow-lg">
-                <div className="absolute inset-0 origin-bottom-right scale-x-0 scale-y-0 group-hover:scale-x-100 group-hover:scale-y-100 transition-transform duration-500 ease-out" style={{ backgroundColor: `${c.color}18` }} />
+              <Link key={c.id} href="/classes" className="group card p-6 flex flex-col relative overflow-hidden">
+                <div className="absolute bottom-0 right-0 left-0 h-1.5 origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-700 ease-in-out z-20" style={{ background: c.color }} aria-hidden="true" />
                 <div className="absolute top-0 right-0 left-0 h-1.5 z-10" style={{ background: c.color }} />
                 <div className="relative z-10 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-4 mb-4 pt-2">
@@ -251,7 +251,7 @@ export default function Home() {
                       <h3 className="font-extrabold text-[#ffffff] text-[1.15rem] mb-1">{c.title}</h3>
                       <p className="text-sm text-[#c5d2e5]">{c.ageRange}</p>
                     </div>
-                    <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold" style={{ background: `${c.color}18`, color: c.color }}>{c.level}</span>
+                    <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold" style={{ background: c.color, color: "#ffffff" }}>{c.level}</span>
                   </div>
                   <p className="text-[#c5d2e5] text-sm leading-7 mb-5 flex-1">{c.description}</p>
                   <div className="flex items-center justify-between gap-4 pt-4 border-t border-[#153c75] text-sm">
@@ -269,7 +269,7 @@ export default function Home() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="relative py-24 overflow-hidden">
+      <section className="relative py-12 md:py-24 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute -top-24 right-1/4 w-[420px] h-[420px] rounded-full bg-[#1685e8]/10 blur-3xl" />
           <div className="absolute bottom-0 left-[8%] w-[300px] h-[300px] rounded-full bg-[#ff7900]/10 blur-3xl" />
@@ -388,7 +388,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-20">
+      <section className="py-10 md:py-20">
         <div className="container-page">
           <div className="relative overflow-hidden rounded-[28px] bg-[#06152f] text-white px-8 py-12 md:px-14 md:py-16 min-h-[230px] md:min-h-[280px] flex items-end">
             <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill loading="lazy" className="object-cover object-[30%_center] sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />

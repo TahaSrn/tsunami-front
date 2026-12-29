@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useAuth, resolveMediaUrl } from "@/lib/auth";
@@ -36,6 +36,7 @@ const logoutIcon = (
 export function Header() {
   const { user, ready, logout } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -43,6 +44,7 @@ export function Header() {
 
   const profileHref = user?.role === "admin" ? "/admin" : "/dashboard/profile";
   const isProfile = pathname === profileHref;
+  const panelActive = pathname.startsWith("/dashboard") || (user?.role === "admin" && (pathname === "/admin" || pathname.startsWith("/admin/")));
 
   useEffect(() => { setCanPortal(true); }, []);
 
@@ -136,11 +138,16 @@ export function Header() {
                   <div className="text-[11px] text-[#9fb4d4]" dir="ltr">{user.phone}</div>
                 </div>
               </div>
-              <Link href="/dashboard" onClick={close} className="btn-secondary !w-full !rounded-xl">
+              <Link
+                href="/dashboard"
+                onClick={close}
+                aria-current={panelActive ? "page" : undefined}
+                className={`btn-secondary !w-full !rounded-xl ${panelActive ? "!bg-[#1255b5] !border-[#2a5fa8] !text-white hover:!bg-[#0e4a9e] hover:!text-white" : ""}`}
+              >
                 {dashboardIcon}
                 <span>پنل کاربری</span>
               </Link>
-              <button onClick={() => { logout(); close(); }} className="btn-secondary !w-full !rounded-xl !text-[#ff7468]">
+              <button onClick={() => { logout(); close(); router.replace("/"); router.refresh(); }} className="btn-secondary !w-full !rounded-xl !text-[#ff7468]">
                 {logoutIcon}
                 <span>خروج از حساب</span>
               </button>
@@ -198,7 +205,7 @@ export function Header() {
                 <span>پروفایل من</span>
                 {profileIcon}
               </Link>
-              <button onClick={logout} className="btn-ghost text-[0.85rem] px-3" title="خروج از حساب">
+              <button onClick={() => { logout(); router.replace("/"); router.refresh(); }} className="btn-ghost text-[0.85rem] px-3" title="خروج از حساب">
                 {logoutIcon}
                 <span>خروج</span>
               </button>
