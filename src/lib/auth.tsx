@@ -183,6 +183,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = () => {
+    if (loggingOutInProgress) return;
     loggingOutInProgress = true;
     setToken(null);
     setUser(null);

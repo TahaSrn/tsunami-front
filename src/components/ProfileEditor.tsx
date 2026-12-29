@@ -105,6 +105,8 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
   const [saving, setSaving] = useState(false);
   const [passwords, setPasswords] = useState({ current: "", next: "", confirm: "" });
   const [savingPassword, setSavingPassword] = useState(false);
+  const savingRef = useRef(false);
+  const savingPasswordRef = useRef(false);
 
   useEffect(() => {
     if (user) {
@@ -180,6 +182,7 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingRef.current) return;
     const phone = normalizeDigits(form.phone.trim());
     const nationalId = normalizeDigits(form.nationalId.trim());
     const emergencyContact = normalizeDigits(form.emergencyContact.trim());
@@ -211,40 +214,46 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
       }
     }
 
+    savingRef.current = true;
     setSaving(true);
-    const res = await updateProfile(
-      {
-        name: form.name.trim(),
-        phone,
-        email: form.email.trim(),
-        birthDate: form.birthDate,
-        nationalId,
-        gender: form.gender || undefined,
-        belt: form.belt,
-        emergencyContact,
-        address: form.address.trim(),
-        bio: form.bio.trim(),
-        agreementAccepted: isAdmin ? undefined : agreement,
-      },
-      { avatar: avatarFile, insurancePhoto: insuranceFile, medicalLetterPhoto: medicalFile },
-      removeAvatar
-    );
-    setSaving(false);
-    if (!res.ok) {
-      toast.error(res.error || "خطا در ذخیره اطلاعات.");
-      return;
+    try {
+      const res = await updateProfile(
+        {
+          name: form.name.trim(),
+          phone,
+          email: form.email.trim(),
+          birthDate: form.birthDate,
+          nationalId,
+          gender: form.gender || undefined,
+          belt: form.belt,
+          emergencyContact,
+          address: form.address.trim(),
+          bio: form.bio.trim(),
+          agreementAccepted: isAdmin ? undefined : agreement,
+        },
+        { avatar: avatarFile, insurancePhoto: insuranceFile, medicalLetterPhoto: medicalFile },
+        removeAvatar
+      );
+      if (!res.ok) {
+        toast.error(res.error || "خطا در ذخیره اطلاعات.");
+        return;
+      }
+      setAvatarFile(null);
+      setInsuranceFile(null);
+      setMedicalFile(null);
+      setRemoveAvatar(false);
+      if (fileRef.current) fileRef.current.value = "";
+      toast.success(isAdmin ? "اطلاعات پروفایل با موفقیت ذخیره شد." : "اطلاعات شما ارسال شد و در انتظار تأیید ادمین است.");
+      router.push(redirectTo);
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-    setAvatarFile(null);
-    setInsuranceFile(null);
-    setMedicalFile(null);
-    setRemoveAvatar(false);
-    if (fileRef.current) fileRef.current.value = "";
-    toast.success(isAdmin ? "اطلاعات پروفایل با موفقیت ذخیره شد." : "اطلاعات شما ارسال شد و در انتظار تأیید ادمین است.");
-    router.push(redirectTo);
   };
 
   const onPasswordSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingPasswordRef.current) return;
     if (!passwords.current) {
       toast.error("رمز عبور فعلی را وارد کنید.");
       return;
@@ -257,15 +266,20 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
       toast.error("رمز عبور جدید و تکرار آن یکسان نیستند.");
       return;
     }
+    savingPasswordRef.current = true;
     setSavingPassword(true);
-    const res = await changePassword(passwords.current, passwords.next);
-    setSavingPassword(false);
-    if (!res.ok) {
-      toast.error(res.error || "خطا در تغییر رمز عبور.");
-      return;
+    try {
+      const res = await changePassword(passwords.current, passwords.next);
+      if (!res.ok) {
+        toast.error(res.error || "خطا در تغییر رمز عبور.");
+        return;
+      }
+      setPasswords({ current: "", next: "", confirm: "" });
+      toast.success("رمز عبور با موفقیت تغییر یافت.");
+    } finally {
+      savingPasswordRef.current = false;
+      setSavingPassword(false);
     }
-    setPasswords({ current: "", next: "", confirm: "" });
-    toast.success("رمز عبور با موفقیت تغییر یافت.");
   };
 
   const parseBirthDate = (value: string) => {

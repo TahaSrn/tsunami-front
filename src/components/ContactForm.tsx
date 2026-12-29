@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
 
@@ -9,9 +9,12 @@ export function ContactForm() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
     try {
       await api("/api/contact", { method: "POST", json: { name, phone, message } });
@@ -22,6 +25,7 @@ export function ContactForm() {
     } catch (err: any) {
       toast.error(err.message || "خطا در ارسال پیام. اتصال به سرور را بررسی کنید.");
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };

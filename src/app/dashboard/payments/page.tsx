@@ -22,6 +22,7 @@ export default function PaymentsPage() {
   const [receiptName, setReceiptName] = useState("");
   const [receiptFile, setReceiptFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
   const [classes, setClasses] = useState<ClassItem[]>([]);
   const [currentKey, setCurrentKey] = useState(0);
 
@@ -83,6 +84,7 @@ export default function PaymentsPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingRef.current) return;
     if (!selectedClass) {
       toast.error("کلاس مربوط به این شهریه را انتخاب کنید.");
       return;
@@ -105,26 +107,31 @@ export default function PaymentsPage() {
       toast.error("لطفاً تصویر یا فایل رسید واریزی را انتخاب کنید.");
       return;
     }
+    savingRef.current = true;
     setSaving(true);
-    const res = await addPayment({
-      amount: amountNum,
-      month,
-      classId,
-      sessions: sessionsParam,
-      description: description.trim(),
-      receiptFile,
-    });
-    setSaving(false);
-    if (!res.ok) {
-      toast.error(res.error || "خطا در ثبت پرداخت.");
-      return;
+    try {
+      const res = await addPayment({
+        amount: amountNum,
+        month,
+        classId,
+        sessions: sessionsParam,
+        description: description.trim(),
+        receiptFile,
+      });
+      if (!res.ok) {
+        toast.error(res.error || "خطا در ثبت پرداخت.");
+        return;
+      }
+      setClassId("");
+      setMonth("");
+      setSessions("1");
+      setDescription("");
+      clearReceipt();
+      toast.success("رسید پرداخت با موفقیت ثبت شد و در انتظار بررسی قرار گرفت.");
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
-    setClassId("");
-    setMonth("");
-    setSessions("1");
-    setDescription("");
-    clearReceipt();
-    toast.success("رسید پرداخت با موفقیت ثبت شد و در انتظار بررسی قرار گرفت.");
   };
 
   const statusLabel = (s: string) => (s === "approved" ? "تایید شده" : s === "rejected" ? "رد شده" : "در انتظار بررسی");
@@ -214,7 +221,7 @@ export default function PaymentsPage() {
                       <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 16V4m0 0 4 4m-4-4-4 4"/><path d="M4 20h16"/></svg>
                     </div>
                     <p className="text-sm text-[#c5d2e5] mb-3">فایل رسید را انتخاب کنید (عکس یا PDF، حداکثر ۵ مگابایت)</p>
-                    <button type="button" onClick={() => fileRef.current?.click()} className="btn-secondary !py-2.5 !px-5 !text-sm">
+                    <button type="button" onClick={() => fileRef.current?.click()} disabled={saving} className="btn-secondary !py-2.5 !px-5 !text-sm disabled:opacity-60">
                       انتخاب فایل رسید
                     </button>
                   </div>
@@ -230,8 +237,8 @@ export default function PaymentsPage() {
                       </div>
                     </div>
                     <div className="flex gap-2">
-                      <button type="button" onClick={() => fileRef.current?.click()} className="btn-ghost !text-sm">تغییر فایل</button>
-                      <button type="button" onClick={clearReceipt} className="btn-ghost !text-sm !text-[#ff7468] hover:!bg-[#3a1f20]">حذف</button>
+                      <button type="button" onClick={() => fileRef.current?.click()} disabled={saving} className="btn-ghost !text-sm disabled:opacity-60">تغییر فایل</button>
+                      <button type="button" onClick={clearReceipt} disabled={saving} className="btn-ghost !text-sm !text-[#ff7468] hover:!bg-[#3a1f20] disabled:opacity-60">حذف</button>
                     </div>
                   </div>
                 )}

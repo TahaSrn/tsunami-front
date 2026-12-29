@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth, formatToman } from "@/lib/auth";
 import { DashboardShell } from "@/components/DashboardShell";
@@ -12,6 +12,7 @@ export default function DashboardClassesPage() {
   const { user, enrollments, enrollClass, unenrollClass, refresh } = useAuth();
   const [classes, setClasses] = useState<ClassItem[]>([]);
   const [loadingId, setLoadingId] = useState<string | null>(null);
+  const busyRef = useRef(false);
 
   const loadClasses = async () => {
     try {
@@ -34,27 +35,39 @@ export default function DashboardClassesPage() {
   const myClasses = classes.filter((c) => myIds.has(c.id));
 
   const handleEnroll = async (classId: string, title: string) => {
+    if (busyRef.current) return;
     if (!approved) {
       toast.error(status === "rejected" ? "ثبت‌نام شما رد شده است؛ لطفاً پروفایل را اصلاح کنید." : "تا زمان تأیید ادمین نمی‌توانید در کلاس ثبت‌نام کنید.");
       return;
     }
+    busyRef.current = true;
     setLoadingId(classId);
-    const res = await enrollClass(classId);
-    setLoadingId(null);
-    if (!res.ok) toast.error(res.error || "خطا در ثبت‌نام.");
-    else {
-      toast.success(`ثبت‌نام شما در «${title}» با موفقیت انجام شد.`);
-      loadClasses();
+    try {
+      const res = await enrollClass(classId);
+      if (!res.ok) toast.error(res.error || "خطا در ثبت‌نام.");
+      else {
+        toast.success(`ثبت‌نام شما در «${title}» با موفقیت انجام شد.`);
+        loadClasses();
+      }
+    } finally {
+      busyRef.current = false;
+      setLoadingId(null);
     }
   };
 
   const handleUnenroll = async (classId: string, title: string) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
     setLoadingId(classId);
-    await unenrollClass(classId);
-    setLoadingId(null);
-    toast.success(`ثبت‌نام شما در «${title}» لغو شد.`);
-    loadClasses();
-    refresh();
+    try {
+      await unenrollClass(classId);
+      toast.success(`ثبت‌نام شما در «${title}» لغو شد.`);
+      loadClasses();
+      refresh();
+    } finally {
+      busyRef.current = false;
+      setLoadingId(null);
+    }
   };
 
   return (
@@ -136,13 +149,13 @@ export default function DashboardClassesPage() {
               <div className="mt-auto pt-4 border-t border-[#153c75] flex items-center justify-between gap-4">
                 <div className="text-xs text-[#9fb4d4]">{c.feeType === "session" ? "شهریه هر جلسه" : "شهریه ماهانه"}: <span className="font-bold text-[#ffffff] text-sm">{formatToman(c.price)}</span></div>
                 {joined ? (
-                  <button onClick={() => handleUnenroll(c.id, c.title)} disabled={busy} className="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#5a2c2b] text-[#ff7468] bg-[#2e1a1c] hover:bg-[#3a1f20] transition-colors disabled:opacity-60">
+                  <button onClick={() => handleUnenroll(c.id, c.title)} disabled={loadingId !== null} className="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#5a2c2b] text-[#ff7468] bg-[#2e1a1c] hover:bg-[#3a1f20] transition-colors disabled:opacity-60">
                     {busy ? "..." : "لغو ثبت‌نام"}
                   </button>
                 ) : (
                   <button
                     onClick={() => handleEnroll(c.id, c.title)}
-                    disabled={full || busy || !approved}
+                    disabled={full || loadingId !== null || !approved}
                     className="btn-primary !py-2.5 !px-5 !text-sm !shadow-none disabled:!bg-[#1a3358] disabled:!text-[#9fb4d4]"
                   >
                     {busy ? "..." : full ? "ظرفیت تکمیل" : !approved ? "در انتظار تأیید ادمین" : "ثبت‌نام در کلاس"}

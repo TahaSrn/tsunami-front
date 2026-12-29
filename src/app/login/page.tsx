@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth } from "@/lib/auth";
+import { requestWebOtp, webOtpSupported } from "@/lib/webotp";
 import { OtpInput, type OtpStatus } from "@/components/OtpInput";
 
 const PHONE_PATTERN = /^09\d{9}$/;
@@ -21,8 +22,15 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<OtpStatus>("idle");
   const [errorText, setErrorText] = useState("");
+  const [otpAttempt, setOtpAttempt] = useState(0);
+  const sendingRef = useRef(false);
+  const verifyingRef = useRef(false);
+  const autoSubmittedRef = useRef("");
 
   const reset = () => {
+    sendingRef.current = false;
+    verifyingRef.current = false;
+    autoSubmittedRef.current = "";
     setPhone("");
     setCode("");
     setStep("phone");
@@ -32,6 +40,7 @@ export default function LoginPage() {
     setLoading(false);
     setStatus("idle");
     setErrorText("");
+    setOtpAttempt(0);
   };
 
   useEffect(() => {
@@ -40,7 +49,10 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (status !== "error") return;
-    const clearTimer = window.setTimeout(() => setCode(""), 700);
+    const clearTimer = window.setTimeout(() => {
+      autoSubmittedRef.current = "";
+      setCode("");
+    }, 700);
     const idleTimer = window.setTimeout(() => {
       setStatus("idle");
       setErrorText("");
@@ -70,26 +82,70 @@ export default function LoginPage() {
   }, [cooldown]);
 
   const sendCode = async () => {
+    if (sendingRef.current) return;
     const normalized = phone.trim();
     if (!PHONE_PATTERN.test(normalized)) {
       toast.error("شماره موبایل معتبر نیست. مثال: 09123456789");
       return;
     }
+    sendingRef.current = true;
     setSending(true);
-    const res = await requestOtp(normalized, "login");
-    setSending(false);
-    if (!res.ok) {
-      toast.error(res.error || "خطا در ارسال کد تایید.");
+    try {
+      const res = await requestOtp(normalized, "login");
+      if (!res.ok) {
+        toast.error(res.error || "خطا در ارسال کد تایید.");
+        return;
+      }
+      autoSubmittedRef.current = "";
+      setCode("");
+      setStatus("idle");
+      setErrorText("");
+      setCodeLength(res.codeLength || 6);
+      setCooldown(res.resendAfter ?? 60);
+      setStep("code");
+      setOtpAttempt((value) => value + 1);
+      toast.success("کد تایید به شماره موبایل شما ارسال شد.");
+    } finally {
+      sendingRef.current = false;
+      setSending(false);
+    }
+  };
+
+  const submitCode = useCallback(async (value: string) => {
+    if (verifyingRef.current) return;
+    if (!value.trim()) {
+      toast.error("کد تایید را وارد کنید.");
       return;
     }
-    setCode("");
-    setStatus("idle");
+    verifyingRef.current = true;
+    setLoading(true);
+    setStatus("loading");
     setErrorText("");
-    setCodeLength(res.codeLength || 6);
-    setCooldown(res.resendAfter ?? 60);
-    setStep("code");
-    toast.success("کد تایید به شماره موبایل شما ارسال شد.");
-  };
+    try {
+      const res = await login(phone.trim(), value.trim());
+      if (!res.ok) {
+        const message = res.error || "خطا در ورود.";
+        verifyingRef.current = false;
+        autoSubmittedRef.current = "";
+        setLoading(false);
+        setStatus("error");
+        setErrorText(message);
+        toast.error(message);
+        return;
+      }
+      setStatus("success");
+      toast.success("با موفقیت وارد شدید.");
+      window.setTimeout(() => router.push(res.role === "admin" ? "/admin" : "/dashboard"), 1050);
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "خطا در ورود.";
+      verifyingRef.current = false;
+      autoSubmittedRef.current = "";
+      setLoading(false);
+      setStatus("error");
+      setErrorText(message);
+      toast.error(message);
+    }
+  }, [login, phone, router]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,26 +153,36 @@ export default function LoginPage() {
       await sendCode();
       return;
     }
-    if (!code.trim()) {
-      toast.error("کد تایید را وارد کنید.");
-      return;
-    }
-    setLoading(true);
-    setStatus("loading");
-    setErrorText("");
-    const res = await login(phone.trim(), code.trim());
-    if (!res.ok) {
-      const message = res.error || "خطا در ورود.";
-      setLoading(false);
-      setStatus("error");
-      setErrorText(message);
-      toast.error(message);
-      return;
-    }
-    setStatus("success");
-    toast.success("با موفقیت وارد شدید.");
-    window.setTimeout(() => router.push(res.role === "admin" ? "/admin" : "/dashboard"), 1050);
+    await submitCode(code);
   };
+
+  useEffect(() => {
+    if (step !== "code") return;
+    if (!webOtpSupported()) return;
+    const controller = new AbortController();
+    requestWebOtp(controller.signal).then((otp) => {
+      if (!otp || controller.signal.aborted || verifyingRef.current) return;
+      const next = otp.replace(/\D/g, "").slice(0, codeLength);
+      if (!next) return;
+      autoSubmittedRef.current = "";
+      setErrorText("");
+      setStatus((current) => (current === "error" ? "idle" : current));
+      setCode(next);
+    });
+    return () => controller.abort();
+  }, [step, codeLength, otpAttempt]);
+
+  useEffect(() => {
+    if (step !== "code") return;
+    if (code.length !== codeLength) {
+      autoSubmittedRef.current = "";
+      return;
+    }
+    if (verifyingRef.current || loading || status === "success" || status === "error") return;
+    if (autoSubmittedRef.current === code) return;
+    autoSubmittedRef.current = code;
+    void submitCode(code);
+  }, [code, codeLength, step, loading, status, submitCode]);
 
   return (
     <main className="flex-1 bg-[#06152f] py-10 md:py-16">
