@@ -4,7 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { ClassesList } from "@/components/ClassesList";
 
 export const metadata: Metadata = {
-  title: "کلاس‌ها | باشگاه تکواندو سونامی",
+  title: "کلاس‌ها",
   description: "مشاهده کلاس‌های تکواندو کودکان، نوجوانان، بانوان و بزرگسالان.",
 };
 

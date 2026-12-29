@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "درباره ما | باشگاه تکواندو سونامی",
+  title: "درباره ما",
   description: "آشنایی با باشگاه تکواندو سونامی، اهداف، ارزش‌ها و امکانات.",
 };
 

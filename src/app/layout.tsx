@@ -21,9 +21,59 @@ const vazir = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "باشگاه تکواندو سونامی | Tsunami Taekwondo",
+  metadataBase: new URL("https://sunamitkd.ir"),
+  title: {
+    default: "باشگاه تکواندو سونامی | آموزش حرفه‌ای تکواندو",
+    template: "%s | باشگاه تکواندو سونامی",
+  },
   description:
-    "باشگاه تکواندو سونامی — آموزش حرفه‌ای تکواندو برای همه سنین. ثبت‌نام آنلاین، مدیریت پروفایل و پرداخت شهریه.",
+    "باشگاه تکواندو سونامی زیر نظر استاد نسترن احمدی؛ آموزش حرفه‌ای تکواندو برای کودکان، نوجوانان، بانوان و بزرگسالان با ثبت‌نام آنلاین، مدیریت پروفایل و پرداخت شهریه.",
+  keywords: [
+    "باشگاه تکواندو سونامی",
+    "تکواندو",
+    "آموزش تکواندو",
+    "کلاس تکواندو کودکان",
+    "کلاس تکواندو بانوان",
+    "استاد نسترن احمدی",
+    "ثبت نام تکواندو",
+    "Tsunami Taekwondo",
+  ],
+  authors: [{ name: "باشگاه تکواندو سونامی" }],
+  creator: "باشگاه تکواندو سونامی",
+  publisher: "باشگاه تکواندو سونامی",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "باشگاه تکواندو سونامی | آموزش حرفه‌ای تکواندو",
+    description:
+      "آموزش حرفه‌ای تکواندو برای همه سنین در باشگاه تکواندو سونامی با ثبت‌نام آنلاین و پیگیری شهریه.",
+    url: "https://sunamitkd.ir",
+    siteName: "باشگاه تکواندو سونامی",
+    locale: "fa_IR",
+    type: "website",
+    images: [
+      {
+        url: "/tsunami-hero.webp",
+        width: 1344,
+        height: 756,
+        alt: "تمرین تکواندو در باشگاه سونامی",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "باشگاه تکواندو سونامی | آموزش حرفه‌ای تکواندو",
+    description: "آموزش حرفه‌ای تکواندو برای همه سنین در باشگاه تکواندو سونامی.",
+    images: ["/tsunami-hero.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  verification: {
+    google: "P_jwLQCh5hAiqW-FL-8QPQhsTey7c0ZuZRkBBM4eV6g",
+  },
 };
 
 export default function RootLayout({

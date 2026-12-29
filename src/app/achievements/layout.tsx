@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "افتخارات | باشگاه تکواندو سونامی",
+  title: "افتخارات",
   description: "عکس گروهی و معرفی پرافتخارترین ورزشکاران باشگاه تکواندو سونامی، مدال‌ها و رده‌های کمربندی آن‌ها.",
 };
 

@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { ContactInfoCards } from "@/components/ContactInfoCards";
 
 export const metadata: Metadata = {
-  title: "تماس با ما | باشگاه تکواندو سونامی",
+  title: "تماس با ما",
   description: "اطلاعات تماس و راه‌های ارتباطی با باشگاه تکواندو سونامی.",
 };
 

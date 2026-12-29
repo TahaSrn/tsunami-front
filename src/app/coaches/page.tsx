@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "درباره استاد | باشگاه تکواندو سونامی",
+  title: "درباره استاد",
   description: "آشنایی با استاد نسترن احمدی، استاد باشگاه تکواندو سونامی.",
 };
 
