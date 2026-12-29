@@ -35,9 +35,17 @@ export default function CoachesPage() {
                 <h2 className="font-extrabold text-[#ffffff] text-2xl mb-2">نسترن احمدی</h2>
                 <p className="text-[#ff7900] font-bold mb-5">استاد باشگاه تکواندو سونامی</p>
                 <div className="flex flex-wrap justify-center gap-2">
-                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">تکواندو</span>
-                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">آموزش حرفه‌ای</span>
-                  <span className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-full border border-[#1c477d]">همه رده‌های سنی</span>
+                  {[
+                    "مربی رسمی فدراسیون تکواندو",
+                    "داور رسمی کیوروگی فدراسیون تکواندو",
+                    "داور رسمی هان مادانگ فدراسیون تکواندو",
+                    "دارنده کمربند مشکی دان ۵",
+                    "دارنده دان ۴ کوکیوان جهانی",
+                  ].map((badge) => (
+                    <span key={badge} className="bg-[#082d60] text-[#c5d2e5] text-xs font-bold px-3 py-2 rounded-xl border border-[#1c477d] leading-5 text-center">
+                      {badge}
+                    </span>
+                  ))}
                 </div>
               </div>
 

@@ -198,7 +198,7 @@ export default function LoginPage() {
           </div>
 
           <div className="card p-7 md:p-9">
-            <form onSubmit={onSubmit} className="space-y-5" autoComplete="off">
+            <form onSubmit={onSubmit} className="space-y-5">
               {step === "phone" ? (
                 <div>
                   <label className="input-label" htmlFor="phone">شماره موبایل</label>

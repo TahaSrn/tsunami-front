@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { GroupPhoto } from "@/components/GroupPhoto";
 import { PageHero } from "@/components/PageHero";
 import { api, apiUrl } from "@/lib/api";
 
@@ -88,30 +87,7 @@ export default function AchievementsPage() {
         description="هر مدال، حاصل تمرین‌های مستمر، نظم و روحیه تیمی بچه‌های باشگاه تکواندو سونامی است. در اینجا با خانواده باشگاه و پرافتخارترین ورزشکارانمان آشنا شوید."
       />
 
-      <section className="relative overflow-hidden -mt-6 pt-2 pb-14 md:-mt-10 md:pt-3 md:pb-20 border-b border-[#1c477d]">
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <div className="absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[#1685e8]/10 blur-3xl" />
-          <div className="absolute bottom-0 -left-20 w-[300px] h-[300px] rounded-full bg-[#ff7900]/10 blur-3xl" />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(115deg, transparent 0px, transparent 90px, rgba(54,169,255,0.03) 90px, rgba(54,169,255,0.03) 180px)",
-            }}
-          />
-        </div>
-        <div className="container-page relative">
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-[30px] border border-[#1c477d]/60 rotate-[1.2deg]" aria-hidden="true" />
-            <div className="card overflow-hidden relative">
-              <GroupPhoto />
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden py-16 md:py-20 border-b border-[#1c477d]">
+      <section className="relative overflow-hidden -mt-6 pt-10 pb-14 md:-mt-10 md:pt-12 md:pb-20 border-b border-[#1c477d]">
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div className="absolute -top-16 left-[12%] w-[320px] h-[320px] rounded-full bg-[#ff7900]/10 blur-3xl" />
           <div className="absolute bottom-0 right-[10%] w-[320px] h-[320px] rounded-full bg-[#1685e8]/10 blur-3xl" />
