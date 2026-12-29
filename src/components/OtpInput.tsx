@@ -100,6 +100,7 @@ export function OtpInput({
 
         <div
           className="otp-cells relative z-10"
+          dir="ltr"
           style={{ gridTemplateColumns: `repeat(${length}, minmax(0, 1fr))` }}
         >
           {digits.map((digit, index) => (
@@ -111,9 +112,9 @@ export function OtpInput({
                 <span key={`${index}-${digit}`} className="otp-digit">
                   {digit}
                 </span>
-              ) : index === activeIndex ? (
+              ) : (
                 <span className="otp-caret" aria-hidden="true" />
-              ) : null}
+              )}
             </div>
           ))}
         </div>
