@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import type { ClassItem } from "@/lib/data";
+import { WaveLoader } from "@/components/WaveLoader";
 
 export default function Home() {
   const [classes, setClasses] = useState<ClassItem[]>([]);
@@ -261,9 +262,7 @@ export default function Home() {
               </Link>
             ))}
             {classes.length === 0 && (
-              <div className="md:col-span-2 xl:col-span-3 card p-8 text-center text-[#c5d2e5]">
-                در حال بارگذاری کلاس‌ها...
-              </div>
+              <WaveLoader className="md:col-span-2 xl:col-span-3" label="در حال بارگذاری کلاس‌ها…" />
             )}
           </div>
         </div>

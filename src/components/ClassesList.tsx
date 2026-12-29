@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
 import type { ClassItem } from "@/lib/data";
+import { WaveLoader } from "@/components/WaveLoader";
 
 export function ClassesList() {
   const [classes, setClasses] = useState<ClassItem[]>([]);
@@ -15,7 +16,7 @@ export function ClassesList() {
   }, []);
 
   if (classes.length === 0) {
-    return <div className="card p-8 text-center text-[#c5d2e5]">در حال دریافت کلاس‌ها...</div>;
+    return <WaveLoader label="در حال بارگذاری کلاس‌ها…" />;
   }
 
   return (
