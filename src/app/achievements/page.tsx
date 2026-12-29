@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -130,11 +131,13 @@ export default function AchievementsPage() {
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     {item.photo ? (
-                      <img
+                      <Image
                         src={apiUrl(item.photo)}
                         alt={item.title}
+                        fill
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1255b5] via-[#0b2d60] to-[#061a2f]">
@@ -236,7 +239,7 @@ export default function AchievementsPage() {
                       <div className="relative p-[2.5px] rounded-[26px] bg-gradient-to-br from-[#36a9ff] via-[#1685e8] to-[#ff7900] shadow-[0_14px_30px_-12px_rgba(22,133,232,0.7)]">
                         <div className="w-28 h-28 md:w-32 md:h-32 rounded-[24px] overflow-hidden bg-[#1255b5] text-white font-extrabold text-4xl flex items-center justify-center">
                           {player.photo ? (
-                            <img src={apiUrl(player.photo)} alt={player.name} loading="lazy" className="w-full h-full object-cover" />
+                            <Image src={apiUrl(player.photo)} alt={player.name} width={128} height={128} loading="lazy" sizes="128px" className="w-full h-full object-cover" />
                           ) : (
                             <span>{player.name.charAt(0)}</span>
                           )}

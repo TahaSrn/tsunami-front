@@ -16,7 +16,6 @@ export default function RegisterPage() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
-    email: "",
   });
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"info" | "code">("info");
@@ -107,7 +106,6 @@ export default function RegisterPage() {
       const res = await register({
         name: form.name.trim(),
         phone: form.phone.trim(),
-        email: form.email.trim(),
         code: value.trim(),
       });
       if (!res.ok) {
@@ -132,7 +130,7 @@ export default function RegisterPage() {
       setErrorText(message);
       toast.error(message);
     }
-  }, [form.email, form.name, form.phone, register, router]);
+  }, [form.name, form.phone, register, router]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,13 +190,9 @@ export default function RegisterPage() {
                     <label className="input-label" htmlFor="name">نام و نام خانوادگی <span className="text-[#ff7468]">*</span></label>
                     <input id="name" className="input-field" placeholder="مثال: علی محمدی" value={form.name} onChange={set("name")} required />
                   </div>
-                  <div>
+                  <div className="sm:col-span-2">
                     <label className="input-label" htmlFor="phone">شماره موبایل <span className="text-[#ff7468]">*</span></label>
                     <input id="phone" className="input-field" type="tel" inputMode="tel" placeholder="09123456789" value={form.phone} onChange={set("phone")} required dir="ltr" />
-                  </div>
-                  <div>
-                    <label className="input-label" htmlFor="email">ایمیل (اختیاری)</label>
-                    <input id="email" className="input-field" type="email" placeholder="name@example.com" value={form.email} onChange={set("email")} dir="ltr" />
                   </div>
                 </div>
               ) : (

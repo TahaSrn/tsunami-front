@@ -24,7 +24,7 @@ export default function CoachesPage() {
               <div className="bg-[#082044] border-b lg:border-b-0 lg:border-l border-[#1c477d] p-8 md:p-10 flex flex-col items-center text-center justify-center">
                 <div className="relative w-44 h-44 md:w-52 md:h-52 rounded-full overflow-hidden mb-6 shadow-xl ring-4 ring-white ring-offset-4 ring-offset-[#0e2f66]">
                   <Image
-                    src="/coach.png"
+                    src="/coach.webp"
                     alt="استاد نسترن احمدی"
                     fill
                     className="object-cover"

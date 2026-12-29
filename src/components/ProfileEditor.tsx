@@ -24,7 +24,6 @@ const REQUIRED_FIELDS: { key: keyof FormState; label: string }[] = [
 type FormState = {
   name: string;
   phone: string;
-  email: string;
   birthDate: string;
   nationalId: string;
   gender: "" | "male" | "female";
@@ -85,7 +84,6 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
   const [form, setForm] = useState<FormState>({
     name: "",
     phone: "",
-    email: "",
     birthDate: "",
     nationalId: "",
     gender: "",
@@ -113,7 +111,6 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
       setForm({
         name: user.name || "",
         phone: user.phone || "",
-        email: user.email || "",
         birthDate: user.birthDate || "",
         nationalId: user.nationalId || "",
         gender: (user.gender as "" | "male" | "female") || "",
@@ -221,7 +218,6 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
         {
           name: form.name.trim(),
           phone,
-          email: form.email.trim(),
           birthDate: form.birthDate,
           nationalId,
           gender: form.gender || undefined,
@@ -374,10 +370,6 @@ export function ProfileEditor({ redirectTo = "/dashboard" }: { redirectTo?: stri
             <div>
               <label className="input-label" htmlFor="phone">شماره موبایل {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>
               <input id="phone" className="input-field" value={form.phone} onChange={set("phone")} dir="ltr" required />
-            </div>
-            <div>
-              <label className="input-label" htmlFor="email">ایمیل (اختیاری)</label>
-              <input id="email" type="email" className="input-field" value={form.email} onChange={set("email")} dir="ltr" placeholder="name@example.com" />
             </div>
             <div>
               <label className="input-label">تاریخ تولد {!isAdmin && <span className="text-[#ff7468]">*</span>}</label>

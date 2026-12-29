@@ -183,7 +183,7 @@ export default function AboutPage() {
       <section className="relative py-16 md:py-24">
         <div className="container-page">
           <div className="relative overflow-hidden rounded-[32px] border border-[#1c477d] bg-[#06152f] text-white min-h-[300px] flex items-end">
-            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill className="object-cover" sizes="(max-width: 1200px) 100vw, 1200px" />
+            <Image src="/sunamiBanner.webp" alt="باشگاه تکواندو سونامی" fill className="object-cover" sizes="(max-width: 1200px) 100vw, 1200px" />
             <div className="absolute inset-0 bg-gradient-to-l from-[#06152f]/35 via-[#06152f]/65 to-[#06152f]/90" />
             <div className="relative w-full p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div>

@@ -122,10 +122,11 @@ export default function Home() {
               <div className="relative rounded-[28px] overflow-hidden border border-white/15 shadow-2xl shadow-black/30 bg-[#071a36]">
                 <div className="relative aspect-[4/4.5]">
                   <Image
-                    src="/tsunami-hero.png"
+                    src="/tsunami-hero.webp"
                     alt="تمرین تکواندو در باشگاه سونامی"
                     fill
-                    priority
+                    preload
+                    fetchPriority="high"
                     className="object-cover object-center"
                     sizes="(max-width: 1024px) 100vw, 540px"
                   />
@@ -391,7 +392,7 @@ export default function Home() {
       <section className="py-10 md:py-20">
         <div className="container-page">
           <div className="relative overflow-hidden rounded-[28px] bg-[#06152f] text-white px-8 py-12 md:px-14 md:py-16 min-h-[230px] md:min-h-[280px] flex items-end">
-            <Image src="/sunamiBanner.png" alt="باشگاه تکواندو سونامی" fill loading="lazy" className="object-cover object-[30%_center] sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />
+            <Image src="/sunamiBanner.webp" alt="باشگاه تکواندو سونامی" fill loading="lazy" className="object-cover object-[30%_center] sm:object-[70%_center]" sizes="(max-width: 1200px) 100vw, 1200px" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#06152f]/85 via-[#06152f]/45 to-[#06152f]/20 md:bg-gradient-to-l md:from-[#06152f]/35 md:via-[#06152f]/60 md:to-[#06152f]/85" />
             <div className="relative w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
               <div>

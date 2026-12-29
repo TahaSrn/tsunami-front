@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { resolveMediaUrl, useAuth } from "@/lib/auth";
 import { ProfileEditor } from "@/components/ProfileEditor";
@@ -27,7 +28,7 @@ export default function AdminProfilePage() {
           <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center text-2xl font-extrabold overflow-hidden shrink-0">
-                {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt={user.name} className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
+                {user.avatar ? <Image src={resolveMediaUrl(user.avatar)} alt={user.name} width={56} height={56} sizes="56px" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
               </div>
               <div>
                 <p className="text-xs font-bold text-[#bfe0ff] mb-1">پروفایل مدیر باشگاه</p>

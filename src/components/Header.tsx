@@ -84,7 +84,7 @@ export function Header() {
           <div className="flex items-center justify-between relative">
             <div className="flex items-center gap-3">
               <span className="relative w-12 h-12 shrink-0">
-                <Image src="/s-logo.png" alt="لوگوی سونامی" fill className="object-contain" sizes="48px" />
+                <Image src="/s-logo.webp" alt="لوگوی سونامی" fill className="object-contain" sizes="48px" />
               </span>
               <div>
                 <div className="font-extrabold text-lg leading-none">سونامی</div>
@@ -131,7 +131,7 @@ export function Header() {
             <div className="space-y-2">
               <div className="flex items-center gap-3 px-3 py-2 mb-2">
                 <span className="w-10 h-10 rounded-full bg-[#1255b5] text-white flex items-center justify-center text-sm font-extrabold overflow-hidden">
-                  {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
+                  {user.avatar ? <Image src={resolveMediaUrl(user.avatar)} alt="" width={40} height={40} sizes="40px" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
                 </span>
                 <div className="min-w-0">
                   <div className="font-bold text-[#ffffff] text-sm truncate">{user.name}</div>
@@ -168,7 +168,7 @@ export function Header() {
       <div className="container-page flex items-center justify-between h-[80px] gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label="باشگاه تکواندو سونامی">
           <span className="relative w-12 h-12 lg:w-14 lg:h-14 shrink-0">
-            <Image src="/s-logo.png" alt="لوگوی باشگاه سونامی" fill className="object-contain" sizes="(max-width: 1024px) 48px, 56px" priority />
+            <Image src="/s-logo.webp" alt="لوگوی باشگاه سونامی" fill className="object-contain" sizes="(max-width: 1024px) 48px, 56px" preload fetchPriority="high" />
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[1.4rem] lg:text-[1.55rem] font-extrabold text-[#ffffff] tracking-tight">سونامی</span>
@@ -200,7 +200,7 @@ export function Header() {
                 className={`inline-flex items-center gap-2.5 px-3 py-2 rounded-xl text-[0.88rem] font-bold transition-colors ${isProfile ? "bg-[#1255b5] text-white" : "bg-[#0e2f66] text-[#7cc0ff] hover:bg-[#163e7a]"}`}
               >
                 <span className="w-8 h-8 rounded-full bg-[#1255b5] text-white flex items-center justify-center text-xs font-extrabold overflow-hidden ring-2 ring-white/70 shrink-0">
-                  {user.avatar ? <img src={resolveMediaUrl(user.avatar)} alt="" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
+                  {user.avatar ? <Image src={resolveMediaUrl(user.avatar)} alt="" width={32} height={32} sizes="32px" className="w-full h-full object-cover" /> : user.name.slice(0, 1)}
                 </span>
                 <span>پروفایل من</span>
                 {profileIcon}

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -45,7 +46,7 @@ export function DashboardShell({ title, subtitle, children }: { title: React.Rea
               <div className="w-14 h-14 rounded-2xl bg-[#0e2f66] text-[#36a9ff] flex items-center justify-center text-xl font-extrabold overflow-hidden shrink-0">
                 {user.avatar ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={resolveMediaUrl(user.avatar)} alt="عکس پروفایل" className="w-full h-full object-cover" />
+                  <Image src={resolveMediaUrl(user.avatar)} alt="عکس پروفایل" width={56} height={56} sizes="56px" className="w-full h-full object-cover" />
                 ) : (
                   user.name.slice(0, 1)
                 )}
